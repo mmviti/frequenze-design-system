@@ -76,3 +76,18 @@
 .fq .tt-tavola svg,.fq .tt-tavola img{display:block;width:100%;height:auto}
 .fq .tt-tavola figcaption{font:12px/1.4 'IBM Plex Mono',monospace;color:var(--grey);margin-top:6px}
 @media (max-width:900px){.fq .tt,.fq .tt.inv{grid-template-columns:1fr}.fq .tt.inv .tt-tavola{order:0}}
+/* timbro di traccia: apre ogni capitolo con numero, soggetto e anni */
+.fq .stamp{display:inline-block;font:600 13px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--spot);border:2px solid currentColor;padding:3px 9px;margin:0 0 14px}
+.fq .stamp.storto{transform:rotate(-3deg)}
+/* numeri grandi: tre cifre chiave in apertura, con etichetta in mono */
+.fq .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin:22px 0}
+.fq .kpi{border-top:2px solid currentColor;padding-top:8px}
+.fq .kpi b{font:400 clamp(30px,3.4vw,46px)/1 var(--fq-title,serif);display:block}
+.fq .kpi.spot b{color:var(--spot)}
+.fq .kpi span{display:block;font:12px/1.4 'IBM Plex Mono',monospace;color:var(--grey);margin-top:6px}
+/* citazione di chiusura: una per capitolo, solo frasi del sito o fonti citate, mai testi di canzoni */
+.fq .pull{border-left:6px solid var(--spot);padding:6px 0 6px 18px;margin:26px 0;font:400 clamp(22px,2.6vw,34px)/1.2 var(--fq-title,serif);max-width:32ch}
+.fq .pull footer{font:12.5px/1.5 'IBM Plex Mono',monospace;color:var(--grey);margin-top:10px}
+/* fondo invertito: sezioni scure senza cambiare pelle */
+.fq .inverso{background:var(--ink);color:var(--paper);--grey:color-mix(in srgb,var(--paper) 70%,var(--ink))}
+@media (max-width:600px){.fq .kpis{grid-template-columns:1fr}}
