@@ -1,0 +1,4 @@
+/* Frequenze · pelle «Grunge» (Rumore di fondo). Generata da strumenti/genera.py: non modificare a mano. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;600&display=swap');
+[data-pelle="grunge"]{--paper:#e9e6df;--surface:#fffdf8;--ink:#141414;--grey:#5d5a54;--hair:#c9c4ba;--spot:#b5381f;--on-spot:#e9e6df;--series-1:#b5381f;--series-2:#5b6b3a;--series-3:#2c4a8c;--series-4:#e3d14a;--series-5:#6b3d7a;--series-6:#c08a2b;--fq-title:'DM Serif Display',Georgia, serif;--fq-text:'Source Serif 4',Georgia, serif}
+[data-pelle="grunge"] .scuro,[data-pelle="grunge"].scuro{--paper:#141414;--surface:#1d1c1a;--ink:#e9e6df;--grey:#9a968d;--hair:#34322f;--spot:#e0674a;--on-spot:#141414;--series-1:#b5381f;--series-2:#7d8f52;--series-3:#4a6fb8;--series-4:#e3d14a;--series-5:#8e5aa0;--series-6:#c08a2b}

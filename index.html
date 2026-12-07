@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frequenze · design</title>
+<meta name="claude:search" content="Documentazione del design system di Frequenze, un atlante di generi musicali raccontati con i dati. Si sfogliano token di colore, tipografia e spazi, componenti vivi come cornice dei grafici, chip, tooltip e scaletta, e le pelli dei generi da provare con un selettore. Pagina lunga con indice laterale scuro e carta crema, in stile guida di stile editoriale.">
+<meta name="description" content="La base comune di Frequenze: token, componenti e pelli dei generi musicali raccontati con i dati.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800&family=IBM+Plex+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap">
+<link rel="stylesheet" href="base/v1/frequenze.css">
+<link rel="stylesheet" href="pelli/atlante.css"><link rel="stylesheet" href="pelli/grunge.css"><link rel="stylesheet" href="pelli/punk.css">
+<link rel="stylesheet" href="pelli/nu-metal.css"><link rel="stylesheet" href="pelli/ska-reggae.css"><link rel="stylesheet" href="pelli/thrash.css">
+<script src="base/v1/frequenze.js" defer></script>
+<style>
+:root{--toc:250px;--carta:#f2ebdc;--carta2:#fbf7ee;--nero:#0f0e0c;--crema:#efe6d2;--ambra:#ffb347;--fumo:#6f685b;--filo:#d8cfbd;
+ --mono:'IBM Plex Mono',ui-monospace,monospace;--disp:'Big Shoulders Display',Impact,sans-serif;--serif:'Fraunces',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--carta);color:var(--nero);font:16px/1.6 var(--serif)}
+a{color:inherit}
+:focus-visible{outline:2px solid #b5381f;outline-offset:2px}
+code,.m{font-family:var(--mono);font-size:13px}
+/* indice */
+.toc{position:fixed;inset:0 auto 0 0;width:var(--toc);background:var(--nero);color:var(--crema);padding:26px 22px;overflow:auto;z-index:40;display:flex;flex-direction:column}
+.logo{font:800 40px/.86 var(--disp);letter-spacing:.01em;text-decoration:none}
+.logo small{display:block;font:600 12px/1 var(--mono);color:var(--ambra);letter-spacing:.2em;margin-top:10px}
+.toc h4{font:600 11px/1 var(--mono);letter-spacing:.16em;color:#8d8574;margin:28px 0 8px;text-transform:uppercase}
+.toc a.i{display:block;text-decoration:none;color:#c8c1b2;font:14px/1.3 var(--mono);padding:5px 0 5px 10px;border-left:2px solid transparent}
+.toc a.i:hover,.toc a.i.on{color:#fff;border-color:var(--ambra)}
+.toc .piede{margin-top:auto;padding-top:28px;font:12px/1.6 var(--mono);color:#8d8574}
+.toc .piede a{color:var(--crema)}
+/* barra pelle */
+.barra{position:sticky;top:0;z-index:30;margin-left:var(--toc);background:rgba(242,235,220,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--filo);display:flex;gap:8px;align-items:center;padding:10px 5vw;overflow-x:auto}
+.barra span{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fumo);white-space:nowrap;margin-right:6px}
+.barra button{font:13px var(--mono);background:none;border:1.5px solid var(--nero);padding:6px 10px;min-height:36px;cursor:pointer;white-space:nowrap;display:flex;gap:7px;align-items:center}
+.barra button i{width:10px;height:10px;display:inline-block;border:1px solid var(--nero)}
+.barra button[aria-pressed=true]{background:var(--nero);color:var(--carta)}
+/* pagina */
+main.doc{margin-left:var(--toc);padding:0 5vw 120px;max-width:calc(1180px + var(--toc))}
+.hero{padding:13vh 0 9vh;border-bottom:2px solid var(--nero)}
+.hero h1{font:800 clamp(64px,10vw,150px)/.82 var(--disp);text-transform:uppercase;margin:0 0 34px;letter-spacing:-.005em}
+.hero h1 em{font-style:normal;color:#b5381f;display:block}
+.hero p{max-width:640px;font-size:19px;margin:0 0 14px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 28px;font:13px var(--mono);color:var(--fumo);margin-top:30px}
+.gruppo{padding-top:90px}
+.gruppo>.et{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--fumo)}
+section.s{padding:60px 0 20px;border-top:1px solid var(--filo);margin-top:60px}
+.gruppo>section.s:first-of-type{border-top:0;margin-top:0;padding-top:24px}
+h2{font:800 clamp(44px,5.4vw,72px)/.9 var(--disp);text-transform:uppercase;margin:0 0 18px;display:flex;gap:18px;align-items:baseline}
+h2 .n{font:600 13px var(--mono);color:#b5381f;letter-spacing:.1em}
+.intro{max-width:680px;font-size:17px;margin:0 0 30px}
+.path{display:inline-block;font:12px var(--mono);background:var(--carta2);border:1px solid var(--filo);padding:3px 8px;margin:0 6px 6px 0}
+.dida{font:italic 14px/1.4 var(--serif);color:var(--fumo);margin:10px 0 0}
+details{margin-top:14px}
+summary{font:13px var(--mono);cursor:pointer;color:var(--fumo)}
+pre{background:var(--nero);color:var(--crema);font:12.5px/1.55 var(--mono);padding:16px 18px;overflow:auto;margin:10px 0 0}
+pre b{color:var(--ambra);font-weight:400}
+/* token */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.tk{background:var(--carta2);border:1px solid var(--filo)}
+.tk .c{height:96px;border-bottom:1px solid var(--filo)}
+.tk .t{padding:10px 12px 12px}
+.tk button{all:unset;cursor:copy;font:600 13px var(--mono);border-bottom:1px dashed var(--fumo)}
+.tk button:focus-visible{outline:2px solid #b5381f}
+.tk .h{font:12px var(--mono);color:var(--fumo);margin:4px 0 6px}
+.tk p{font-size:13.5px;line-height:1.45;margin:0}
+.copiato{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--nero);color:var(--crema);font:13px var(--mono);padding:9px 14px;opacity:0;transition:opacity .2s;z-index:60;pointer-events:none}
+.tab{width:100%;border-collapse:collapse;font-size:15px}
+.tab td,.tab th{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--filo);vertical-align:baseline}
+.tab th{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fumo)}
+.tab .camp{font-family:var(--mono)}
+.bar{background:#b5381f;height:14px}
+/* palco dei componenti */
+.comp{margin:0 0 70px}
+.comp h3{font:800 32px/1 var(--disp);text-transform:uppercase;margin:0 0 8px}
+.comp>p{max-width:660px;margin:0 0 12px}
+.palco{background:var(--paper);color:var(--ink);font-family:var(--fq-text);padding:28px;border:1px solid var(--filo);position:relative;overflow:hidden}
+.palco.scuro{background:var(--paper)}
+.palco .nav{position:relative;inset:auto;height:auto;width:178px;min-height:330px;transform:none}
+.palco .fq-tip{position:static;opacity:1;display:inline-block}
+.palco .fq-foot{margin-left:0}
+.stati{display:flex;flex-wrap:wrap;gap:26px 34px;align-items:flex-start}
+.stati>div{display:flex;flex-direction:column;gap:8px}
+.stati .dida{margin:0}
+.pal{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0;border:1px solid var(--ink)}
+.fq .chip{min-height:42px}
+/* pelli */
+.pelli{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.pelle{background:var(--paper);color:var(--ink);border:1px solid var(--filo);padding:22px;display:flex;flex-direction:column;gap:12px}
+.pelle h3{font:400 36px/1 var(--fq-title);margin:0}
+.pelle .l{font:12px var(--mono);color:var(--grey)}
+.pelle p{font:15px/1.5 var(--fq-text);margin:0}
+.strip{display:flex;height:34px;border:1px solid var(--ink)}
+.strip i{flex:1}
+.pelle .core{display:flex;gap:6px;flex-wrap:wrap}
+.pelle .core span{font:11px var(--mono);border:1px solid var(--hair);padding:3px 6px;display:flex;gap:5px;align-items:center;background:var(--surface)}
+.pelle .core b{width:10px;height:10px;display:inline-block;border:1px solid var(--ink)}
+.pelle .nota{font:13px/1.45 var(--fq-text);color:var(--grey)}
+.pelle .prova{background:var(--spot);color:var(--on-spot);font:600 13px var(--mono);border:0;padding:10px 12px;align-self:flex-start;text-decoration:none}
+/* movimento */
+.cresce rect{transform-box:fill-box;transform-origin:bottom;animation:cresci .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cresci{from{transform:scaleY(0)}}
+.rip{font:13px var(--mono);background:none;border:1.5px solid var(--ink);color:var(--ink);padding:7px 12px;min-height:40px;cursor:pointer}
+@media (max-width:900px){
+ :root{--toc:0px}
+ .toc{position:static;width:auto;padding:18px 5vw}
+ .toc nav{display:flex;flex-wrap:wrap;gap:0 14px}.toc h4{width:100%;margin:14px 0 4px}
+ .toc .piede{display:none}
+ .palco{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cresce rect{animation:none}}
+body>.fq-foot{margin-left:var(--toc)}
+</style>
+</head>
+<body data-fq-root="https://mmviti.github.io/frequenze/">
+
+<aside class="toc" aria-label="Indice">
+ <a class="logo" href="#top">FREQUENZE<small>DESIGN · BASE COMUNE</small></a>
+ <nav>
+  <h4>Fondamenta</h4>
+  <a class="i" href="#principi">Principi</a><a class="i" href="#colori">Colori</a><a class="i" href="#tipografia">Tipografia</a><a class="i" href="#spazi">Spazi e forma</a>
+  <h4>Componenti</h4>
+  <a class="i" href="#scaletta">Scaletta</a><a class="i" href="#cornice">Cornice dei grafici</a><a class="i" href="#chip">Chip</a><a class="i" href="#tooltip">Tooltip</a><a class="i" href="#scheda">Scheda</a><a class="i" href="#scrolly">Scrollytelling</a><a class="i" href="#footer">Footer</a>
+  <h4>Pelli</h4>
+  <a class="i" href="#pelli">I generi</a><a class="i" href="#nuova-pelle">Una pelle nuova</a>
+  <h4>Movimento</h4>
+  <a class="i" href="#movimento">Ingressi</a>
+  <h4>Uso</h4>
+  <a class="i" href="#uso">Nuova storia</a><a class="i" href="#versioni">Versioni</a>
+ </nav>
+ <div class="piede">Base v1 · <a href="https://github.com/mmviti/frequenze-design">GitHub</a><br><a href="https://mmviti.github.io/frequenze/">← Atlante</a></div>
+</aside>
+
+<div class="barra" role="group" aria-label="Pelle in anteprima"><span>Pelle in anteprima</span><div id="scelta" style="display:flex;gap:8px"></div></div>
+
+<main class="doc" id="top">
+<header class="hero">
+ <h1>Una base,<em>tante pelli</em></h1>
+ <p>Frequenze è un atlante dei generi musicali raccontati con i dati. Ogni genere è un sito con la sua identità visiva, ma l'impaginato interno è sempre lo stesso: come una collana editoriale, dove cambiano le copertine e resta la gabbia.</p>
+ <p>Questa pagina raccoglie la gabbia. Token, componenti e pelli sono gli stessi file che le nuove storie caricano: quello che vedi qui sotto è codice vero, non un'immagine. Scegli una pelle in alto e tutti gli esempi cambiano genere.</p>
+ <div class="meta"><span>base/v1/frequenze.css</span><span>base/v1/frequenze.js</span><span>pelli/*.css</span><span>tokens/tokens.json</span></div>
+</header>
+
+<div class="gruppo"><div class="et">Fondamenta</div>
+
+<section class="s" id="principi">
+ <h2><span class="n">01</span>Principi</h2>
+ <table class="tab">
+  <tr><th style="width:34%">Regola</th><th>Cosa vuol dire</th></tr>
+  <tr><td><b>Solo dati verificati, con fonte</b></td><td>Ogni grafico ha la didascalia con la fonte. I dati mancanti si mostrano come vuoto (tratteggio, area retinata con scritta) e non si interpolano mai.</td></tr>
+  <tr><td><b>I dati parlano in mono</b></td><td>Assi, legende, tooltip, didascalie e chip sono in IBM Plex Mono in ogni genere. È il filo che lega la serie.</td></tr>
+  <tr><td><b>Un colore per band, per sempre</b></td><td>Ogni genere assegna le sue band a <code>series-1…6</code> una volta sola e le tiene uguali in tutti i grafici.</td></tr>
+  <tr><td><b>Titoli che dicono la scoperta</b></td><td>«Superunknown raggiunge Nevermind e Ten in cima», non «Grafico a bolle degli album».</td></tr>
+  <tr><td><b>Niente testi, foto o copertine</b></td><td>Le illustrazioni sono disegnate nel codice.</td></tr>
+  <tr><td><b>Angoli vivi</b></td><td><code>radius-none</code> è il default della serie: card, chip, riquadri.</td></tr>
+  <tr><td><b>Contrasto</b></td><td>Testo ≥ 4,5:1 sulla <code>surface</code> del proprio tema. I colori chiari delle serie sui fondi chiari si usano solo come riempimenti con contorno.</td></tr>
+ </table>
+</section>
+
+<section class="s" id="colori">
+ <h2><span class="n">02</span>Colori</h2>
+ <p class="intro">Ogni pelle ridefinisce gli stessi sette ruoli e sei serie. I componenti usano solo questi nomi, quindi cambiano genere da soli. Tocca un nome per copiare la variabile.</p>
+ <div class="sw" id="sw-core"></div>
+ <h3 style="font:800 28px var(--disp);text-transform:uppercase;margin:44px 0 12px">Serie dei grafici</h3>
+ <div class="sw" id="sw-serie"></div>
+ <p class="dida">I valori mostrati sono quelli della pelle scelta in alto.</p>
+</section>
+
+<section class="s" id="tipografia">
+ <h2><span class="n">03</span>Tipografia</h2>
+ <p class="intro">Due strati. I dati usano gli stili comuni in IBM Plex Mono; titoli e testo usano i due font scelti da ogni pelle, letti da <code>--fq-title</code> e <code>--fq-text</code>.</p>
+ <div class="palco fq" data-pelle="atlante" id="tipo-pelle">
+  <div class="m" style="color:var(--grey);letter-spacing:.14em;font-size:11px">--fq-title</div>
+  <div id="tp-tit" style="font:400 clamp(40px,5vw,64px)/1 var(--fq-title);margin:6px 0 22px">Il rumore di una città</div>
+  <div class="m" style="color:var(--grey);letter-spacing:.14em;font-size:11px">--fq-text</div>
+  <p style="font:18px/1.62 var(--fq-text);max-width:62ch;margin:6px 0 0">Il genere è una rete di musicisti più che un elenco di band: le formazioni si sciolgono, si ricompongono e si passano il batterista.</p>
+ </div>
+ <table class="tab" style="margin-top:26px" id="tipo-dati"><tr><th>Stile dati</th><th>Misura</th><th>Esempio</th><th>Dove</th></tr></table>
+</section>
+
+<section class="s" id="spazi">
+ <h2><span class="n">04</span>Spazi e forma</h2>
+ <table class="tab" id="spazi-t"><tr><th>Token</th><th>Valore</th><th style="width:30%"></th><th>Dove</th></tr></table>
+ <table class="tab" style="margin-top:30px" id="forma-t"><tr><th>Token</th><th>Valore</th><th>Dove</th></tr></table>
+</section>
+</div>
+
+<div class="gruppo"><div class="et">Componenti</div>
+
+<section class="s" id="scaletta">
+ <h2><span class="n">05</span>Scaletta</h2>
+ <p class="intro">La navigazione fissa a sinistra: i capitoli si chiamano tracce. In cima c'è sempre il pulsante ← Atlante, nello stesso posto in ogni sito. Su telefono diventa un menu che entra da sinistra.</p>
+ <span class="path">.nav · .back · a.t · .mbar</span><span class="path">FQ.scaletta()</span>
+ <div class="palco fq pelle-viva" style="display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap">
+  <nav class="nav" aria-label="Esempio di scaletta"><a class="back" href="https://mmviti.github.io/frequenze/">← Atlante</a><b>Rumore di fondo</b>
+   <a class="t" href="#scaletta"><span>01</span><span>Intro</span></a><a class="t on" href="#scaletta"><span>02</span><span>La radice comune</span></a><a class="t" href="#scaletta"><span>03</span><span>Nirvana</span></a><a class="t" href="#scaletta"><span>04</span><span>La scena</span></a><a class="t" href="#scaletta"><span>—</span><span>Fonti</span></a>
+   <button class="snd" type="button">♪ Audio spento</button></nav>
+  <div class="stati" style="flex-direction:column;max-width:360px">
+   <p class="dida">Traccia attiva: filetto dello <code>spot</code> della pelle e fondo più chiaro. La scaletta resta scura in ogni genere.</p>
+   <p class="dida">Il numero viene dall'ordine delle <code>section[data-t]</code>; la sezione con id <code>fonti</code> prende il trattino.</p>
+  </div>
+ </div>
+ <details><summary>Codice</summary><pre>&lt;nav class="nav" id="nav"&gt;&lt;a class="back" href="../"&gt;← Atlante&lt;/a&gt;&lt;b&gt;TITOLO&lt;/b&gt;&lt;/nav&gt;
+&lt;main&gt;&lt;section id="c01" data-t="Intro"&gt;…&lt;/section&gt;&lt;/main&gt;
+&lt;script&gt;document.addEventListener('DOMContentLoaded',()=&gt;<b>FQ.scaletta()</b>)&lt;/script&gt;</pre></details>
+</section>
+
+<section class="s" id="cornice">
+ <h2><span class="n">06</span>Cornice dei grafici</h2>
+ <p class="intro">Ogni grafico ha la stessa cornice: titolo che dice la scoperta, sottotitolo con misura e periodo, legenda in riga, riquadro <code>surface</code> e didascalia con la fonte. Il grafico qui sotto è vivo: passa sulle barre, tocca le chip.</p>
+ <span class="path">.cf · h3 · .sub2 · .lg · .scr · .cap</span>
+ <div class="palco pelle-viva fq">
+  <div class="cf" id="demo-cf">
+   <h3>Il terzo album vende più dei primi due insieme</h3>
+   <p class="sub2">COPIE CERTIFICATE · milioni · primi tre album per band</p>
+   <div class="ctrl" id="demo-chip"></div>
+   <div class="lg" id="demo-lg"></div>
+   <div class="scr"><svg id="demo-g" viewBox="0 0 1000 340" role="img" aria-label="Esempio di grafico a barre con dati dimostrativi"></svg></div>
+   <p class="cap">Fonte: dati dimostrativi, non reali. In una storia qui va la fonte di ogni numero. — tratteggio: dato mancante, non interpolato.</p>
+   <div class="card" id="demo-card">Tocca una barra per aprire la scheda.</div>
+  </div>
+ </div>
+ <p class="dida">Etichette sui segni con alone del colore <code>surface</code> (classe <code>.halo</code>); il dato mancante è un contorno tratteggiato vuoto.</p>
+ <details><summary>Codice</summary><pre>&lt;div class="cf"&gt;&lt;h3&gt;Titolo che dice la scoperta&lt;/h3&gt;&lt;p class="sub2"&gt;MISURA · periodo · scala&lt;/p&gt;
+  &lt;div class="lg"&gt;&lt;span&gt;&lt;i style="background:var(--series-1)"&gt;&lt;/i&gt;Band&lt;/span&gt;&lt;span&gt;&lt;i class="dash"&gt;&lt;/i&gt;dato mancante&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="scr"&gt;&lt;svg viewBox="0 0 1000 400"&gt;&lt;/svg&gt;&lt;/div&gt;
+  &lt;p class="cap"&gt;Fonte: …&lt;/p&gt;&lt;/div&gt;
+<b>const</b> {el,tx,hov}=FQ; hov(el('rect',{…},svg),'&lt;b&gt;Nome&lt;/b&gt; · band · anno · valore')</pre></details>
+</section>
+
+<section class="s" id="chip">
+ <h2><span class="n">07</span>Chip</h2>
+ <p class="intro">I filtri dei grafici: scelta singola per cambiare vista, multipla per i gruppi da mostrare. Lo stato sta in <code>aria-pressed</code>; il pieno è <code>ink</code>, quindi si inverte da solo sui fondi scuri.</p>
+ <span class="path">button.chip[aria-pressed]</span>
+ <div class="palco fq pelle-viva"><div class="stati">
+  <div><button class="chip" aria-pressed="false" type="button">Per anno</button><p class="dida">Normale</p></div>
+  <div><button class="chip" aria-pressed="true" type="button">Per band</button><p class="dida">Attiva</p></div>
+  <div><button class="chip" aria-pressed="true" type="button"><i class="pal" style="background:var(--series-1)"></i>Gruppo</button><p class="dida">Gruppo, con pallino della serie</p></div>
+ </div></div>
+</section>
+
+<section class="s" id="tooltip">
+ <h2><span class="n">08</span>Tooltip</h2>
+ <p class="intro">Segue il puntatore sui segni e riassume il dato in una riga, nel formato <code>Nome · gruppo · anno · valore</code>. Nasce da solo al primo <code>FQ.hov</code>. Sul telefono non compare: al tocco si apre la scheda.</p>
+ <span class="path">.fq-tip · FQ.hov(nodo, html)</span>
+ <div class="palco fq pelle-viva"><div class="fq-tip" role="tooltip"><b>Nevermind</b> · Nirvana · 1991 · n. 1</div><p class="dida">Fermo per l'esempio; nei grafici appare al passaggio.</p></div>
+</section>
+
+<section class="s" id="scheda">
+ <h2><span class="n">09</span>Scheda</h2>
+ <p class="intro">La scheda racconta il contesto di un segno: titolo, metadati in mono, due o tre frasi con i numeri verificati. Bordo <code>ink</code> di 2px, fondo del tema.</p>
+ <span class="path">.card</span>
+ <div class="palco fq pelle-viva"><div class="card" style="max-width:320px"><b style="font:400 22px/1.1 var(--fq-title)">Ten</b><br><span style="color:var(--grey)">Pearl Jam · agosto 1991 · Epic</span><br><span style="font-family:var(--fq-text);font-size:14px">Esce un mese prima di Nevermind e lo supera nelle vendite totali negli anni successivi.</span></div></div>
+</section>
+
+<section class="s" id="scrolly">
+ <h2><span class="n">10</span>Scrollytelling</h2>
+ <p class="intro">Testo a sinistra in passi, grafico fisso a destra. Il passo in vista è pieno, gli altri sono attenuati. Su telefono il grafico sale sopra il testo.</p>
+ <span class="path">.scrolly · .step(.on) · .fig</span>
+ <div class="palco fq pelle-viva"><div class="scrolly" style="grid-template-columns:1fr 1fr">
+  <div><div class="step on" style="min-height:0;margin-bottom:12px"><div>1991: due album usciti a un mese di distanza.</div></div><div class="step" style="min-height:0"><div>1992: la classifica si accorge di Seattle.</div></div></div>
+  <div class="fig" style="position:static;height:auto"><div class="cf" style="margin:0"><h3>Il grafico resta fermo</h3><p class="cap">e cambia stato a ogni passo</p></div></div>
+ </div><p class="dida">Passo attivo e passo successivo, compressi per l'esempio.</p></div>
+</section>
+
+<section class="s" id="footer">
+ <h2><span class="n">11</span>Footer</h2>
+ <p class="intro">Uguale in tutte le pagine, in tutte le pelli: i colori sono quelli dell'atlante. Non si scrive a mano, lo aggiunge <code>frequenze.js</code> leggendo <code>data-fq-root</code>. Quello vero è in fondo a questa pagina.</p>
+ <span class="path">.fq-foot · .fq-foot.fixed</span>
+ <div class="palco" style="padding:0"><footer class="fq-foot" aria-label="Esempio"><b>FREQUENZE</b><a href="https://mmviti.github.io/frequenze/">Atlante</a><a href="https://mmviti.github.io/frequenze/fonti/">Fonti</a><a href="https://mmviti.github.io/frequenze/risorse/">Risorse</a><a href="https://mmviti.github.io/frequenze/il-progetto/">Il progetto</a><a href="https://mmviti.github.io/frequenze/chi-sono/">Chi sono</a></footer></div>
+</section>
+</div>
+
+<div class="gruppo"><div class="et">Pelli</div>
+<section class="s" id="pelli">
+ <h2><span class="n">12</span>I generi</h2>
+ <p class="intro">Una pelle è un file CSS che ridefinisce i colori, le serie e i due font di un genere. I valori sono presi dalle storie online; nessuna storia online è stata toccata.</p>
+ <div class="pelli" id="pelli-g"></div>
+</section>
+<section class="s" id="nuova-pelle">
+ <h2><span class="n">13</span>Una pelle nuova</h2>
+ <ol class="intro" style="padding-left:20px">
+  <li>Aggiungi il genere a <code>tokens/pelli.json</code>: sette colori, sei serie con il nome della band, due font di Google Fonts.</li>
+  <li>Lancia <code>python3 strumenti/genera.py</code>: crea <code>pelli/&lt;genere&gt;.css</code> e aggiorna questa pagina.</li>
+  <li>Controlla qui sotto il contrasto: <code>muted</code> e <code>ink</code> ≥ 4,5:1 sulla <code>surface</code>.</li>
+ </ol>
+ <table class="tab" id="contrasti"><tr><th>Pelle</th><th>ink su surface</th><th>muted su surface</th><th>spot su surface</th></tr></table>
+ <p class="dida">Lo spot sotto 4,5:1 va usato solo per testo ≥ 24px, riempimenti o focus.</p>
+</section>
+</div>
+
+<div class="gruppo"><div class="et">Movimento</div>
+<section class="s" id="movimento">
+ <h2><span class="n">14</span>Ingressi</h2>
+ <p class="intro">I grafici si disegnano una volta sola, quando entrano in vista: barre che crescono, linee che si tracciano, cerchi che compaiono, con ritardi sfalsati di 25–120 ms. Con <code>prefers-reduced-motion</code> tutto è fermo.</p>
+ <div class="palco fq pelle-viva"><svg id="mov" viewBox="0 0 600 160" style="width:100%;max-width:600px;display:block"></svg>
+  <button class="rip" type="button" id="rip">↻ Ripeti</button><p class="dida">Le barre crescono dal basso, una dopo l'altra, ogni 60 ms.</p></div>
+</section>
+</div>
+
+<div class="gruppo"><div class="et">Uso</div>
+<section class="s" id="uso">
+ <h2><span class="n">15</span>Nuova storia</h2>
+ <p class="intro">Le nuove storie caricano la base e la loro pelle da questo repository. Le storie già online restano come sono: tengono i loro file e si possono portare qui una alla volta, se e quando serve.</p>
+ <pre>&lt;head&gt;
+  &lt;link rel="stylesheet" href="<b>https://mmviti.github.io/frequenze-design/base/v1/frequenze.css</b>"&gt;
+  &lt;link rel="stylesheet" href="<b>https://mmviti.github.io/frequenze-design/pelli/thrash.css</b>"&gt;
+  &lt;script src="<b>https://mmviti.github.io/frequenze-design/base/v1/frequenze.js</b>" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body class="fq" <b>data-pelle="thrash"</b> data-fq-root="../"&gt;
+  &lt;div class="mbar"&gt;&lt;button id="mnu" aria-expanded="false" aria-controls="nav"&gt;☰ Scaletta&lt;/button&gt;&lt;span&gt;Titolo&lt;/span&gt;&lt;/div&gt;
+  &lt;nav class="nav" id="nav"&gt;&lt;a class="back" href="../"&gt;← Atlante&lt;/a&gt;&lt;b&gt;TITOLO&lt;/b&gt;&lt;/nav&gt;
+  &lt;main&gt; …section[data-t]… &lt;/main&gt;
+&lt;/body&gt;</pre>
+ <p class="dida">Il body deve avere sia <code>class="fq"</code> (attiva i componenti) sia <code>data-pelle</code> (attiva i colori).</p>
+</section>
+<section class="s" id="versioni">
+ <h2><span class="n">16</span>Versioni</h2>
+ <p class="intro">La base sta in una cartella con il numero di versione. Una modifica che cambia l'aspetto delle storie esistenti va in <code>base/v2/</code>, così chi usa <code>v1</code> non si accorge di niente. Correzioni piccole e compatibili restano in <code>v1</code>.</p>
+ <table class="tab"><tr><th>Versione</th><th>Data</th><th>Cosa contiene</th></tr>
+ <tr><td class="camp">v1</td><td>dicembre 2026</td><td>Footer, scaletta, cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono. Uguale a <code>/comune/</code> del sito.</td></tr></table>
+</section>
+</div>
+</main>
+<div class="copiato" id="copiato" role="status"></div>
+
+<!--DATI--><script id="dati" type="application/json">{"pelli": [{"id": "atlante", "nome": "Atlante", "storia": "La mappa di Frequenze", "luogo": "Tutto il mondo", "font": {"titolo": "Big Shoulders Display", "testo": "Fraunces", "google": "Big+Shoulders+Display:wght@500;800&family=Fraunces:opsz,wght@9..144,400;9..144,600"}, "fallback": {"titolo": "Impact, sans-serif", "testo": "Georgia, serif"}, "colori": {"ground": "#0f0e0c", "surface": "#171512", "ink": "#efe6d2", "muted": "#8d8574", "hairline": "#2b2822", "spot": "#ffb347", "on-spot": "#1a1408"}, "serie": [["Serie 1", "#d9603f"], ["Serie 2", "#7d8f52"], ["Serie 3", "#4a6fb8"], ["Serie 4", "#e3c34a"], ["Serie 5", "#8e5aa0"], ["Serie 6", "#c08a2b"]], "note": "Nero caldo, crema e ambra della radio. needle #ff5a36 per l'ago; stati: live #ffb347, wip #9fb7d9, todo #8d8574."}, {"id": "grunge", "nome": "Grunge", "storia": "Rumore di fondo", "luogo": "Seattle, 1984–2002", "font": {"titolo": "DM Serif Display", "testo": "Source Serif 4", "google": "DM+Serif+Display&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600"}, "fallback": {"titolo": "Georgia, serif", "testo": "Georgia, serif"}, "colori": {"ground": "#e9e6df", "surface": "#fffdf8", "ink": "#141414", "muted": "#5d5a54", "hairline": "#c9c4ba", "spot": "#b5381f", "on-spot": "#e9e6df"}, "scuro": {"ground": "#141414", "surface": "#1d1c1a", "ink": "#e9e6df", "muted": "#9a968d", "hairline": "#34322f", "spot": "#e0674a", "on-spot": "#141414", "serie": ["#b5381f", "#7d8f52", "#4a6fb8", "#e3d14a", "#8e5aa0", "#c08a2b"]}, "serie": [["Nirvana", "#b5381f"], ["Pearl Jam", "#5b6b3a"], ["Soundgarden", "#2c4a8c"], ["Alice in Chains", "#e3d14a"], ["Mudhoney", "#6b3d7a"], ["Mother Love Bone", "#c08a2b"]], "note": "Foglio chiaro e asfalto scuro (classe .scuro). Rust unico colore spot; sull'asfalto lo spot si schiarisce a #e0674a per il testo piccolo."}, {"id": "punk", "nome": "Punk", "storia": "Fuori registro", "luogo": "New York e Londra, 1974–1979", "font": {"titolo": "Anton", "testo": "Newsreader", "google": "Anton&family=Newsreader:opsz,wght@6..72,400;6..72,600"}, "fallback": {"titolo": "Impact, sans-serif", "testo": "Georgia, serif"}, "colori": {"ground": "#efe9dc", "surface": "#fbf8f1", "ink": "#151313", "muted": "#5f5a52", "hairline": "#cfc8b8", "spot": "#e5007e", "on-spot": "#151313"}, "serie": [["Sex Pistols", "#e5007e"], ["Television", "#0078bf"], ["Ramones", "#c9b400"], ["Patti Smith Group", "#ff6c2f"], ["Altri", "#8a8478"], ["Giallo", "#ffe800"]], "note": "Rosa fluo da volantino. #c9b400 e #ffe800 solo riempimenti con contorno ink."}, {"id": "nu-metal", "nome": "Nu metal", "storia": "Sette corde", "luogo": "Da Bakersfield a Meteora, 1993–2003", "font": {"titolo": "Unbounded", "testo": "Archivo", "google": "Unbounded:wght@800&family=Archivo:wght@400;600"}, "fallback": {"titolo": "Impact, sans-serif", "testo": "system-ui, sans-serif"}, "colori": {"ground": "#e6e9ed", "surface": "#f6f7f9", "ink": "#0b0d10", "muted": "#525a66", "hairline": "#c3c9d1", "spot": "#a8ff3e", "on-spot": "#0b0d10"}, "serie": [["Korn", "#3d7bff"], ["Limp Bizkit", "#ff3b30"], ["Deftones", "#b48cff"], ["Linkin Park", "#00c2b8"], ["Slipknot", "#ff6a00"], ["Cromo", "#9fb7d9"]], "note": "Verde acido come spot: solo riempimenti e focus su fondo scuro, mai testo sui fondi chiari."}, {"id": "ska-reggae", "nome": "Ska e reggae", "storia": "Riddim", "luogo": "Kingston, 1959–1984", "font": {"titolo": "Alfa Slab One", "testo": "Newsreader", "google": "Alfa+Slab+One&family=Newsreader:opsz,wght@6..72,400;6..72,600"}, "fallback": {"titolo": "Rockwell, serif", "testo": "Georgia, serif"}, "colori": {"ground": "#f6edd6", "surface": "#fffaf0", "ink": "#17130f", "muted": "#5e5547", "hairline": "#d3c7ab", "spot": "#d4142f", "on-spot": "#fffaf0"}, "serie": [["Skatalites", "#1f6f8b"], ["Maytals", "#e08a00"], ["Wailers", "#c8102e"], ["Lee Perry", "#3f6d2a"], ["Desmond Dekker", "#6a4c93"], ["Millie Small", "#d64f8a"]], "note": "Carta da manifesto stampato a caratteri mobili; oro #ffc20e e verde #0a7a45 per le illustrazioni."}, {"id": "thrash", "nome": "Thrash", "storia": "Corde stoppate", "luogo": "Bay Area, 1979–1992", "font": {"titolo": "Metal Mania", "testo": "Archivo", "google": "Metal+Mania&family=Archivo:wght@400;600;800"}, "fallback": {"titolo": "Impact, sans-serif", "testo": "system-ui, sans-serif"}, "colori": {"ground": "#ece6da", "surface": "#f7f3ea", "ink": "#111010", "muted": "#5a544c", "hairline": "#cfc6b6", "spot": "#ff2a1a", "on-spot": "#111010"}, "serie": [["Metallica", "#3f6fff"], ["Megadeth", "#d23c3c"], ["Slayer", "#9a9a9a"], ["Testament", "#a766ff"], ["Exodus", "#ff8a00"], ["Death Angel", "#00a89a"]], "note": "Prima storia costruita sulla base comune (body.fq). Spot rosso solo per testo ≥ 24px sui fondi chiari."}], "base": {"name": "Frequenze · base comune", "version": 1, "famiglie": {"data": "\"IBM Plex Mono\", ui-monospace, monospace"}, "tipo-dati": [{"name": "axis", "fontSize": "12px", "lineHeight": 1.3, "fontWeight": 400, "sample": "n. 1   n. 5   1991", "usage": "Assi, tick, sottotitoli e legende dei grafici in ogni sito."}, {"name": "caption", "fontSize": "12px", "lineHeight": 1.45, "fontWeight": 400, "sample": "Fonte: Wikipedia, Nevermind.", "usage": "Didascalia con la fonte sotto ogni grafico."}, {"name": "label", "fontSize": "13px", "lineHeight": 1.25, "fontWeight": 600, "letterSpacing": "0.06em", "sample": "STORIA ONLINE", "usage": "Etichette di stato, chip, nomi sulle mappe."}, {"name": "tooltip", "fontSize": "12px", "lineHeight": 1.35, "fontWeight": 400, "sample": "Nevermind · Nirvana · 1991 · n. 1", "usage": "Tooltip dei grafici."}], "spazi": [{"name": "space-1", "value": "6px", "usage": "Gap tra chip e righe di legenda."}, {"name": "space-2", "value": "12px", "usage": "Padding di schede e card."}, {"name": "space-3", "value": "18px", "usage": "Padding delle schede grandi."}, {"name": "space-4", "value": "28px", "usage": "Margini laterali di pagina e distanza titolo-grafico."}, {"name": "space-5", "value": "90px", "usage": "Distanza tra due grafici nella stessa sezione."}], "raggi": [{"name": "radius-none", "value": "0px", "usage": "Default di tutta la serie: card, chip, riquadri."}, {"name": "radius-dial", "value": "4px", "usage": "Solo la scala della manopola."}, {"name": "radius-dot", "value": "50%", "usage": "Pin della mappa e pallini delle serie."}], "ombre": [{"name": "shadow-panel", "value": "0 18px 50px rgba(0,0,0,0.6)", "usage": "Scheda della città nell'atlante."}, {"name": "shadow-glow", "value": "0 0 18px rgba(255,179,71,0.45)", "usage": "Alone ambra del decennio sintonizzato."}], "atlante-extra": [{"name": "needle", "value": {"atlante": "#ff5a36"}, "usage": "Ago della manopola dei decenni, con alone."}, {"name": "status-live", "value": {"atlante": "#ffb347"}, "usage": "Stato: storia online."}, {"name": "status-wip", "value": {"atlante": "#9fb7d9"}, "usage": "Stato: in lavorazione."}, {"name": "status-todo", "value": {"atlante": "#8d8574"}, "usage": "Stato: da raccontare."}]}}</script><!--/DATI-->
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const D=JSON.parse(document.getElementById('dati').textContent),P=D.pelli,B=D.base;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const VAR={ground:'--paper',surface:'--surface',ink:'--ink',muted:'--grey',hairline:'--hair',spot:'--spot','on-spot':'--on-spot'};
+const USO={ground:'Sfondo di pagina o di sezione.',surface:'Riquadro dei grafici, schede, passi.',ink:'Testo principale e contorni.',muted:'Didascalie, assi, metadati.',hairline:'Griglie, separatori, bordi sottili.',spot:"L'unico accento: azioni, focus, elemento attivo.",'on-spot':'Testo sopra un riempimento spot.'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur='grunge';try{cur=localStorage.getItem('fq-pelle')||cur}catch(e){}if(!P.find(p=>p.id===cur))cur='grunge';
+const copia=t=>{try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}const c=$('#copiato');c.textContent='Copiato: '+t;c.style.opacity=1;clearTimeout(copia.t);copia.t=setTimeout(()=>c.style.opacity=0,1400)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copia]');if(b)copia(b.dataset.copia)});
+// barra pelli
+$('#scelta').innerHTML=P.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="false"><i style="background:${p.colori.spot}"></i>${esc(p.nome)}</button>`).join('');
+$('#scelta').onclick=e=>{const b=e.target.closest('button');if(b)usa(b.dataset.p)};
+// tabelle statiche
+$('#tipo-dati').insertAdjacentHTML('beforeend',B['tipo-dati'].map(s=>`<tr><td class="camp">${s.name}</td><td class="camp">${s.fontSize} / ${s.fontWeight}</td><td style="font:${s.fontWeight} ${s.fontSize}/${s.lineHeight} var(--mono);${s.letterSpacing?'letter-spacing:'+s.letterSpacing:''}">${esc(s.sample)}</td><td>${esc(s.usage)}</td></tr>`).join(''));
+$('#spazi-t').insertAdjacentHTML('beforeend',B.spazi.map(s=>`<tr><td class="camp">${s.name}</td><td class="camp">${s.value}</td><td><div class="bar" style="width:${s.value}"></div></td><td>${esc(s.usage)}</td></tr>`).join(''));
+$('#forma-t').insertAdjacentHTML('beforeend',[...B.raggi,...B.ombre].map(s=>`<tr><td class="camp">${s.name}</td><td class="camp">${s.value}</td><td>${esc(s.usage)}</td></tr>`).join(''));
+// contrasti
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)};
+const cell=(a,b)=>{const r=cr(a,b);return `<td class="camp">${r.toFixed(1).replace('.',',')}:1 ${r>=4.5?'✓':r>=3?'· solo grande':'✗ solo riempimenti'}</td>`};
+$('#contrasti').insertAdjacentHTML('beforeend',P.flatMap(p=>{const r=[[p.nome,p.colori]];if(p.scuro)r.push([p.nome+' · scuro',p.scuro]);return r}).map(([n,c])=>`<tr><td>${esc(n)}</td>${cell(c.ink,c.surface)}${cell(c.muted,c.surface)}${cell(c.spot,c.surface)}</tr>`).join(''));
+// schede delle pelli
+$('#pelli-g').innerHTML=P.map(p=>`<article class="pelle" data-pelle="${p.id}"><div class="l">pelli/${p.id}.css · ${esc(p.font.titolo)} + ${esc(p.font.testo)}</div><h3>${esc(p.storia)}</h3><p>${esc(p.nome)} · ${esc(p.luogo)}</p>
+ <div class="strip">${p.serie.map(s=>`<i style="background:${s[1]}" title="${esc(s[0])}"></i>`).join('')}</div>
+ <div class="core">${Object.entries(p.colori).map(([k,v])=>`<span><b style="background:${v}"></b>${k}</span>`).join('')}</div>
+ <p class="nota">${esc(p.note)}</p><button class="prova" type="button" data-p="${p.id}">Prova questa pelle ↑</button></article>`).join('');
+$('#pelli-g').onclick=e=>{const b=e.target.closest('.prova');if(b){usa(b.dataset.p);scrollTo({top:$('#colori').offsetTop-60})}};
+// grafico dimostrativo
+const {el,tx,hov}=FQ,g=$('#demo-g');
+const dati=[[0,[1.8,3.1,6.2]],[1,[2.4,2.9,null]],[2,[1.1,2.2,4.8]],[3,[0.9,1.6,3.3]]];
+let attivi=new Set([0,1,2,3]);
+function disegna(p){g.innerHTML='';const H=270,T=30,mx=7,y=v=>T+H-v/mx*H,gr=el('g',{class:'grid'},g),ax=el('g',{class:'ax'},g);
+ [0,2,4,6].forEach(v=>{el('line',{x1:60,x2:990,y1:y(v),y2:y(v)},gr);tx(ax,48,y(v)+4,v,{'text-anchor':'end'})});
+ dati.forEach(([s,vals],i)=>{const x0=80+i*228,nome=p.serie[s][0];
+  vals.forEach((v,j)=>{const x=x0+j*62,gx=el('g',{class:'hit'+(attivi.has(s)?'':' dim')},g);
+   if(v==null){el('rect',{x,y:y(3),width:50,height:H+T-y(3),fill:'none',stroke:'var(--grey)','stroke-dasharray':'4 4'},gx);tx(gx,x+25,y(3)-8,'n.d.',{'text-anchor':'middle',class:'halo',fill:'var(--grey)'});hov(gx,`<b>${esc(nome)}</b> · album ${j+1} · dato mancante`);return}
+   el('rect',{x,y:y(v),width:50,height:H+T-y(v),fill:`var(--series-${s+1})`,stroke:'var(--ink)','stroke-width':1},gx);
+   tx(gx,x+25,y(v)-8,String(v).replace('.',','),{'text-anchor':'middle',class:'halo'});
+   hov(gx,`<b>${esc(nome)}</b> · album ${j+1} · ${String(v).replace('.',',')} mln`);
+   gx.onclick=()=>{$('#demo-card').innerHTML=`<b>${esc(nome)}</b> · album ${j+1}<br>${String(v).replace('.',',')} milioni di copie (dato dimostrativo). Qui la storia spiega perché.`}});
+  tx(ax,x0+87,H+T+24,nome.toUpperCase(),{'text-anchor':'middle'})})}
+function controlli(p){$('#demo-chip').innerHTML=dati.map(([s])=>`<button class="chip" type="button" data-s="${s}" aria-pressed="${attivi.has(s)}"><i class="pal" style="background:var(--series-${s+1})"></i>${esc(p.serie[s][0])}</button>`).join('');
+ $('#demo-lg').innerHTML=dati.map(([s])=>`<span><i style="background:var(--series-${s+1})"></i>${esc(p.serie[s][0])}</span>`).join('')+'<span><i class="dash"></i>dato mancante</span>'}
+$('#demo-chip').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const s=+b.dataset.s;attivi.has(s)?attivi.delete(s):attivi.add(s);const p=P.find(x=>x.id===cur);controlli(p);disegna(p)};
+// movimento
+function mov(){const m=$('#mov');m.innerHTML='';const gg=el('g',{class:'cresce'},m);[40,70,55,95,120,80,140,110].forEach((v,i)=>{const r=el('rect',{x:20+i*70,y:150-v,width:46,height:v,fill:`var(--series-${i%6+1})`,stroke:'var(--ink)'},gg);r.style.animationDelay=i*60+'ms'})}
+$('#rip').onclick=mov;
+// colori della pelle
+function usa(id){cur=id;try{localStorage.setItem('fq-pelle',id)}catch(e){}const p=P.find(x=>x.id===id);
+ $$('#scelta button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===id));
+ $$('.pelle-viva,#tipo-pelle').forEach(n=>n.dataset.pelle=id);
+ $('#tp-tit').textContent=p.storia;
+ $('#sw-core').innerHTML=Object.entries(p.colori).map(([k,v])=>`<div class="tk"><div class="c" style="background:${v}"></div><div class="t"><button type="button" data-copia="var(${VAR[k]})" title="Copia var(${VAR[k]})">${k}</button><div class="h">var(${VAR[k]}) · ${v}</div><p>${USO[k]}</p></div></div>`).join('');
+ $('#sw-serie').innerHTML=p.serie.map(([n,v],i)=>`<div class="tk"><div class="c" style="background:${v}"></div><div class="t"><button type="button" data-copia="var(--series-${i+1})">series-${i+1}</button><div class="h">${v}</div><p>${esc(n)}</p></div></div>`).join('');
+ controlli(p);disegna(p);mov()}
+usa(cur);
+// indice attivo
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.toc a.i').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+$$('section.s').forEach(s=>io.observe(s));
+});
+</script>
+</body>
+</html>
