@@ -38,6 +38,15 @@
   d.musicisti.forEach((m,i)=>{const g=FQ.el('g',{class:'hit',tabindex:0,role:'button'},nodi);FQ.el('circle',{cx:mx(i),cy:ym,r:7,fill:m.band.length>1?'var(--ink)':'var(--surface)',stroke:'var(--ink)','stroke-width':1.5},g);
    FQ.tx(g,mx(i),ym+22,m.nome,{'text-anchor':'end',transform:`rotate(-40 ${mx(i)} ${ym+22})`,class:'halo'});g.onclick=()=>sel('m',i);FQ.hov(g,`<b>${m.nome}</b> · ${m.band.map(b=>d.band[b].nome).join(', ')}`)});
   svg.addEventListener('click',e=>{if(e.target===svg)sel()})};
+ /* Linea del tempo (aggiunta in v1): una riga per gruppo, barre per i periodi, croci per gli eventi, tratteggio per i dati mancanti.
+    FQ.linea(svg,{da,a,righe:[{nome,serie,periodi:[[da,a]],eventi:[[anno,'testo']],mancanti:[[da,a]]}]}) */
+ FQ.linea=(svg,d)=>{const W=1000,rh=46,H=40+d.righe.length*rh+30,x0=170,x=v=>x0+(v-d.da)/(d.a-d.da)*(W-x0-20);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';
+  const ax=FQ.el('g',{class:'ax'},svg),gr=FQ.el('g',{class:'grid'},svg),step=(d.a-d.da)>20?5:1;
+  for(let v=Math.ceil(d.da/step)*step;v<=d.a;v+=step){FQ.el('line',{x1:x(v),x2:x(v),y1:30,y2:H-30},gr);FQ.tx(ax,x(v),H-12,v,{'text-anchor':'middle'})}
+  d.righe.forEach((r,i)=>{const y=40+i*rh+rh/2,c=`var(--series-${r.serie})`;FQ.tx(svg,x0-12,y+4,r.nome,{'text-anchor':'end','font-weight':600});
+   (r.mancanti||[]).forEach(([a,b])=>{const g=FQ.el('g',{class:'hit'},svg);FQ.el('rect',{x:x(a),y:y-9,width:x(b)-x(a),height:18,fill:'none',stroke:'var(--grey)','stroke-dasharray':'4 4'},g);FQ.hov(g,`<b>${r.nome}</b> · ${a}–${b} · dato mancante`)});
+   (r.periodi||[]).forEach(([a,b])=>{const g=FQ.el('g',{class:'hit'},svg);FQ.el('rect',{x:x(a),y:y-9,width:Math.max(3,x(b)-x(a)),height:18,fill:c,stroke:'var(--ink)'},g);FQ.hov(g,`<b>${r.nome}</b> · ${a}–${b}`)});
+   (r.eventi||[]).forEach(([a,t])=>{const g=FQ.el('g',{class:'hit'},svg),X=x(a);FQ.el('path',{d:`M${X-6} ${y-6}L${X+6} ${y+6}M${X+6} ${y-6}L${X-6} ${y+6}`,stroke:'var(--ink)','stroke-width':2.5},g);FQ.el('circle',{cx:X,cy:y,r:10,fill:'transparent'},g);FQ.hov(g,`<b>${r.nome}</b> · ${a} · ${t}`)})})};
  /* Ancore: gli id delle sezioni nascono dal titolo (es. #da-aberdeen-al-numero-1).
     I vecchi indirizzi (#t5, #c03) restano validi grazie a data-vecchio sulla sezione. */
  function ancora(){const h=decodeURIComponent(location.hash.slice(1));if(!h||document.getElementById(h))return;
