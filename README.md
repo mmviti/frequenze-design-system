@@ -1,6 +1,6 @@
 # Frequenze · design
 
-La base comune di [Frequenze](https://mmviti.github.io/frequenze/), l'atlante dei generi musicali raccontati con i dati: token, componenti e pelli dei generi. Documentazione navigabile: **https://mmviti.github.io/frequenze-design/**
+La base comune di [Frequenze](https://mmviti.github.io/frequenze/), l'atlante dei generi musicali raccontati con i dati: token, componenti e pelli dei generi. Documentazione navigabile: **https://mmviti.github.io/frequenze-design-system/**
 
 | Cartella | Cosa contiene |
 | --- | --- |
@@ -13,9 +13,9 @@ La base comune di [Frequenze](https://mmviti.github.io/frequenze/), l'atlante de
 ## Nuova storia
 
 ```html
-<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design/base/v1/frequenze.css">
-<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design/pelli/thrash.css">
-<script src="https://mmviti.github.io/frequenze-design/base/v1/frequenze.js" defer></script>
+<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css">
+<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/pelli/thrash.css">
+<script src="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.js" defer></script>
 …
 <body class="fq" data-pelle="thrash" data-fq-root="../">
 ```
