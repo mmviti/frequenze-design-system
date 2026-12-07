@@ -144,8 +144,8 @@ svg text{font-family:'IBM Plex Mono',monospace;font-size:13px;fill:currentColor}
 @media (max-width:860px){.fh b{font-size:21px}.fig .fh{margin:0 0 6px}.fig .fh b{font-size:18px}.fig .fh span,.fig .fh em{display:none}.fig .ctrl{flex-wrap:nowrap;overflow-x:auto}.fig .ctrl button{flex:none}.scrolly .fig{height:60vh}}
 
 /* track 02: flanella sbiadita, come una camicia passata in fotocopiatrice */
-#t2{position:relative;isolation:isolate}
-#t2::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+#la-radice-comune{position:relative;isolation:isolate}
+#la-radice-comune::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:
   repeating-linear-gradient(90deg,rgba(181,56,31,.07) 0 34px,transparent 34px 46px,rgba(20,20,20,.05) 46px 50px,transparent 50px 96px),
   repeating-linear-gradient(0deg,rgba(181,56,31,.06) 0 34px,transparent 34px 46px,rgba(20,20,20,.045) 46px 50px,transparent 50px 96px),

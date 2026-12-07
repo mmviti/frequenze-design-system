@@ -26,5 +26,12 @@
   const f=document.createElement('footer');f.className='fq-foot'+(document.body.dataset.fqFoot==='fixed'?' fixed':'');f.setAttribute('aria-label','Frequenze');
   f.innerHTML=`<b>FREQUENZE</b><a href="${r||'./'}">Atlante</a><a href="${r}fonti/">Fonti</a><a href="${r}risorse/">Risorse</a><a href="${r}il-progetto/">Il progetto</a><a href="${r}chi-sono/">Chi sono</a>`;document.body.appendChild(f)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',footer);else footer();
+ /* Ancore: gli id delle sezioni nascono dal titolo (es. #da-aberdeen-al-numero-1).
+    I vecchi indirizzi (#t5, #c03) restano validi grazie a data-vecchio sulla sezione. */
+ function ancora(){const h=decodeURIComponent(location.hash.slice(1));if(!h||document.getElementById(h))return;
+  const n=document.querySelector('[data-vecchio="'+h.replace(/"/g,'')+'"]');if(!n)return;
+  history.replaceState(null,'','#'+n.id);n.scrollIntoView()}
+ addEventListener('hashchange',ancora);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(ancora,0));else ancora();
  window.FQ=FQ;
 })();
