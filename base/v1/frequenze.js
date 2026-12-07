@@ -26,6 +26,18 @@
   const f=document.createElement('footer');f.className='fq-foot'+(document.body.dataset.fqFoot==='fixed'?' fixed':'');f.setAttribute('aria-label','Frequenze');
   f.innerHTML=`<b>FREQUENZE</b><a href="${r||'./'}">Atlante</a><a href="${r}fonti/">Fonti</a><a href="${r}risorse/">Risorse</a><a href="${r}il-progetto/">Il progetto</a><a href="${r}chi-sono/">Chi sono</a>`;document.body.appendChild(f)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',footer);else footer();
+ /* Albero delle formazioni (aggiunto in v1): band in alto, musicisti in basso, un filo per ogni band in cui hanno suonato.
+    FQ.albero(svg,{band:[{nome,serie}],musicisti:[{nome,band:[indici]}]}). Tocca un musicista o una band per isolarne i legami.
+    Chi ha suonato in più band è un pallino pieno. Colori: series-N della band. */
+ FQ.albero=(svg,d)=>{const W=1000,H=380,nb=d.band.length,nm=d.musicisti.length;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';
+  const bx=i=>80+i*(W-160)/Math.max(1,nb-1),mx=i=>90+i*(W-130)/Math.max(1,nm-1),yb=40,ym=260,fili=FQ.el('g',{},svg),nodi=FQ.el('g',{},svg);
+  const L=[];d.musicisti.forEach((m,i)=>m.band.forEach(b=>{L.push({m:i,b,el:FQ.el('path',{d:`M${mx(i)} ${ym}C${mx(i)} ${(ym+yb)/2} ${bx(b)} ${(ym+yb)/2} ${bx(b)} ${yb+14}`,fill:'none',stroke:`var(--series-${d.band[b].serie})`,'stroke-width':2,opacity:.75},fili)})}));
+  const sel=(tipo,i)=>{L.forEach(l=>l.el.classList.toggle('dim',i!=null&&(tipo==='m'?l.m!==i:l.b!==i)))};
+  d.band.forEach((b,i)=>{const g=FQ.el('g',{class:'hit',tabindex:0,role:'button'},nodi);FQ.el('rect',{x:bx(i)-60,y:yb-14,width:120,height:28,fill:`var(--series-${b.serie})`,stroke:'var(--ink)'},g);
+   FQ.tx(g,bx(i),yb+4,b.nome,{'text-anchor':'middle',class:'halo','font-weight':600});g.onclick=()=>sel('b',i);FQ.hov(g,`<b>${b.nome}</b> · ${d.musicisti.filter(m=>m.band.includes(i)).length} musicisti`)});
+  d.musicisti.forEach((m,i)=>{const g=FQ.el('g',{class:'hit',tabindex:0,role:'button'},nodi);FQ.el('circle',{cx:mx(i),cy:ym,r:7,fill:m.band.length>1?'var(--ink)':'var(--surface)',stroke:'var(--ink)','stroke-width':1.5},g);
+   FQ.tx(g,mx(i),ym+22,m.nome,{'text-anchor':'end',transform:`rotate(-40 ${mx(i)} ${ym+22})`,class:'halo'});g.onclick=()=>sel('m',i);FQ.hov(g,`<b>${m.nome}</b> · ${m.band.map(b=>d.band[b].nome).join(', ')}`)});
+  svg.addEventListener('click',e=>{if(e.target===svg)sel()})};
  /* Ancore: gli id delle sezioni nascono dal titolo (es. #da-aberdeen-al-numero-1).
     I vecchi indirizzi (#t5, #c03) restano validi grazie a data-vecchio sulla sezione. */
  function ancora(){const h=decodeURIComponent(location.hash.slice(1));if(!h||document.getElementById(h))return;
