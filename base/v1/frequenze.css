@@ -65,3 +65,14 @@
 }
 @media (prefers-reduced-motion:reduce){.fq *{transition:none!important;animation:none!important}}
 @media (max-width:600px){.fq-foot.fixed{flex-wrap:nowrap;overflow-x:auto;gap:18px;padding:0 16px}.fq-foot.fixed b{display:none}.fq-foot.fixed a{white-space:nowrap}}
+/* testo e tavola (aggiunto in v1, compatibile): testo del capitolo e illustrazione affiancati.
+   <div class="tt"><div class="tt-testo">…</div><figure class="tt-tavola"><svg…/><figcaption>…</figcaption></figure></div>
+   .tt.inv mette la tavola a sinistra. Sotto i 900px la tavola va sotto il testo. */
+.fq .tt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4vw;align-items:center;margin:0 0 30px}
+.fq .tt.inv{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.fq .tt.inv .tt-tavola{order:-1}
+.fq .tt-testo>:first-child{margin-top:0}
+.fq .tt-tavola{margin:0}
+.fq .tt-tavola svg,.fq .tt-tavola img{display:block;width:100%;height:auto}
+.fq .tt-tavola figcaption{font:12px/1.4 'IBM Plex Mono',monospace;color:var(--grey);margin-top:6px}
+@media (max-width:900px){.fq .tt,.fq .tt.inv{grid-template-columns:1fr}.fq .tt.inv .tt-tavola{order:0}}

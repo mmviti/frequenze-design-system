@@ -121,7 +121,7 @@ body>.fq-foot{margin-left:var(--toc)}
   <h4>Fondamenta</h4>
   <a class="i" href="#principi">Principi</a><a class="i" href="#colori">Colori</a><a class="i" href="#tipografia">Tipografia</a><a class="i" href="#spazi">Spazi e forma</a>
   <h4>Componenti</h4>
-  <a class="i" href="#scaletta">Scaletta</a><a class="i" href="#cornice">Cornice dei grafici</a><a class="i" href="#chip">Chip</a><a class="i" href="#tooltip">Tooltip</a><a class="i" href="#scheda">Scheda</a><a class="i" href="#scrolly">Scrollytelling</a><a class="i" href="#footer">Footer</a>
+  <a class="i" href="#scaletta">Scaletta</a><a class="i" href="#testo-tavola">Testo e tavola</a><a class="i" href="#cornice">Cornice dei grafici</a><a class="i" href="#chip">Chip</a><a class="i" href="#tooltip">Tooltip</a><a class="i" href="#scheda">Scheda</a><a class="i" href="#scrolly">Scrollytelling</a><a class="i" href="#footer">Footer</a>
   <h4>Pelli</h4>
   <a class="i" href="#pelli">I generi</a><a class="i" href="#nuova-pelle">Una pelle nuova</a>
   <h4>Movimento</h4>
@@ -208,8 +208,44 @@ body>.fq-foot{margin-left:var(--toc)}
 &lt;script&gt;document.addEventListener('DOMContentLoaded',()=&gt;<b>FQ.scaletta()</b>)&lt;/script&gt;</pre></details>
 </section>
 
+<section class="s" id="testo-tavola">
+ <h2><span class="n">06</span>Testo e tavola</h2>
+ <p class="intro">L'apertura di un capitolo: testo a sinistra, illustrazione disegnata nel codice a destra. Un'illustrazione non resta mai da sola su una riga con lo spazio vuoto accanto. Su telefono la tavola va sotto il testo.</p>
+ <span class="path">.tt · .tt-testo · .tt-tavola · .tt.inv</span>
+ <div class="palco fq pelle-viva">
+  <div class="ctrl" id="tt-ctrl" style="margin-bottom:22px"><button class="chip" type="button" aria-pressed="true" data-v="">Tavola a destra</button><button class="chip" type="button" aria-pressed="false" data-v="inv">Tavola a sinistra</button></div>
+  <div class="tt" id="tt-demo">
+   <div class="tt-testo">
+    <p class="m" style="color:var(--spot);letter-spacing:.12em;font-size:12px;margin:0 0 10px">TRACCIA 05 · 1987–1994</p>
+    <h3 style="font:400 clamp(34px,4.4vw,56px)/1 var(--fq-title);margin:0 0 12px">Da Aberdeen al numero 1</h3>
+    <p style="font:18px/1.6 var(--fq-text);margin:0 0 12px">La band nasce in una cittadina di porto, registra il primo album in trenta ore e quattro anni dopo è in cima alla classifica. Il capitolo apre così: poche frasi con i numeri chiave e, accanto, la tavola.</p>
+    <p style="font:18px/1.6 var(--fq-text);margin:0">Sotto, il grafico del capitolo prende tutta la larghezza.</p>
+   </div>
+   <figure class="tt-tavola"><svg viewBox="0 0 400 300" role="img" aria-label="Illustrazione: un amplificatore e un disco">
+    <rect width="400" height="300" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+    <g stroke="var(--ink)" stroke-width="2">
+     <rect x="40" y="70" width="170" height="190" fill="var(--ink)"/>
+     <rect x="52" y="82" width="146" height="34" fill="var(--paper)"/>
+     <circle cx="125" cy="190" r="52" fill="var(--grey)"/><circle cx="125" cy="190" r="20" fill="var(--spot)"/>
+     <g fill="var(--ink)"><circle cx="72" cy="99" r="7"/><circle cx="102" cy="99" r="7"/><circle cx="132" cy="99" r="7"/><circle cx="162" cy="99" r="7"/></g>
+     <circle cx="295" cy="175" r="78" fill="var(--ink)"/>
+     <circle cx="295" cy="175" r="60" fill="none" stroke="var(--grey)" stroke-width="1"/><circle cx="295" cy="175" r="44" fill="none" stroke="var(--grey)" stroke-width="1"/>
+     <circle cx="295" cy="175" r="26" fill="var(--series-1)"/><circle cx="295" cy="175" r="4" fill="var(--surface)"/>
+    </g>
+    <path d="M210 230 C 250 280, 330 280, 380 250" fill="none" stroke="var(--spot)" stroke-width="4"/>
+    <rect x="232" y="40" width="10" height="10" fill="var(--series-2)"/><rect x="250" y="40" width="10" height="10" fill="var(--series-3)"/><rect x="268" y="40" width="10" height="10" fill="var(--series-4)"/>
+   </svg><figcaption>Un amplificatore e un disco. Tavola disegnata nel codice con i colori della pelle.</figcaption></figure>
+  </div>
+ </div>
+ <p class="dida">L'illustrazione usa solo le variabili della pelle (<code>--ink</code>, <code>--spot</code>, <code>--series-N</code>…), quindi cambia genere da sola.</p>
+ <details><summary>Codice</summary><pre>&lt;div class="tt"&gt;            <b>&lt;!-- .tt inv: tavola a sinistra --&gt;</b>
+  &lt;div class="tt-testo"&gt;&lt;h2&gt;Titolo del capitolo&lt;/h2&gt;&lt;p&gt;…&lt;/p&gt;&lt;/div&gt;
+  &lt;figure class="tt-tavola"&gt;&lt;svg viewBox="0 0 400 300"&gt;…&lt;/svg&gt;&lt;figcaption&gt;…&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;</pre></details>
+</section>
+
 <section class="s" id="cornice">
- <h2><span class="n">06</span>Cornice dei grafici</h2>
+ <h2><span class="n">07</span>Cornice dei grafici</h2>
  <p class="intro">Ogni grafico ha la stessa cornice: titolo che dice la scoperta, sottotitolo con misura e periodo, legenda in riga, riquadro <code>surface</code> e didascalia con la fonte. Il grafico qui sotto è vivo: passa sulle barre, tocca le chip.</p>
  <span class="path">.cf · h3 · .sub2 · .lg · .scr · .cap</span>
  <div class="palco pelle-viva fq">
@@ -232,7 +268,7 @@ body>.fq-foot{margin-left:var(--toc)}
 </section>
 
 <section class="s" id="chip">
- <h2><span class="n">07</span>Chip</h2>
+ <h2><span class="n">08</span>Chip</h2>
  <p class="intro">I filtri dei grafici: scelta singola per cambiare vista, multipla per i gruppi da mostrare. Lo stato sta in <code>aria-pressed</code>; il pieno è <code>ink</code>, quindi si inverte da solo sui fondi scuri.</p>
  <span class="path">button.chip[aria-pressed]</span>
  <div class="palco fq pelle-viva"><div class="stati">
@@ -243,21 +279,21 @@ body>.fq-foot{margin-left:var(--toc)}
 </section>
 
 <section class="s" id="tooltip">
- <h2><span class="n">08</span>Tooltip</h2>
+ <h2><span class="n">09</span>Tooltip</h2>
  <p class="intro">Segue il puntatore sui segni e riassume il dato in una riga, nel formato <code>Nome · gruppo · anno · valore</code>. Nasce da solo al primo <code>FQ.hov</code>. Sul telefono non compare: al tocco si apre la scheda.</p>
  <span class="path">.fq-tip · FQ.hov(nodo, html)</span>
  <div class="palco fq pelle-viva"><div class="fq-tip" role="tooltip"><b>Nevermind</b> · Nirvana · 1991 · n. 1</div><p class="dida">Fermo per l'esempio; nei grafici appare al passaggio.</p></div>
 </section>
 
 <section class="s" id="scheda">
- <h2><span class="n">09</span>Scheda</h2>
+ <h2><span class="n">10</span>Scheda</h2>
  <p class="intro">La scheda racconta il contesto di un segno: titolo, metadati in mono, due o tre frasi con i numeri verificati. Bordo <code>ink</code> di 2px, fondo del tema.</p>
  <span class="path">.card</span>
  <div class="palco fq pelle-viva"><div class="card" style="max-width:320px"><b style="font:400 22px/1.1 var(--fq-title)">Ten</b><br><span style="color:var(--grey)">Pearl Jam · agosto 1991 · Epic</span><br><span style="font-family:var(--fq-text);font-size:14px">Esce un mese prima di Nevermind e lo supera nelle vendite totali negli anni successivi.</span></div></div>
 </section>
 
 <section class="s" id="scrolly">
- <h2><span class="n">10</span>Scrollytelling</h2>
+ <h2><span class="n">11</span>Scrollytelling</h2>
  <p class="intro">Testo a sinistra in passi, grafico fisso a destra. Il passo in vista è pieno, gli altri sono attenuati. Su telefono il grafico sale sopra il testo.</p>
  <span class="path">.scrolly · .step(.on) · .fig</span>
  <div class="palco fq pelle-viva"><div class="scrolly" style="grid-template-columns:1fr 1fr">
@@ -267,7 +303,7 @@ body>.fq-foot{margin-left:var(--toc)}
 </section>
 
 <section class="s" id="footer">
- <h2><span class="n">11</span>Footer</h2>
+ <h2><span class="n">12</span>Footer</h2>
  <p class="intro">Uguale in tutte le pagine, in tutte le pelli: i colori sono quelli dell'atlante. Non si scrive a mano, lo aggiunge <code>frequenze.js</code> leggendo <code>data-fq-root</code>. Quello vero è in fondo a questa pagina.</p>
  <span class="path">.fq-foot · .fq-foot.fixed</span>
  <div class="palco" style="padding:0"><footer class="fq-foot" aria-label="Esempio"><b>FREQUENZE</b><a href="https://mmviti.github.io/frequenze/">Atlante</a><a href="https://mmviti.github.io/frequenze/fonti/">Fonti</a><a href="https://mmviti.github.io/frequenze/risorse/">Risorse</a><a href="https://mmviti.github.io/frequenze/il-progetto/">Il progetto</a><a href="https://mmviti.github.io/frequenze/chi-sono/">Chi sono</a></footer></div>
@@ -276,12 +312,12 @@ body>.fq-foot{margin-left:var(--toc)}
 
 <div class="gruppo"><div class="et">Pelli</div>
 <section class="s" id="pelli">
- <h2><span class="n">12</span>I generi</h2>
+ <h2><span class="n">13</span>I generi</h2>
  <p class="intro">Una pelle è un file CSS che ridefinisce i colori, le serie e i due font di un genere. I valori sono presi dalle storie online; nessuna storia online è stata toccata.</p>
  <div class="pelli" id="pelli-g"></div>
 </section>
 <section class="s" id="nuova-pelle">
- <h2><span class="n">13</span>Una pelle nuova</h2>
+ <h2><span class="n">14</span>Una pelle nuova</h2>
  <ol class="intro" style="padding-left:20px">
   <li>Aggiungi il genere a <code>tokens/pelli.json</code>: sette colori, sei serie con il nome della band, due font di Google Fonts.</li>
   <li>Lancia <code>python3 strumenti/genera.py</code>: crea <code>pelli/&lt;genere&gt;.css</code> e aggiorna questa pagina.</li>
@@ -294,7 +330,7 @@ body>.fq-foot{margin-left:var(--toc)}
 
 <div class="gruppo"><div class="et">Movimento</div>
 <section class="s" id="movimento">
- <h2><span class="n">14</span>Ingressi</h2>
+ <h2><span class="n">15</span>Ingressi</h2>
  <p class="intro">I grafici si disegnano una volta sola, quando entrano in vista: barre che crescono, linee che si tracciano, cerchi che compaiono, con ritardi sfalsati di 25–120 ms. Con <code>prefers-reduced-motion</code> tutto è fermo.</p>
  <div class="palco fq pelle-viva"><svg id="mov" viewBox="0 0 600 160" style="width:100%;max-width:600px;display:block"></svg>
   <button class="rip" type="button" id="rip">↻ Ripeti</button><p class="dida">Le barre crescono dal basso, una dopo l'altra, ogni 60 ms.</p></div>
@@ -303,7 +339,7 @@ body>.fq-foot{margin-left:var(--toc)}
 
 <div class="gruppo"><div class="et">Uso</div>
 <section class="s" id="uso">
- <h2><span class="n">15</span>Nuova storia</h2>
+ <h2><span class="n">16</span>Nuova storia</h2>
  <p class="intro">Le nuove storie caricano la base e la loro pelle da questo repository. Anche le storie già online caricano da qui la base e il proprio stile completo, in <code>storie/&lt;genere&gt;.css</code>, spostato dalle pagine senza modifiche: chi cambia quei file cambia la storia online.</p>
  <pre>&lt;head&gt;
   &lt;link rel="stylesheet" href="<b>https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css</b>"&gt;
@@ -318,10 +354,10 @@ body>.fq-foot{margin-left:var(--toc)}
  <p class="dida">Il body deve avere sia <code>class="fq"</code> (attiva i componenti) sia <code>data-pelle</code> (attiva i colori).</p>
 </section>
 <section class="s" id="versioni">
- <h2><span class="n">16</span>Versioni</h2>
+ <h2><span class="n">17</span>Versioni</h2>
  <p class="intro">La base sta in una cartella con il numero di versione. Una modifica che cambia l'aspetto delle storie esistenti va in <code>base/v2/</code>, così chi usa <code>v1</code> non si accorge di niente. Correzioni piccole e compatibili restano in <code>v1</code>.</p>
  <table class="tab"><tr><th>Versione</th><th>Data</th><th>Cosa contiene</th></tr>
- <tr><td class="camp">v1</td><td>dicembre 2026</td><td>Footer, scaletta, cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono. Uguale a <code>/comune/</code> del sito.</td></tr></table>
+ <tr><td class="camp">v1</td><td>dicembre 2026</td><td>Footer, scaletta, testo e tavola, cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono. Uguale a <code>/comune/</code> del sito.</td></tr></table>
 </section>
 </div>
 </main>
@@ -376,6 +412,7 @@ $('#demo-chip').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const
 // movimento
 function mov(){const m=$('#mov');m.innerHTML='';const gg=el('g',{class:'cresce'},m);[40,70,55,95,120,80,140,110].forEach((v,i)=>{const r=el('rect',{x:20+i*70,y:150-v,width:46,height:v,fill:`var(--series-${i%6+1})`,stroke:'var(--ink)'},gg);r.style.animationDelay=i*60+'ms'})}
 $('#rip').onclick=mov;
+$('#tt-ctrl').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#tt-ctrl .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));$('#tt-demo').className='tt'+(b.dataset.v?' '+b.dataset.v:'')};
 // colori della pelle
 function usa(id){cur=id;try{localStorage.setItem('fq-pelle',id)}catch(e){}const p=P.find(x=>x.id===id);
  $$('#scelta button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===id));
