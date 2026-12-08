@@ -2,7 +2,7 @@
    prima dello script della pagina. Espone l'oggetto globale FQ.
    - Footer: inserito da solo in fondo al <body>. La radice del sito si legge da
      <body data-fq-root="../">; data-fq-foot="fixed" lo fissa in basso (atlante).
-   - Helper per le storie: FQ.el, FQ.tx, FQ.$, FQ.$$, FQ.hov, FQ.scaletta, FQ.fmtD, FQ.yf. */
+   - Helper per le storie: FQ.el, FQ.tx, FQ.$, FQ.$$, FQ.hov, FQ.scaletta, FQ.fmtD, FQ.yf, FQ.segni. */
 (function(){
  const NS='http://www.w3.org/2000/svg';
  const FQ={};
@@ -54,5 +54,14 @@
   history.replaceState(null,'','#'+n.id);n.scrollIntoView()}
  addEventListener('hashchange',ancora);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(ancora,0));else ancora();
+ /* Segni dei grafici Observable Plot (aggiunto in v1): collega tooltip, tocco ed evidenziazione ai segni di un grafico.
+    Nel grafico dai al segno una classe: Pl.dot(dati,{…,className:'album'}). Non usare ariaLabel: per Plot è un canale
+    per elemento, e il gruppo resta etichettato col tipo di segno (dot, bar…).
+    FQ.segni(svg,'album',dati,{html:d=>…, tocco:d=>…, entra:d=>…}) — entra riceve null quando il puntatore esce.
+    Funziona anche con più gruppi della stessa classe (un segno per dato): li prende in ordine. */
+ FQ.segni=(fig,classe,dati,o={})=>{const ns=[...fig.querySelectorAll('g.'+classe+'>*')];
+  ns.forEach((n,i)=>{const d=dati[i];if(d===undefined)return;n.classList.add('hit');
+   if(o.html)FQ.hov(n,()=>o.html(d));if(o.tocco)n.addEventListener('click',()=>o.tocco(d));
+   if(o.entra){n.addEventListener('mouseenter',()=>o.entra(d));n.addEventListener('mouseleave',()=>o.entra(null))}});return ns};
  window.FQ=FQ;
 })();

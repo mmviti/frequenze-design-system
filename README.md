@@ -1,14 +1,14 @@
 # Frequenze · design
 
-La base comune di [Frequenze](https://mmviti.github.io/frequenze/), l'atlante dei generi musicali raccontati con i dati: token, componenti e pelli dei generi. Documentazione navigabile: **https://mmviti.github.io/frequenze-design-system/**
+La base comune di [Frequenze](https://mmviti.github.io/frequenze/), l'atlante dei generi musicali raccontati con i dati: token, componenti e stili dei generi. Documentazione navigabile: **https://mmviti.github.io/frequenze-design-system/**
 
 | Cartella | Cosa contiene |
 | --- | --- |
 | `base/v1/` | `frequenze.css` (footer, scaletta, cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono) e `frequenze.js` (footer automatico e helper `FQ`). Uguali a `/comune/` del sito. |
-| `pelli/` | Una pelle per genere: colori, serie dei grafici e font. Generate, non modificarle a mano. |
-| `tokens/` | `pelli.json` (fonte delle pelli), `base.json` (tipo dei dati, spazi, raggi, ombre), `tokens.json` (tutto insieme, generato). |
-| `storie/` | Lo stile completo delle storie già online (grunge, punk, nu metal, ska e reggae), spostato dalle pagine senza modifiche. Ogni storia carica il suo file. |
-| `strumenti/genera.py` | Rigenera pelli, `tokens.json` e i dati della pagina dopo una modifica a `tokens/*.json`. |
+| `pelli/` | Uno stile per genere: colori, serie dei grafici e font. Generati, non modificarli a mano. |
+| `tokens/` | `pelli.json` (fonte degli stili), `base.json` (tipo dei dati, spazi, raggi, ombre), `tokens.json` (tutto insieme, generato). |
+| `storie/` | Il foglio di stile completo delle storie già online (grunge, punk, nu metal, ska e reggae, rock and roll), spostato dalle pagine senza modifiche. Ogni storia carica il suo file. |
+| `strumenti/genera.py` | Rigenera stili, `tokens.json` e i dati della pagina dopo una modifica a `tokens/*.json`. |
 | `index.html` | Il sito di documentazione (GitHub Pages, branch `main`, cartella root). |
 
 ## Nuova storia
@@ -20,5 +20,7 @@ La base comune di [Frequenze](https://mmviti.github.io/frequenze/), l'atlante de
 …
 <body class="fq" data-pelle="thrash" data-fq-root="../">
 ```
+
+Nel codice i nomi tecnici restano `pelli/`, `tokens/pelli.json` e `data-pelle`: le storie online li usano, quindi cambia solo la parola nei testi.
 
 Le storie già online caricano `base/v1/` e il loro file in `storie/`: cambiarli cambia la storia online. Una modifica che cambia l'aspetto va in `base/v2/`.
