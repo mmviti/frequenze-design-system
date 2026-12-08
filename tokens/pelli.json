@@ -59,6 +59,16 @@
       "scuro": {"ground": "#1d1712", "surface": "#271f19", "ink": "#f3ead7", "muted": "#cbbfa6", "hairline": "#5a4a3a", "spot": "#f2b705", "on-spot": "#1d1712", "serie": ["#d9532b", "#5b82c4", "#3f9a63", "#c8427f", "#8a6cc4", "#b08a3e"]},
       "serie": [["Elvis Presley", "#d9532b"], ["Johnny Cash", "#5b82c4"], ["Carl Perkins", "#3f9a63"], ["Jerry Lee Lewis", "#c8427f"], ["Roy Orbison", "#8a6cc4"], ["Kings of Rhythm", "#b08a3e"]],
       "note": "Etichetta gialla di un 78 giri e manifesto da concerto (classe .scuro per le sezioni scure). Giallo sole #f2b705 solo riempimento sui fondi chiari; sullo scuro diventa lo spot. Spot rosso mattone su ground solo per testo ≥ 24px (4,2:1), su surface anche piccolo (4,7:1)."
+    },
+    {
+      "id": "bossa-nova", "nome": "Bossa nova", "storia": "Desafinado", "luogo": "Rio de Janeiro, 1956–1967",
+      "font": {"titolo": "Jost", "testo": "Source Serif 4", "google": "Jost:wght@300;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600"},
+      "fallback": {"titolo": "Futura, sans-serif", "testo": "Georgia, serif"},
+      "colori": {"ground": "#f7f4ee", "surface": "#fffdf8", "ink": "#141414", "muted": "#5b5852", "hairline": "#d9d4ca", "spot": "#c8231a", "on-spot": "#fffdf8"},
+      "scuro": {"ground": "#141414", "surface": "#1d1c1a", "ink": "#f7f4ee", "muted": "#bdb8ae", "hairline": "#34332f", "spot": "#ff6b5e", "on-spot": "#141414",
+                "serie": ["#5b9bd0", "#ff6b5e", "#b48ad6", "#f0a35e", "#5fbf86", "#3fc1c6"]},
+      "serie": [["Jobim", "#1f5f8b"], ["João Gilberto", "#c8231a"], ["Vinicius de Moraes", "#7a4fa0"], ["Nara Leão", "#d9731a"], ["Carlos Lyra", "#2f7d4f"], ["Roberto Menescal", "#13858a"]],
+      "note": "Copertina Elenco: le copertine bianche e nere dei dischi Elenco (1963–68) con i punti rossi. Carta chiara e notte del Beco das Garrafas (classe .scuro). Un solo rosso, che sul nero si schiarisce a #ff6b5e. #d9731a (Nara) e #e0b43a (Astrud) solo come riempimenti con contorno, mai testo sul chiaro."
     }
   ]
 }
