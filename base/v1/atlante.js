@@ -19,6 +19,8 @@ FQ.viste=function(el,cambia){
 /* terre: griglia di 2° (88 righe da 86°N, 180 colonne da 179°W), un bit per cella, da Natural Earth 110m */
 const LAND='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg/3P/XwAAAAAAAAAAAAAAAAAAAAAAwPv3//8fAMAPAAAA8AAAAAAAAAAAAISC5////wAAJgAAAAAAAAAAAAAAAACymQEA//8PAAAAAHAAoH8AGAAAAAAA8AAIAMD//wAAAABgAOD/AQAAAAAAAID7M/4B/P8DAAAAAAO7//8/8AEAAP4Hhf+M+4D/fwAA8AEAsP//////gzD4//8P5xse+D8AAMD/k///////////3v////9/4Ib/QAcA/8f//////////w/A/////ykc8AM4APj+/v////////9/gP////8HOAAeAADg5///////////9wPwj///f4AnAAAAAH7i/////////4cBABiA//8P+AcAAIAAw/////////8ABgBAAPD//wP/AAAACBT+////////B3AAAACA/v///R8AAGDC//////////8AAwAAAMD//5//AwAAev//////////PxAAAAAA9P///yEAAAD8//////////8CAAAAAAD+//8fDwAA8P//////////DwAAAAAA8P///wsAAAD+/+Hj/////38AAAAAAAD///8nAAAA4MsPvP//////YwAAAAAA8P//fwAAAOBP84jz/////wcBAAAAAAD///8BAAAAPgT5f/7///87EAAAAAAA4P//DwAAAMADo//n////HwMAAAAAAAD+//8AAAAAwAcA//////9jDAAAAAAAgP//BwAAAMB/APD/////PxgAAAAAAADw/z8AAAAA/j+D//////+HAAAAAAAAAP2fAQAAAOD////7////fwAAAAAAAADgPyAAAAAA//9/P/////8HAAAAAAAAAPgBAgAAAPj///eH////PwAAAAAAAAAAHwAAAADA/////gf///8FAAAAAAAAAOABBAAAAPz//8//4H//BwAAAAAAAAAAPoIBAADA/////Qf88QcAAAAAAAAAAIA/CAEAAPz//58/gA9+QAAAAAAAAAAAoAMAAADA////+wA4oA8EAAAAAAAAAADwAAAAAPz//38DgAP4wQAAAAAAAAAAAAgAAADA////jwAwgB4QAAAAAAAAAACA8AcAAPj///8HAANIoAAAAAAAAAAAAKD/AACA////fwBAgAAYAAAAAAAAAAAA+F8AAOD3//8DAAAQEAEAAAAAAAAAAID/DwAAAPz/PwAAQIMBAAAAAAAAAAAA+P8BAACA//8BAAA4HAAAAAAAAAAAAMD/HwAAAPj/BwAAAOMBAAAAAAAAAAAA/P8PAACA/38AAAAwTtAAAAAAAAAAAOD//wcAAPD/AwAAAIYAPwQAAAAAAAAA/v//AAAA/x8AAACAAICfAAAAAAAAAMD//x8AAOD/AwAAAGAAuCAAAAAAAAAA+P//AAAA/j8AAAAAAAAQAAAAAAAAAID//wcAAOD/AwAAAAAAIQAAAAAAAAAA8P9/AAAA/z8EAAAAADoCAAAAAAAAAAD+/wcAAPD/YwAAAADwZwAAAAAAAAAAgP8/AAAA/w8HAAAAgP8HAAAAAAAAAAD4/wMAAPB/MAAAAAD8/wAAAAAAAAAAgP8fAAAA/g8DAAAA+P8fAAAAAAAAAAD4fwAAAOD/MAAAAID//wMAAAAAAAAAgP8DAAAA/gMAAAAA+P9/AAAAAAAAAAD8PwAAAMA/AAAAAID//wcAAAAAAAAAwP8BAAAA+AEAAAAA8P9/AAAAAAAAAAD8DwAAAIAfAAAAAAA//wMAAAAAAAAAwH8AAAAAGAAAAAAAMIA/AAAAAAAAAAD8AQAAAAAAAAAAAAAA8AEAAAAAAAAA4B8AAAAAAAAAAAAAAAALAAYAAAAAAAB+AAAAAAAAAAAAAAAAAAAgAAAAAAAA4AMAAAAAAAAAAAAAAAAIAAEAAAAAAAAeAAAAAAAAAAAAAAAAAAAMAAAAAAAA4AAAAAAAAAAAAAAAAAAAYAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAACPAQAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAwAAAgACAAAAAAAAAAAAAQAAAAAAAA4P/A/////wAAAAAAAAAAQAcAAAAADP7/j///////AwAAAAAAOAB+AAAA///////8//////8PAAAAIID//wcAAPz/////////////PwAA4P////8PAAD4//////////////8AAPj/////HwAE/v//////////////DwAA4P////+A8ID//////////////z8AAOD//////wfv////////////////BwAB+P////////////////////////8P////////////////////////////////////////////////////////////';
 let TERRE=null;
+/* cielo: 420 stelle con seme fisso, in coordinate 0..1; si spostano piano quando il globo gira (parallasse) */
+const STELLE=(()=>{let a=7;const r=()=>(a=(a*16807)%2147483647)/2147483647,o=[];for(let i=0;i<420;i++)o.push([r(),r(),r()**3,r()]);return o})();
 function terre(){if(TERRE)return TERRE;const b=atob(LAND),p=[];
  for(let r=0;r<88;r++){const lat=86-r*2,k=Math.max(1,Math.round(1/Math.cos(lat*Math.PI/180)));
   for(let c=0;c<180;c+=k){const i=r*180+c;if(b.charCodeAt(i>>3)>>(i&7)&1)p.push([(-179+c*2)*Math.PI/180,lat*Math.PI/180])}}
@@ -41,11 +43,27 @@ FQ.globo=function(el,o={}){
  const prj=(l,f)=>{const L=l-lon0*rad,cl=Math.cos(f),a=cl*Math.cos(L),y=cl*Math.sin(L),zz=Math.sin(f),c0=Math.cos(lat0*rad),s0=Math.sin(lat0*rad);
   return [a*c0+zz*s0,W/2+R*y,H/2-R*(-a*s0+zz*c0)]};
  const col=()=>{const s=getComputedStyle(el),g=(v,d)=>s.getPropertyValue(v).trim()||d;
-  return {terra:g('--grey','#8d8574'),mare:g('--surface','#171512'),filo:g('--hair','#2b2822'),spot:g('--spot','#ffb347')}};
+  const hx=v=>/^#[0-9a-f]{6}$/i.test(v)?v:'#ffb347',mare=g('--surface','#171512');
+  return {terra:g('--grey','#8d8574'),mare,luce:g('--fq-globo-luce',mare==='#171512'?'#25221d':mare),filo:g('--hair','#2b2822'),spot:g('--spot','#ffb347'),stella:g('--ink','#efe6d2'),alone:hx(g('--spot','#ffb347')),scuro:parseInt(hx(mare).slice(1,3),16)<90}};
  function misura(){const r=el.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';vai0()}
  function disegna(){
   R=Math.min(W*.4,H*.5)*z;const c=col();x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
-  x.beginPath();x.arc(W/2,H/2,R,0,7);x.fillStyle=c.mare;x.fill();x.lineWidth=1;x.strokeStyle=c.filo;x.stroke();
+  if(o.cielo!==false&&c.scuro){/* stelle: colore del testo, scorrono con la longitudine, scintillano solo se il movimento è permesso */
+   const t=RID.matches?0:performance.now()/1000,sx=-lon0/360*W*.35,sy=lat0/180*H*.35;x.fillStyle=c.stella;
+   for(const [u,v,m,f] of STELLE){const px=((u*W+sx)%W+W)%W,py=((v*H+sy)%H+H)%H,dx=px-W/2,dy=py-H/2;if(dx*dx+dy*dy<R*R*1.02)continue;
+    x.globalAlpha=(.18+.6*m)*(t?.75+.25*Math.sin(t*(.6+f*1.8)+f*40):1);const q=.6+m*1.6;x.fillRect(px,py,q,q)}
+   x.globalAlpha=1;
+   /* atmosfera: alone dello spot attorno al bordo */
+   const h=x.createRadialGradient(W/2,H/2,R*.96,W/2,H/2,R*1.16);h.addColorStop(0,c.alone+'00');h.addColorStop(.2,c.alone+'2a');h.addColorStop(1,c.alone+'00');
+   x.fillStyle=h;x.beginPath();x.arc(W/2,H/2,R*1.16,0,7);x.fill()}
+  /* oceano con luce da in alto a sinistra */
+  const g=x.createRadialGradient(W/2-R*.35,H/2-R*.4,R*.1,W/2,H/2,R);g.addColorStop(0,c.luce);g.addColorStop(1,c.mare);
+  x.beginPath();x.arc(W/2,H/2,R,0,7);x.fillStyle=g;x.fill();x.lineWidth=1;x.strokeStyle=c.filo;x.stroke();
+  /* paralleli e meridiani ogni 30° */
+  x.strokeStyle=c.filo;x.globalAlpha=.55;x.lineWidth=.8;x.beginPath();
+  for(let m=-180;m<180;m+=30){let su=false;for(let f=-90;f<=90;f+=3){const [d,px,py]=prj(m*rad,f*rad);if(d>0){su?x.lineTo(px,py):x.moveTo(px,py);su=true}else su=false}}
+  for(let f=-60;f<=60;f+=30){let su=false;for(let m=-180;m<=180;m+=3){const [d,px,py]=prj(m*rad,f*rad);if(d>0){su?x.lineTo(px,py):x.moveTo(px,py);su=true}else su=false}}
+  x.stroke();x.globalAlpha=1;
   const s=Math.max(1.1,R/150);x.fillStyle=c.terra;
   for(const [l,f] of T){const [d,px,py]=prj(l,f);if(d<-.05)continue;if(px<-4||px>W+4||py<-4||py>H+4)continue;
    x.globalAlpha=d<0?.15:.45+.55*d;const q=s*(.55+.45*Math.max(0,d));x.fillRect(px-q/2,py-q/2,q,q)}
