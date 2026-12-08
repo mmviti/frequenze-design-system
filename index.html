@@ -123,7 +123,7 @@ body>.fq-foot{margin-left:var(--toc)}
   <h4>Componenti</h4>
   <a class="i" href="#scaletta">Scaletta</a><a class="i" href="#testo-tavola">Testo e tavola</a><a class="i" href="#timbro">Timbro di traccia</a><a class="i" href="#numeri">Numeri grandi</a><a class="i" href="#citazione">Citazione</a><a class="i" href="#albero">Albero delle formazioni</a><a class="i" href="#linea">Linea del tempo</a><a class="i" href="#testo-grafico">Testo e grafico</a><a class="i" href="#riproduci">Riproduci</a><a class="i" href="#segni">Segni dei grafici</a><a class="i" href="#cornice">Cornice dei grafici</a><a class="i" href="#chip">Chip</a><a class="i" href="#tooltip">Tooltip</a><a class="i" href="#scheda">Scheda</a><a class="i" href="#scrolly">Scrollytelling</a><a class="i" href="#footer">Footer</a>
   <h4>Stili</h4>
-  <a class="i" href="#stili">I generi</a><a class="i" href="#nuovo-stile">Uno stile nuovo</a>
+  <a class="i" href="#pagine">Pagine di servizio</a><a class="i" href="#stili">I generi</a><a class="i" href="#nuovo-stile">Uno stile nuovo</a>
   <h4>Movimento</h4>
   <a class="i" href="#movimento">Ingressi</a>
   <h4>Uso</h4>
@@ -422,13 +422,21 @@ FQ.segni(fig,'punti',dati,{
 </div>
 
 <div class="gruppo"><div class="et">Stili</div>
+<section class="s" id="pagine">
+ <h2><span class="n">21</span>Pagine di servizio</h2>
+ <p class="intro">Le pagine dell'atlante che non sono storie hanno un foglio di stile ciascuno, da caricare al posto di qualsiasi <code>&lt;style&gt;</code> nella pagina. <code>testo.css</code> serve Chi sono e Il progetto: barra in alto con il menu (<code>.top .menu</code>), titolo, colonna laterale con link e Ko-fi, passi numerati (<code>.steps</code>) e diagramma di Venn (<code>.venn</code>, con <code>.forte</code> per la parola in evidenza). <code>archivio.css</code> serve Fonti e Risorse: un <code>&lt;details&gt;</code> per genere col suo colore in <code>--c</code>, campioni di colore (<code>.sw</code>, colore in <code>--v</code>), campioni di carattere (<code>.ty</code>, con una classe <code>f-…</code> per font) e liste di fonti (<code>.src</code>).</p>
+ <span class="path">base/v1/pagine/testo.css · base/v1/pagine/archivio.css</span>
+ <details><summary>Codice</summary><pre>&lt;link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/archivio.css"&gt;
+&lt;details style="--c:#e5007e"&gt;&lt;summary&gt;&lt;i class="dot"&gt;&lt;/i&gt;&lt;b&gt;Punk&lt;/b&gt;&lt;/summary&gt;…&lt;/details&gt;
+&lt;div class="ty"&gt;&lt;div class="f-anton"&gt;Fuori registro&lt;span&gt;Anton · titoli&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</pre></details>
+</section>
 <section class="s" id="stili">
- <h2><span class="n">21</span>I generi</h2>
+ <h2><span class="n">22</span>I generi</h2>
  <p class="intro">Uno stile è un file CSS che ridefinisce i colori, le serie e i due font di un genere. I valori sono presi dalle storie online; nessuna storia online è stata toccata.</p>
  <div class="pelli" id="pelli-g"></div>
 </section>
 <section class="s" id="nuovo-stile">
- <h2><span class="n">22</span>Uno stile nuovo</h2>
+ <h2><span class="n">23</span>Uno stile nuovo</h2>
  <ol class="intro" style="padding-left:20px">
   <li>Aggiungi il genere a <code>tokens/pelli.json</code>: sette colori, sei serie con il nome della band, due font di Google Fonts.</li>
   <li>Lancia <code>python3 strumenti/genera.py</code>: crea <code>pelli/&lt;genere&gt;.css</code> e aggiorna questa pagina.</li>
@@ -441,7 +449,7 @@ FQ.segni(fig,'punti',dati,{
 
 <div class="gruppo"><div class="et">Movimento</div>
 <section class="s" id="movimento">
- <h2><span class="n">23</span>Ingressi</h2>
+ <h2><span class="n">24</span>Ingressi</h2>
  <p class="intro">I grafici si disegnano una volta sola, quando entrano in vista: barre che crescono, linee che si tracciano, cerchi che compaiono, con ritardi sfalsati di 25–120 ms. Con <code>prefers-reduced-motion</code> tutto è fermo.</p>
  <div class="palco fq pelle-viva"><svg id="mov" viewBox="0 0 600 160" style="width:100%;max-width:600px;display:block"></svg>
   <button class="rip" type="button" id="rip">↻ Ripeti</button><p class="dida">Le barre crescono dal basso, una dopo l'altra, ogni 60 ms.</p></div>
@@ -450,7 +458,7 @@ FQ.segni(fig,'punti',dati,{
 
 <div class="gruppo"><div class="et">Uso</div>
 <section class="s" id="uso">
- <h2><span class="n">24</span>Nuova storia</h2>
+ <h2><span class="n">25</span>Nuova storia</h2>
  <p class="intro">Le nuove storie caricano la base e il loro stile da questo repository. Anche le storie già online caricano da qui la base e il proprio foglio di stile completo, in <code>storie/&lt;genere&gt;.css</code>, spostato dalle pagine senza modifiche: chi cambia quei file cambia la storia online.</p>
  <pre>&lt;head&gt;
   &lt;link rel="stylesheet" href="<b>https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css</b>"&gt;
@@ -465,7 +473,7 @@ FQ.segni(fig,'punti',dati,{
  <p class="dida">Il body deve avere sia <code>class="fq"</code> (attiva i componenti) sia <code>data-pelle</code> (attiva i colori).</p>
 </section>
 <section class="s" id="versioni">
- <h2><span class="n">25</span>Versioni</h2>
+ <h2><span class="n">26</span>Versioni</h2>
  <p class="intro">La base sta in una cartella con il numero di versione. Una modifica che cambia l'aspetto delle storie esistenti va in <code>base/v2/</code>, così chi usa <code>v1</code> non si accorge di niente. Correzioni piccole e compatibili restano in <code>v1</code>.</p>
  <table class="tab"><tr><th>Versione</th><th>Data</th><th>Cosa contiene</th></tr>
  <tr><td class="camp">v1</td><td>dicembre 2026</td><td>Footer, scaletta, testo e tavola, timbro, numeri grandi, citazione, albero delle formazioni (<code>FQ.albero</code>), linea del tempo (<code>FQ.linea</code>), testo e grafico (<code>.tg</code>), riproduci (<code>.riproduci</code>), segni dei grafici Plot (<code>FQ.segni</code>), cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono. Uguale a <code>/comune/</code> del sito.</td></tr></table>
