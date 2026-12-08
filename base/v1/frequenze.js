@@ -2,7 +2,7 @@
    prima dello script della pagina. Espone l'oggetto globale FQ.
    - Footer: inserito da solo in fondo al <body>. La radice del sito si legge da
      <body data-fq-root="../">; data-fq-foot="fixed" lo fissa in basso (atlante).
-   - Helper per le storie: FQ.el, FQ.tx, FQ.$, FQ.$$, FQ.hov, FQ.scaletta, FQ.fmtD, FQ.yf, FQ.segni. */
+   - Helper per le storie: FQ.el, FQ.tx, FQ.$, FQ.$$, FQ.hov, FQ.scaletta, FQ.fmtD, FQ.yf, FQ.segni, FQ.retino, FQ.etichette. */
 (function(){
  const NS='http://www.w3.org/2000/svg';
  const FQ={};
@@ -24,7 +24,7 @@
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)FQ.$$(navSel+' a.t').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))};
  function footer(){if(document.querySelector('.fq-foot'))return;const r=document.body.dataset.fqRoot??'';
   const f=document.createElement('footer');f.className='fq-foot'+(document.body.dataset.fqFoot==='fixed'?' fixed':'');f.setAttribute('aria-label','Frequenze');
-  f.innerHTML=`<b>FREQUENZE</b><a href="${r||'./'}">Atlante</a><a href="${r}fonti/">Fonti</a><a href="${r}risorse/">Risorse</a><a href="${r}il-progetto/">Il progetto</a><a href="${r}chi-sono/">Chi sono</a>`;document.body.appendChild(f)}
+  f.innerHTML=`<b>FREQUENZE</b><a href="${r||'./'}">Atlante</a><a href="${r}fonti/">Fonti</a><a href="${r}risorse/">Risorse</a><a href="${r}il-progetto/">Il progetto</a><a href="${r}chi-sono/">Chi sono</a><a href="https://mmviti.github.io/frequenze-design-system/">Design system</a>`;document.body.appendChild(f)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',footer);else footer();
  /* Albero delle formazioni (aggiunto in v1): band in alto, musicisti in basso, un filo per ogni band in cui hanno suonato.
     FQ.albero(svg,{band:[{nome,serie}],musicisti:[{nome,band:[indici]}]}). Tocca un musicista o una band per isolarne i legami.
@@ -63,5 +63,13 @@
   ns.forEach((n,i)=>{const d=dati[i];if(d===undefined)return;n.classList.add('hit');
    if(o.html)FQ.hov(n,()=>o.html(d));if(o.tocco)n.addEventListener('click',()=>o.tocco(d));
    if(o.entra){n.addEventListener('mouseenter',()=>o.entra(d));n.addEventListener('mouseleave',()=>o.entra(null))}});return ns};
+ /* Retino (aggiunto in v1): pattern a righe oblique per le zone incerte (fonti in disaccordo, dati che non esistono).
+    FQ.retino(svg,'id',colore) crea <pattern id> nel grafico; poi fill:'url(#id)'. */
+ FQ.retino=(svg,id,c)=>{const d=FQ.el('defs',{},svg),p=FQ.el('pattern',{id,width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},d);FQ.el('line',{x1:0,y1:0,x2:0,y2:6,stroke:c,'stroke-width':1.2},p)};
+ /* Etichette senza sovrapposizioni (aggiunto in v1): per ogni punto prova destra, sinistra, sopra e sotto e sceglie
+    il posto che copre meno le etichette già messe. const pl=FQ.etichette(larghezza=900); pl(g,x,y,'testo',attr,raggio). */
+ FQ.etichette=(W=900)=>{const boxes=[];return function(p,x,y,s,attrs={},r=8){const w=s.length*6.6+4,h=13;const C=[[x+r,y+4,'start'],[x-r,y+4,'end'],[x,y-r-2,'middle'],[x,y+r+11,'middle']];let best=null,bs=1e9;
+  C.forEach(([cx,cy,an])=>{const x0=an==='start'?cx:an==='end'?cx-w:cx-w/2,b={x0,y0:cy-10,x1:x0+w,y1:cy-10+h};let sc=0;boxes.forEach(o=>{const ox=Math.max(0,Math.min(b.x1,o.x1)-Math.max(b.x0,o.x0)),oy=Math.max(0,Math.min(b.y1,o.y1)-Math.max(b.y0,o.y0));sc+=ox*oy});if(b.x0<0||b.x1>W)sc+=5000;if(sc<bs){bs=sc;best={cx,cy,an,b}}});
+  boxes.push(best.b);return FQ.tx(p,best.cx,best.cy,s,Object.assign({'text-anchor':best.an,class:'halo'},attrs))}};
  window.FQ=FQ;
 })();
