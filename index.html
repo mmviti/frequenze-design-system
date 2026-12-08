@@ -118,10 +118,10 @@ body>.fq-foot{margin-left:var(--toc)}
 <body data-fq-root="https://mmviti.github.io/frequenze/">
 
 <aside class="toc" aria-label="Indice">
- <a class="logo" href="#top">FREQUENZE<small>DESIGN · BASE COMUNE</small></a>
+ <a class="logo" href="#top"><img src="base/v1/logo/frequenze-logo-negativo.svg" alt="FREQUENZE" style="display:block;height:44px;width:auto"><small>DESIGN · BASE COMUNE</small></a>
  <nav>
   <h4>Fondamenta</h4>
-  <a class="i" href="#principi">Principi</a><a class="i" href="#colori">Colori</a><a class="i" href="#tipografia">Tipografia</a><a class="i" href="#spazi">Spazi e forma</a>
+  <a class="i" href="#logo">Logo</a><a class="i" href="#principi">Principi</a><a class="i" href="#colori">Colori</a><a class="i" href="#tipografia">Tipografia</a><a class="i" href="#spazi">Spazi e forma</a>
   <h4>Componenti</h4>
   <a class="i" href="#scaletta">Scaletta</a><a class="i" href="#testo-tavola">Testo e tavola</a><a class="i" href="#timbro">Timbro di traccia</a><a class="i" href="#numeri">Numeri grandi</a><a class="i" href="#citazione">Citazione</a><a class="i" href="#albero">Albero delle formazioni</a><a class="i" href="#linea">Linea del tempo</a><a class="i" href="#testo-grafico">Testo e grafico</a><a class="i" href="#riproduci">Riproduci</a><a class="i" href="#segni">Segni dei grafici</a><a class="i" href="#retino-etichette">Retino ed etichette</a><a class="i" href="#cornice">Cornice dei grafici</a><a class="i" href="#chip">Chip</a><a class="i" href="#tooltip">Tooltip</a><a class="i" href="#scheda">Scheda</a><a class="i" href="#scrolly">Scrollytelling</a><a class="i" href="#footer">Footer</a><a class="i" href="#viste">Selettore di vista</a><a class="i" href="#globo">Mappamondo</a><a class="i" href="#copertina">Copertina di genere</a><a class="i" href="#scaffale">Scaffale</a><a class="i" href="#home">Sezioni della home</a>
   <h4>Stili</h4>
@@ -145,6 +145,31 @@ body>.fq-foot{margin-left:var(--toc)}
 </header>
 
 <div class="gruppo"><div class="et">Fondamenta</div>
+
+<section class="s" id="logo">
+ <h2><span class="n">0</span>Logo</h2>
+ <p class="intro">La F che trasmette: la F dei titoli dell'atlante in Big Shoulders Display 800, con tre onde radio che partono dal braccio superiore. I contorni sono tracciati vettoriali, quindi il logo non dipende dal font caricato. Lo stesso disegno vive in tutto il sito; nell'atlante sostituisce la scritta del titolo.</p>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 14px">
+  <figure style="margin:0;background:#0f0e0c;border:1px solid #2b2822;padding:22px;display:flex;flex-direction:column;gap:10px"><img src="base/v1/logo/frequenze-marchio-negativo.svg" alt="Marchio su nero" style="height:120px;width:auto;align-self:flex-start"><figcaption style="font:12px var(--mono);color:#8d8574">frequenze-marchio-negativo.svg · principale</figcaption></figure>
+  <figure style="margin:0;background:#efe6d2;padding:22px;display:flex;flex-direction:column;gap:10px"><img src="base/v1/logo/frequenze-marchio.svg" alt="Marchio su fondo chiaro" style="height:120px;width:auto;align-self:flex-start"><figcaption style="font:12px var(--mono);color:#5d5a54">frequenze-marchio.svg · fondi chiari</figcaption></figure>
+  <figure style="margin:0;background:#171512;border:1px solid #2b2822;padding:22px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px"><img src="base/v1/logo/favicon.svg" alt="Favicon 64 px" width="64" height="64"><img src="base/v1/logo/favicon.svg" alt="Favicon 32 px" width="32" height="32"><img src="base/v1/logo/favicon.svg" alt="Favicon 16 px" width="16" height="16"><figcaption style="flex-basis:100%;font:12px var(--mono);color:#8d8574">favicon.svg · 64 · 32 · 16</figcaption></figure>
+ </div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:0 0 18px">
+  <figure style="margin:0;background:#0f0e0c;border:1px solid #2b2822;padding:22px;display:flex;flex-direction:column;gap:10px"><img src="base/v1/logo/frequenze-logo-negativo.svg" alt="Scritta completa su nero" style="height:64px;width:auto;align-self:flex-start"><figcaption style="font:12px var(--mono);color:#8d8574">frequenze-logo-negativo.svg · titolo dell'atlante, testate</figcaption></figure>
+  <figure style="margin:0;background:#efe6d2;padding:22px;display:flex;flex-direction:column;gap:10px"><img src="base/v1/logo/frequenze-logo.svg" alt="Scritta completa su fondo chiaro" style="height:64px;width:auto;align-self:flex-start"><figcaption style="font:12px var(--mono);color:#5d5a54">frequenze-logo.svg · fondi chiari, stampa</figcaption></figure>
+ </div>
+ <table class="tab">
+  <tr><th style="width:34%">Regola</th><th>Cosa vuol dire</th></tr>
+  <tr><td><b>Colori dai token</b></td><td>Su nero: F <code>ink</code> #efe6d2 e onde <code>spot</code> #ffb347. Su fondo chiaro: F #0f0e0c e onde #c2502f, perché l'ambra lì non si legge.</td></tr>
+  <tr><td><b>Spazio di rispetto</b></td><td>Almeno l'altezza di un'onda tutto intorno. Mai su foto o texture fitte.</td></tr>
+  <tr><td><b>Dimensione minima</b></td><td>Marchio 24 px di altezza, scritta completa 28 px; sotto si usa la favicon.</td></tr>
+  <tr><td><b>Non si tocca</b></td><td>Non ruotare, non stirare, non cambiare colori, non aggiungere ombre o aloni. I generi non hanno un logo proprio: la loro identità sta nello stile.</td></tr>
+  <tr><td><b>Favicon in ogni pagina</b></td><td>Le storie senza un'icona propria collegano quella comune.</td></tr>
+ </table>
+ <details><summary>Codice</summary><pre>&lt;link rel="icon" href="../comune/logo/favicon.svg" type="image/svg+xml"&gt;
+&lt;h1&gt;&lt;img class="logo" src="comune/logo/frequenze-logo-negativo.svg" alt="Frequenze"&gt;&lt;/h1&gt;</pre></details>
+ <p class="dida">File in <code>base/v1/logo/</code> (nel sito: <code>/comune/logo/</code>).</p>
+</section>
 
 <section class="s" id="principi">
  <h2><span class="n">1</span>Principi</h2>
