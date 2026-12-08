@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="pelli/nu-metal.css"><link rel="stylesheet" href="pelli/ska-reggae.css"><link rel="stylesheet" href="pelli/thrash.css"><link rel="stylesheet" href="pelli/rock-and-roll.css">
 <script src="base/v1/frequenze.js" defer></script>
 <link rel="stylesheet" href="base/v1/atlante.css"><script src="base/v1/atlante.js" defer></script>
+<link rel="stylesheet" href="base/v1/pagine/cerchi.css"><script src="base/v1/pagine/cerchi.js" defer></script>
 <style>
 :root{--toc:250px;--carta:#f2ebdc;--carta2:#fbf7ee;--nero:#0f0e0c;--crema:#efe6d2;--ambra:#ffb347;--fumo:#6f685b;--filo:#d8cfbd;
  --mono:'IBM Plex Mono',ui-monospace,monospace;--disp:'Big Shoulders Display',Impact,sans-serif;--serif:'Fraunces',Georgia,serif}
@@ -124,7 +125,7 @@ body>.fq-foot{margin-left:var(--toc)}
   <h4>Componenti</h4>
   <a class="i" href="#scaletta">Scaletta</a><a class="i" href="#testo-tavola">Testo e tavola</a><a class="i" href="#timbro">Timbro di traccia</a><a class="i" href="#numeri">Numeri grandi</a><a class="i" href="#citazione">Citazione</a><a class="i" href="#albero">Albero delle formazioni</a><a class="i" href="#linea">Linea del tempo</a><a class="i" href="#testo-grafico">Testo e grafico</a><a class="i" href="#riproduci">Riproduci</a><a class="i" href="#segni">Segni dei grafici</a><a class="i" href="#retino-etichette">Retino ed etichette</a><a class="i" href="#cornice">Cornice dei grafici</a><a class="i" href="#chip">Chip</a><a class="i" href="#tooltip">Tooltip</a><a class="i" href="#scheda">Scheda</a><a class="i" href="#scrolly">Scrollytelling</a><a class="i" href="#footer">Footer</a><a class="i" href="#viste">Selettore di vista</a><a class="i" href="#globo">Mappamondo</a><a class="i" href="#copertina">Copertina di genere</a><a class="i" href="#scaffale">Scaffale</a><a class="i" href="#home">Sezioni della home</a>
   <h4>Stili</h4>
-  <a class="i" href="#pagine">Pagine di servizio</a><a class="i" href="#sintonia">Sintonia (404)</a><a class="i" href="#stili">I generi</a><a class="i" href="#nuovo-stile">Uno stile nuovo</a>
+  <a class="i" href="#pagine">Pagine di servizio</a><a class="i" href="#sintonia">Sintonia (404)</a><a class="i" href="#cerchi">Cerchi</a><a class="i" href="#stili">I generi</a><a class="i" href="#nuovo-stile">Uno stile nuovo</a>
   <h4>Movimento</h4>
   <a class="i" href="#movimento">Ingressi</a>
   <h4>Uso</h4>
@@ -547,6 +548,19 @@ FQ.sintonia(document.getElementById('radio'), {
   ]
 });</pre></details>
 </section>
+<section class="s" id="cerchi">
+ <h2><span class="n">23c</span>Cerchi (Chi sono)</h2>
+ <p class="intro">Tre cerchi che si incrociano, con un nome in ogni cerchio e una parola nell'incrocio dei tre: le tre passioni da cui nasce Frequenze. Ogni nome sta nella parte libera del suo cerchio, lontano dagli altri due, e la parola al centro sta dentro l'incrocio: dopo il caricamento dei font il componente misura le scritte e le rimpicciolisce finché non stanno dentro, anche sul telefono. Quando entrano nello schermo i cerchi arrivano da fuori e si incrociano, compaiono i nomi e poi dal centro partono onde ambra, come la F che trasmette; dopo, i cerchi respirano piano. Al passaggio del mouse un cerchio si accende. Con <code>prefers-reduced-motion</code> il disegno è fermo e completo. Prende il posto di <code>.venn</code> in <code>testo.css</code>, che resta per le pagine che lo usano.</p>
+ <span class="path">.fq-cerchi · FQ.cerchi(el, {voci:[{nome, colore}×3], centro, etichetta}) · base/v1/pagine/cerchi.css + cerchi.js</span>
+ <div class="palco" style="background:#0f0e0c;padding:24px"><div class="fq-cerchi" id="cerchi-demo"></div></div>
+ <details><summary>Codice</summary><pre>&lt;link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/cerchi.css"&gt;
+&lt;script src="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/cerchi.js" defer&gt;&lt;/script&gt;
+&lt;div class="fq-cerchi" id="cerchi"&gt;&lt;/div&gt;
+FQ.cerchi(document.getElementById('cerchi'), {
+  voci: [{nome:'Data viz', colore:'#ffb347'}, {nome:'Musica', colore:'#d9603f'}, {nome:'Condivisione', colore:'#9fb7d9'}],
+  centro: 'Frequenze'
+});</pre></details>
+</section>
 <section class="s" id="stili">
  <h2><span class="n">24</span>I generi</h2>
  <p class="intro">Uno stile è un file CSS che ridefinisce i colori, le serie e i due font di un genere. I valori sono presi dalle storie online; nessuna storia online è stata toccata.</p>
@@ -694,6 +708,7 @@ addEventListener('DOMContentLoaded',()=>{
  const sc=document.getElementById('sc-demo');sc.innerHTML=N.map(g=>FQ.copertina(g)).join('');
  FQ.scaffale(sc,{indietro:document.getElementById('sc-p'),avanti:document.getElementById('sc-n')});
  FQ.onde(document.getElementById('onde-demo'));
+ FQ.cerchi(document.getElementById('cerchi-demo'),{voci:[{nome:'Data viz',colore:'#ffb347'},{nome:'Musica',colore:'#d9603f'},{nome:'Condivisione',colore:'#9fb7d9'}],centro:'Frequenze'});
 });
 </script>
 </body>
