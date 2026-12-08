@@ -124,7 +124,7 @@ body>.fq-foot{margin-left:var(--toc)}
   <h4>Componenti</h4>
   <a class="i" href="#scaletta">Scaletta</a><a class="i" href="#testo-tavola">Testo e tavola</a><a class="i" href="#timbro">Timbro di traccia</a><a class="i" href="#numeri">Numeri grandi</a><a class="i" href="#citazione">Citazione</a><a class="i" href="#albero">Albero delle formazioni</a><a class="i" href="#linea">Linea del tempo</a><a class="i" href="#testo-grafico">Testo e grafico</a><a class="i" href="#riproduci">Riproduci</a><a class="i" href="#segni">Segni dei grafici</a><a class="i" href="#cornice">Cornice dei grafici</a><a class="i" href="#chip">Chip</a><a class="i" href="#tooltip">Tooltip</a><a class="i" href="#scheda">Scheda</a><a class="i" href="#scrolly">Scrollytelling</a><a class="i" href="#footer">Footer</a><a class="i" href="#viste">Selettore di vista</a><a class="i" href="#globo">Mappamondo</a>
   <h4>Stili</h4>
-  <a class="i" href="#stili">I generi</a><a class="i" href="#nuovo-stile">Uno stile nuovo</a>
+  <a class="i" href="#pagine">Pagine di servizio</a><a class="i" href="#stili">I generi</a><a class="i" href="#nuovo-stile">Uno stile nuovo</a>
   <h4>Movimento</h4>
   <a class="i" href="#movimento">Ingressi</a>
   <h4>Uso</h4>
@@ -146,7 +146,7 @@ body>.fq-foot{margin-left:var(--toc)}
 <div class="gruppo"><div class="et">Fondamenta</div>
 
 <section class="s" id="principi">
- <h2><span class="n">01</span>Principi</h2>
+ <h2><span class="n">1</span>Principi</h2>
  <table class="tab">
   <tr><th style="width:34%">Regola</th><th>Cosa vuol dire</th></tr>
   <tr><td><b>Solo dati verificati, con fonte</b></td><td>Ogni grafico ha la didascalia con la fonte. I dati mancanti si mostrano come vuoto (tratteggio, area retinata con scritta) e non si interpolano mai.</td></tr>
@@ -162,7 +162,7 @@ body>.fq-foot{margin-left:var(--toc)}
 </section>
 
 <section class="s" id="colori">
- <h2><span class="n">02</span>Colori</h2>
+ <h2><span class="n">2</span>Colori</h2>
  <p class="intro">Ogni stile ridefinisce gli stessi sette ruoli e sei serie. I componenti usano solo questi nomi, quindi cambiano genere da soli. Tocca un nome per copiare la variabile.</p>
  <div class="sw" id="sw-core"></div>
  <h3 style="font:800 28px var(--disp);text-transform:uppercase;margin:44px 0 12px">Serie dei grafici</h3>
@@ -171,7 +171,7 @@ body>.fq-foot{margin-left:var(--toc)}
 </section>
 
 <section class="s" id="tipografia">
- <h2><span class="n">03</span>Tipografia</h2>
+ <h2><span class="n">3</span>Tipografia</h2>
  <p class="intro">Due strati. I dati usano gli stili comuni in IBM Plex Mono; titoli e testo usano i due font scelti da ogni stile, letti da <code>--fq-title</code> e <code>--fq-text</code>.</p>
  <div class="palco fq" data-pelle="atlante" id="tipo-pelle">
   <div class="m" style="color:var(--grey);letter-spacing:.14em;font-size:11px">--fq-title</div>
@@ -183,7 +183,7 @@ body>.fq-foot{margin-left:var(--toc)}
 </section>
 
 <section class="s" id="spazi">
- <h2><span class="n">04</span>Spazi e forma</h2>
+ <h2><span class="n">4</span>Spazi e forma</h2>
  <table class="tab" id="spazi-t"><tr><th>Token</th><th>Valore</th><th style="width:30%"></th><th>Dove</th></tr></table>
  <table class="tab" style="margin-top:30px" id="forma-t"><tr><th>Token</th><th>Valore</th><th>Dove</th></tr></table>
 </section>
@@ -192,7 +192,7 @@ body>.fq-foot{margin-left:var(--toc)}
 <div class="gruppo"><div class="et">Componenti</div>
 
 <section class="s" id="scaletta">
- <h2><span class="n">05</span>Scaletta</h2>
+ <h2><span class="n">5</span>Scaletta</h2>
  <p class="intro">La navigazione fissa a sinistra: i capitoli si chiamano tracce. In cima c'è sempre il pulsante ← Atlante, nello stesso posto in ogni sito. Su telefono diventa un menu che entra da sinistra.</p>
  <span class="path">.nav · .back · a.t · .mbar</span><span class="path">FQ.scaletta()</span>
  <div class="palco fq pelle-viva" style="display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap">
@@ -210,7 +210,7 @@ body>.fq-foot{margin-left:var(--toc)}
 </section>
 
 <section class="s" id="testo-tavola">
- <h2><span class="n">06</span>Testo e tavola</h2>
+ <h2><span class="n">6</span>Testo e tavola</h2>
  <p class="intro">L'apertura di un capitolo: testo a sinistra, illustrazione disegnata nel codice a destra. Un'illustrazione non resta mai da sola su una riga con lo spazio vuoto accanto. Su telefono la tavola va sotto il testo.</p>
  <span class="path">.tt · .tt-testo · .tt-tavola · .tt.inv</span>
  <div class="palco fq pelle-viva">
@@ -246,7 +246,7 @@ body>.fq-foot{margin-left:var(--toc)}
 </section>
 
 <section class="s" id="timbro">
- <h2><span class="n">07</span>Timbro di traccia</h2>
+ <h2><span class="n">7</span>Timbro di traccia</h2>
  <p class="intro">Apre ogni capitolo: numero della traccia, soggetto e anni, in maiuscolo mono nel colore <code>spot</code>. Negli stili più ruvidi si storta di tre gradi.</p>
  <span class="path">.stamp · .stamp.storto</span>
  <div class="palco fq pelle-viva"><div class="stati">
@@ -257,7 +257,7 @@ body>.fq-foot{margin-left:var(--toc)}
 </section>
 
 <section class="s" id="numeri">
- <h2><span class="n">08</span>Numeri grandi</h2>
+ <h2><span class="n">8</span>Numeri grandi</h2>
  <p class="intro">Tre cifre chiave in apertura di storia o di capitolo, nel font dei titoli dello stile, con l'etichetta in mono. Ogni numero ha la sua fonte nel testo o nella didascalia.</p>
  <span class="path">.kpis · .kpi · .kpi.spot</span>
  <div class="palco fq pelle-viva" style="display:grid;gap:18px">
@@ -268,7 +268,7 @@ body>.fq-foot{margin-left:var(--toc)}
 </section>
 
 <section class="s" id="citazione">
- <h2><span class="n">09</span>Citazione di chiusura</h2>
+ <h2><span class="n">9</span>Citazione di chiusura</h2>
  <p class="intro">Chiude un capitolo, una volta sola, dopo l'ultimo grafico. È una frase del sito o una frase citata con la sua fonte, mai il testo di una canzone.</p>
  <span class="path">blockquote.pull · footer</span>
  <div class="palco fq pelle-viva"><blockquote class="pull">Il rumore di fondo di una città piovosa è diventato, per qualche anno, il suono del mondo.<footer>Frase di chiusura del sito, non una citazione.</footer></blockquote></div>
@@ -456,13 +456,21 @@ g.vai(-0.13, 51.51);      // porta Londra davanti
 </div>
 
 <div class="gruppo"><div class="et">Stili</div>
+<section class="s" id="pagine">
+ <h2><span class="n">23</span>Pagine di servizio</h2>
+ <p class="intro">Le pagine dell'atlante che non sono storie hanno un foglio di stile ciascuno, da caricare al posto di qualsiasi <code>&lt;style&gt;</code> nella pagina. <code>testo.css</code> serve Chi sono e Il progetto: barra in alto con il menu (<code>.top .menu</code>), titolo, colonna laterale con link e Ko-fi, passi numerati (<code>.steps</code>) e diagramma di Venn (<code>.venn</code>, con <code>.forte</code> per la parola in evidenza). <code>archivio.css</code> serve Fonti e Risorse: un <code>&lt;details&gt;</code> per genere col suo colore in <code>--c</code>, campioni di colore (<code>.sw</code>, colore in <code>--v</code>), campioni di carattere (<code>.ty</code>, con una classe <code>f-…</code> per font) e liste di fonti (<code>.src</code>).</p>
+ <span class="path">base/v1/pagine/testo.css · base/v1/pagine/archivio.css</span>
+ <details><summary>Codice</summary><pre>&lt;link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/archivio.css"&gt;
+&lt;details style="--c:#e5007e"&gt;&lt;summary&gt;&lt;i class="dot"&gt;&lt;/i&gt;&lt;b&gt;Punk&lt;/b&gt;&lt;/summary&gt;…&lt;/details&gt;
+&lt;div class="ty"&gt;&lt;div class="f-anton"&gt;Fuori registro&lt;span&gt;Anton · titoli&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</pre></details>
+</section>
 <section class="s" id="stili">
- <h2><span class="n">23</span>I generi</h2>
+ <h2><span class="n">24</span>I generi</h2>
  <p class="intro">Uno stile è un file CSS che ridefinisce i colori, le serie e i due font di un genere. I valori sono presi dalle storie online; nessuna storia online è stata toccata.</p>
  <div class="pelli" id="pelli-g"></div>
 </section>
 <section class="s" id="nuovo-stile">
- <h2><span class="n">24</span>Uno stile nuovo</h2>
+ <h2><span class="n">25</span>Uno stile nuovo</h2>
  <ol class="intro" style="padding-left:20px">
   <li>Aggiungi il genere a <code>tokens/pelli.json</code>: sette colori, sei serie con il nome della band, due font di Google Fonts.</li>
   <li>Lancia <code>python3 strumenti/genera.py</code>: crea <code>pelli/&lt;genere&gt;.css</code> e aggiorna questa pagina.</li>
@@ -475,7 +483,7 @@ g.vai(-0.13, 51.51);      // porta Londra davanti
 
 <div class="gruppo"><div class="et">Movimento</div>
 <section class="s" id="movimento">
- <h2><span class="n">25</span>Ingressi</h2>
+ <h2><span class="n">26</span>Ingressi</h2>
  <p class="intro">I grafici si disegnano una volta sola, quando entrano in vista: barre che crescono, linee che si tracciano, cerchi che compaiono, con ritardi sfalsati di 25–120 ms. Con <code>prefers-reduced-motion</code> tutto è fermo.</p>
  <div class="palco fq pelle-viva"><svg id="mov" viewBox="0 0 600 160" style="width:100%;max-width:600px;display:block"></svg>
   <button class="rip" type="button" id="rip">↻ Ripeti</button><p class="dida">Le barre crescono dal basso, una dopo l'altra, ogni 60 ms.</p></div>
@@ -484,7 +492,7 @@ g.vai(-0.13, 51.51);      // porta Londra davanti
 
 <div class="gruppo"><div class="et">Uso</div>
 <section class="s" id="uso">
- <h2><span class="n">26</span>Nuova storia</h2>
+ <h2><span class="n">27</span>Nuova storia</h2>
  <p class="intro">Le nuove storie caricano la base e il loro stile da questo repository. Anche le storie già online caricano da qui la base e il proprio foglio di stile completo, in <code>storie/&lt;genere&gt;.css</code>, spostato dalle pagine senza modifiche: chi cambia quei file cambia la storia online.</p>
  <pre>&lt;head&gt;
   &lt;link rel="stylesheet" href="<b>https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css</b>"&gt;
@@ -499,7 +507,7 @@ g.vai(-0.13, 51.51);      // porta Londra davanti
  <p class="dida">Il body deve avere sia <code>class="fq"</code> (attiva i componenti) sia <code>data-pelle</code> (attiva i colori).</p>
 </section>
 <section class="s" id="versioni">
- <h2><span class="n">27</span>Versioni</h2>
+ <h2><span class="n">28</span>Versioni</h2>
  <p class="intro">La base sta in una cartella con il numero di versione. Una modifica che cambia l'aspetto delle storie esistenti va in <code>base/v2/</code>, così chi usa <code>v1</code> non si accorge di niente. Correzioni piccole e compatibili restano in <code>v1</code>.</p>
  <table class="tab"><tr><th>Versione</th><th>Data</th><th>Cosa contiene</th></tr>
  <tr><td class="camp">v1</td><td>dicembre 2026</td><td>Footer, scaletta, testo e tavola, timbro, numeri grandi, citazione, albero delle formazioni (<code>FQ.albero</code>), linea del tempo (<code>FQ.linea</code>), testo e grafico (<code>.tg</code>), riproduci (<code>.riproduci</code>), segni dei grafici Plot (<code>FQ.segni</code>), cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono. Uguale a <code>/comune/</code> del sito.</td></tr></table>
