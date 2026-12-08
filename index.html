@@ -124,7 +124,7 @@ body>.fq-foot{margin-left:var(--toc)}
   <h4>Componenti</h4>
   <a class="i" href="#scaletta">Scaletta</a><a class="i" href="#testo-tavola">Testo e tavola</a><a class="i" href="#timbro">Timbro di traccia</a><a class="i" href="#numeri">Numeri grandi</a><a class="i" href="#citazione">Citazione</a><a class="i" href="#albero">Albero delle formazioni</a><a class="i" href="#linea">Linea del tempo</a><a class="i" href="#testo-grafico">Testo e grafico</a><a class="i" href="#riproduci">Riproduci</a><a class="i" href="#segni">Segni dei grafici</a><a class="i" href="#cornice">Cornice dei grafici</a><a class="i" href="#chip">Chip</a><a class="i" href="#tooltip">Tooltip</a><a class="i" href="#scheda">Scheda</a><a class="i" href="#scrolly">Scrollytelling</a><a class="i" href="#footer">Footer</a><a class="i" href="#viste">Selettore di vista</a><a class="i" href="#globo">Mappamondo</a>
   <h4>Stili</h4>
-  <a class="i" href="#pagine">Pagine di servizio</a><a class="i" href="#stili">I generi</a><a class="i" href="#nuovo-stile">Uno stile nuovo</a>
+  <a class="i" href="#pagine">Pagine di servizio</a><a class="i" href="#sintonia">Sintonia (404)</a><a class="i" href="#stili">I generi</a><a class="i" href="#nuovo-stile">Uno stile nuovo</a>
   <h4>Movimento</h4>
   <a class="i" href="#movimento">Ingressi</a>
   <h4>Uso</h4>
@@ -463,6 +463,30 @@ g.vai(-0.13, 51.51);      // porta Londra davanti
  <details><summary>Codice</summary><pre>&lt;link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/archivio.css"&gt;
 &lt;details style="--c:#e5007e"&gt;&lt;summary&gt;&lt;i class="dot"&gt;&lt;/i&gt;&lt;b&gt;Punk&lt;/b&gt;&lt;/summary&gt;…&lt;/details&gt;
 &lt;div class="ty"&gt;&lt;div class="f-anton"&gt;Fuori registro&lt;span&gt;Anton · titoli&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</pre></details>
+</section>
+<section class="s" id="sintonia">
+ <h2><span class="n">23b</span>Sintonia (pagina 404)</h2>
+ <p class="intro">La pagina «Frequenza non trovata». Statica a schermo intero che cala man mano che ci si avvicina a una stazione; scala FM con le città dove sono nati i generi, come sulle radio di una volta; lancetta, manopola da girare, indicatore di segnale e pulsante «Cerca» che scorre fino alla stazione successiva. Agganciata una stazione (entro 0,2 MHz), compare la scheda con timbro, titolo della storia e link «Sintonizzati» (anche con Invio). L'audio è un fruscio sintetico, spento finché non lo si accende: niente musica. Con <code>prefers-reduced-motion</code> la statica resta ferma e «Cerca» salta senza animazione. Colori dell'atlante; ogni stazione porta il suo colore in <code>c</code>.</p>
+ <span class="path">.fq-sin · FQ.sintonia(el, {stazioni, da, a, inizio, rumore, radice}) · base/v1/pagine/sintonia.css + sintonia.js</span>
+ <details><summary>Codice</summary><pre>&lt;link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/sintonia.css"&gt;
+&lt;script src="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/sintonia.js" defer&gt;&lt;/script&gt;
+&lt;body class="fq-sin"&gt;
+&lt;canvas class="fq-sin-rumore" aria-hidden="true"&gt;&lt;/canvas&gt;&lt;div class="fq-sin-vel"&gt;&lt;/div&gt;
+&lt;div class="fq-sin-top"&gt;&lt;a class="back" href="/frequenze/"&gt;← Atlante&lt;/a&gt;&lt;a class="logo" href="/frequenze/"&gt;Frequenze&lt;/a&gt;&lt;/div&gt;
+&lt;main class="fq-sin-corpo"&gt;
+ &lt;p class="fq-sin-kick"&gt;&lt;i&gt;&lt;/i&gt;Segnale assente&lt;/p&gt;
+ &lt;p class="fq-sin-codice"&gt;Errore &lt;b&gt;404&lt;/b&gt;&lt;/p&gt;
+ &lt;h1&gt;Frequenza&lt;span&gt;non trovata&lt;/span&gt;&lt;/h1&gt;
+ &lt;p class="fq-sin-testo"&gt;…&lt;/p&gt;
+ &lt;div class="fq-sin-radio" id="radio"&gt;&lt;/div&gt;
+&lt;/main&gt;
+FQ.sintonia(document.getElementById('radio'), {
+  rumore: document.querySelector('.fq-sin-rumore'),
+  inizio: 96.6,                       // MHz all'apertura, lontano dalle stazioni
+  stazioni: [
+    {f:88.9, citta:'Seattle', nome:'Rumore di fondo', genere:'Il grunge di Seattle, 1984–2002', href:'/frequenze/grunge/', c:'#d9603f'}
+  ]
+});</pre></details>
 </section>
 <section class="s" id="stili">
  <h2><span class="n">24</span>I generi</h2>
