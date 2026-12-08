@@ -1,0 +1,74 @@
+/* Frequenze · stile della storia «706 Union» (rock and roll, Memphis 1951–1963).
+   Si carica dopo base/v1/frequenze.css e pelli/rock-and-roll.css, con <body class="fq" data-pelle="rock-and-roll">.
+   Le sezioni scure sono .ch.dk.scuro: la pelle cambia i colori, qui restano solo le eccezioni.
+   IDEA: l'etichetta gialla di un 78 giri e il manifesto tipografico da concerto di provincia. */
+[data-pelle="rock-and-roll"]{color-scheme:light;--sun:#f2b705;--nero:#1d1712;--crema:#f3ead7;--halo:#fbf7ee;
+ --elvis:var(--series-1);--cash:var(--series-2);--perkins:var(--series-3);--lewis:var(--series-4);--orbison:var(--series-5);--brenston:var(--series-6);--other:#a39886}
+[data-pelle="rock-and-roll"] *{box-sizing:border-box;min-width:0}
+html:has(body[data-pelle="rock-and-roll"]){scroll-behavior:smooth}
+body[data-pelle="rock-and-roll"]{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--fq-text);overflow-x:clip}
+[data-pelle="rock-and-roll"] a{color:inherit}
+[data-pelle="rock-and-roll"] :is(h1,h2,h3){font-family:var(--fq-title);font-weight:400;letter-spacing:.005em;line-height:1.05}
+[data-pelle="rock-and-roll"] .nav b{color:var(--sun)}
+[data-pelle="rock-and-roll"] .hint{font:13px 'IBM Plex Mono',monospace;color:#cbbfa6}
+/* intro: testo e disco affiancati, il disco riempie la colonna */
+[data-pelle="rock-and-roll"] .intro{min-height:100vh;background:var(--nero);color:var(--crema);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4vw;align-items:center;padding:8vh 5vw}
+[data-pelle="rock-and-roll"] .intro h1{font-size:clamp(64px,10vw,150px);margin:0 0 14px;color:var(--crema);text-shadow:5px 5px 0 var(--sun);line-height:.92}
+[data-pelle="rock-and-roll"] .intro .sub{font-size:clamp(20px,2.1vw,27px);line-height:1.3;margin:0 0 18px;color:#e8dcc2;max-width:32ch}
+[data-pelle="rock-and-roll"] .intro .art{display:grid;place-items:center;width:100%}
+[data-pelle="rock-and-roll"] .intro .art svg{width:100%;max-width:560px;height:auto;filter:drop-shadow(0 22px 34px rgba(0,0,0,.6))}
+[data-pelle="rock-and-roll"] .disc{transform-origin:280px 280px;animation:rr-spin 1.8s linear infinite;animation-play-state:paused}
+body.playing[data-pelle="rock-and-roll"] .disc{animation-play-state:running}
+@keyframes rr-spin{to{transform:rotate(360deg)}}
+/* numeri grandi (componente .kpis della base) in giallo sull'intro */
+[data-pelle="rock-and-roll"] .intro .kpi{border-top:3px solid var(--sun)}
+[data-pelle="rock-and-roll"] .intro .kpi b{color:var(--sun)}
+[data-pelle="rock-and-roll"] .intro .kpi span{color:#cbbfa6}
+/* capitoli: chiari e scuri alternati */
+[data-pelle="rock-and-roll"] .ch{padding:clamp(48px,8vw,110px) 5vw;border-top:1px solid var(--hair);position:relative}
+[data-pelle="rock-and-roll"] .ch.dk{background:var(--paper);color:var(--ink);--halo:#271f19}
+/* traccia: pillola gialla da etichetta */
+[data-pelle="rock-and-roll"] .tk{display:inline-block;font:12.5px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px;padding:6px 14px 6px 10px;background:var(--sun);color:var(--nero);border-radius:999px;border:2px solid var(--nero)}
+[data-pelle="rock-and-roll"] .tk::before{content:'●';margin-right:8px;font-size:9px;vertical-align:2px}
+[data-pelle="rock-and-roll"] :is(.dk,.intro) .tk{border-color:var(--sun)}
+[data-pelle="rock-and-roll"] .chh{max-width:820px;margin-bottom:28px}
+[data-pelle="rock-and-roll"] .chh h2{font-size:clamp(36px,4.8vw,68px);margin:0 0 16px}
+[data-pelle="rock-and-roll"] .kick{font-size:clamp(20px,2vw,25px);line-height:1.32;margin:0 0 14px;max-width:46ch;font-weight:600}
+[data-pelle="rock-and-roll"] .lede{max-width:66ch;margin:0 0 .8em}
+[data-pelle="rock-and-roll"] .tg .chh{margin-bottom:0}
+/* grafici: cornice con ombra piena da manifesto */
+[data-pelle="rock-and-roll"] .scr svg g:not(.hit)>text{pointer-events:none}
+[data-pelle="rock-and-roll"] .cf{border-radius:4px;box-shadow:6px 6px 0 var(--nero)}
+[data-pelle="rock-and-roll"] .dk .cf{box-shadow:6px 6px 0 #000}
+[data-pelle="rock-and-roll"] .chip[aria-pressed=true]{background:var(--nero);color:var(--sun);border-color:var(--nero)}
+[data-pelle="rock-and-roll"] .dk .chip[aria-pressed=true]{background:var(--sun);color:var(--nero);border-color:var(--sun)}
+[data-pelle="rock-and-roll"] .dk select option{color:#111}
+[data-pelle="rock-and-roll"] .cap a{text-decoration-color:var(--spot)}
+/* riproduci (componente della base) in giallo sole */
+[data-pelle="rock-and-roll"] .riproduci{background:var(--sun);color:var(--nero);border-color:var(--nero)}
+[data-pelle="rock-and-roll"] .riproduci[aria-pressed=true]{background:#c8401e;color:#fff;border-color:#c8401e}
+[data-pelle="rock-and-roll"] input[type=range]{accent-color:#c8401e}
+[data-pelle="rock-and-roll"] select{border:1.5px solid currentColor;background:transparent;color:inherit;padding:7px 8px;min-height:38px;font:14px 'IBM Plex Mono',monospace}
+[data-pelle="rock-and-roll"] .dk .step.on>div{border-color:var(--sun);box-shadow:5px 5px 0 var(--sun)}
+[data-pelle="rock-and-roll"] .step small{display:block;font:12px 'IBM Plex Mono',monospace;color:var(--grey);margin-bottom:4px}
+[data-pelle="rock-and-roll"] .step p{margin:0}
+[data-pelle="rock-and-roll"] .steps{padding-bottom:30vh}
+[data-pelle="rock-and-roll"] .fig .cf{flex:1;display:flex;flex-direction:column;margin:0}
+[data-pelle="rock-and-roll"] .fig .scr{flex:1;display:flex;align-items:center}
+[data-pelle="rock-and-roll"] .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* texture: grana di carta */
+body[data-pelle="rock-and-roll"]::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* ingressi e movimenti, una volta sola; spenti con prefers-reduced-motion */
+[data-pelle="rock-and-roll"] .cf.rv.in .scr svg{animation:rr-rise .7s ease-out}@keyframes rr-rise{from{opacity:0;transform:translateY(18px)}}
+[data-pelle="rock-and-roll"] .pop{animation:rr-pop .45s cubic-bezier(.2,1.5,.4,1) both}@keyframes rr-pop{from{opacity:0;transform:scale(.2)}}
+[data-pelle="rock-and-roll"] svg .hit{transition:opacity .25s}
+[data-pelle="rock-and-roll"] .pulse{animation:rr-pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes rr-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
+[data-pelle="rock-and-roll"] .marchia{stroke-dasharray:6 5;animation:rr-march 1s linear infinite}@keyframes rr-march{to{stroke-dashoffset:-22}}
+[data-pelle="rock-and-roll"] .close{font:400 clamp(28px,4vw,52px)/1.1 var(--fq-title);max-width:26ch;margin:34px 0 8px}
+[data-pelle="rock-and-roll"] .close b{color:var(--sun);font-weight:400}
+[data-pelle="rock-and-roll"] #sm{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
+[data-pelle="rock-and-roll"] #sm svg{width:100%;height:auto;display:block}
+[data-pelle="rock-and-roll"] #sm .cf{min-width:0;margin:0}
+[data-pelle="rock-and-roll"] svg[class^="plot"] text{fill:inherit}
+@media (max-width:900px){[data-pelle="rock-and-roll"] .intro{grid-template-columns:1fr}[data-pelle="rock-and-roll"] .intro .kpis{grid-template-columns:1fr}[data-pelle="rock-and-roll"] .fig .cf{padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){[data-pelle="rock-and-roll"] :is(.disc,.pulse,.marchia,.pop),[data-pelle="rock-and-roll"] .cf.rv.in .scr svg{animation:none}}

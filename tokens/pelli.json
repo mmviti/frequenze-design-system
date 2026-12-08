@@ -50,6 +50,15 @@
       "colori": {"ground": "#ece6da", "surface": "#f7f3ea", "ink": "#111010", "muted": "#5a544c", "hairline": "#cfc6b6", "spot": "#ff2a1a", "on-spot": "#111010"},
       "serie": [["Metallica", "#3f6fff"], ["Megadeth", "#d23c3c"], ["Slayer", "#9a9a9a"], ["Testament", "#a766ff"], ["Exodus", "#ff8a00"], ["Death Angel", "#00a89a"]],
       "note": "Prima storia costruita sulla base comune (body.fq). Spot rosso solo per testo ≥ 24px sui fondi chiari."
+    },
+    {
+      "id": "rock-and-roll", "nome": "Rock and roll", "storia": "706 Union", "luogo": "Memphis, 1951–1963",
+      "font": {"titolo": "Alfa Slab One", "testo": "Newsreader", "google": "Alfa+Slab+One&family=Newsreader:opsz,wght@6..72,400;6..72,600"},
+      "fallback": {"titolo": "Rockwell, serif", "testo": "Georgia, serif"},
+      "colori": {"ground": "#f3ead7", "surface": "#fbf7ee", "ink": "#1d1712", "muted": "#62584b", "hairline": "#d6cbb3", "spot": "#c8401e", "on-spot": "#fbf7ee"},
+      "scuro": {"ground": "#1d1712", "surface": "#271f19", "ink": "#f3ead7", "muted": "#cbbfa6", "hairline": "#5a4a3a", "spot": "#f2b705", "on-spot": "#1d1712", "serie": ["#d9532b", "#5b82c4", "#3f9a63", "#c8427f", "#8a6cc4", "#b08a3e"]},
+      "serie": [["Elvis Presley", "#d9532b"], ["Johnny Cash", "#5b82c4"], ["Carl Perkins", "#3f9a63"], ["Jerry Lee Lewis", "#c8427f"], ["Roy Orbison", "#8a6cc4"], ["Kings of Rhythm", "#b08a3e"]],
+      "note": "Etichetta gialla di un 78 giri e manifesto da concerto (classe .scuro per le sezioni scure). Giallo sole #f2b705 solo riempimento sui fondi chiari; sullo scuro diventa lo spot. Spot rosso mattone su ground solo per testo ≥ 24px (4,2:1), su surface anche piccolo (4,7:1)."
     }
   ]
 }

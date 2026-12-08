@@ -7,7 +7,7 @@ La base comune di [Frequenze](https://mmviti.github.io/frequenze/), l'atlante de
 | `base/v1/` | `frequenze.css` (footer, scaletta, cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono) e `frequenze.js` (footer automatico e helper `FQ`). Uguali a `/comune/` del sito. |
 | `pelli/` | Una pelle per genere: colori, serie dei grafici e font. Generate, non modificarle a mano. |
 | `tokens/` | `pelli.json` (fonte delle pelli), `base.json` (tipo dei dati, spazi, raggi, ombre), `tokens.json` (tutto insieme, generato). |
-| `storie/` | Lo stile completo delle storie già online (grunge, punk, nu metal, ska e reggae), spostato dalle pagine senza modifiche. Ogni storia carica il suo file. |
+| `storie/` | Lo stile completo delle storie già online (grunge, punk, nu metal, ska e reggae, rock and roll), spostato dalle pagine senza modifiche. Ogni storia carica il suo file. |
 | `strumenti/genera.py` | Rigenera pelli, `tokens.json` e i dati della pagina dopo una modifica a `tokens/*.json`. |
 | `index.html` | Il sito di documentazione (GitHub Pages, branch `main`, cartella root). |
 

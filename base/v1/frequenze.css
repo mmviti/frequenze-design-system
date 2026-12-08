@@ -91,3 +91,14 @@
 /* fondo invertito: sezioni scure senza cambiare pelle */
 .fq .inverso{background:var(--ink);color:var(--paper);--grey:color-mix(in srgb,var(--paper) 70%,var(--ink))}
 @media (max-width:600px){.fq .kpis{grid-template-columns:1fr}}
+/* testo e grafico (aggiunto in v1): il testo del capitolo accanto al suo grafico, senza vuoti a destra; su telefono il grafico va sotto */
+.fq .tg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4vw;align-items:start;margin:0 0 30px}
+.fq .tg.inv{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.fq .tg.inv>.tg-testo{order:2}
+.fq .tg>.cf{margin:0}
+.fq .tg-testo>:first-child{margin-top:0}
+/* riproduci (aggiunto in v1): fa scorrere un grafico nel tempo; premuto diventa «ferma» */
+.fq .riproduci{font:600 13px 'IBM Plex Mono',monospace;border:2px solid currentColor;background:var(--spot);color:var(--on-spot);padding:8px 14px;min-height:40px;border-radius:999px;cursor:pointer}
+.fq .riproduci[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fq .riproduci:focus-visible{outline:3px solid var(--spot);outline-offset:2px}
+@media (max-width:900px){.fq .tg,.fq .tg.inv{grid-template-columns:1fr}.fq .tg.inv>.tg-testo{order:0}}
