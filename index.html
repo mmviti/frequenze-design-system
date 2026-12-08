@@ -122,7 +122,7 @@ body>.fq-foot{margin-left:var(--toc)}
   <h4>Fondamenta</h4>
   <a class="i" href="#principi">Principi</a><a class="i" href="#colori">Colori</a><a class="i" href="#tipografia">Tipografia</a><a class="i" href="#spazi">Spazi e forma</a>
   <h4>Componenti</h4>
-  <a class="i" href="#scaletta">Scaletta</a><a class="i" href="#testo-tavola">Testo e tavola</a><a class="i" href="#timbro">Timbro di traccia</a><a class="i" href="#numeri">Numeri grandi</a><a class="i" href="#citazione">Citazione</a><a class="i" href="#albero">Albero delle formazioni</a><a class="i" href="#linea">Linea del tempo</a><a class="i" href="#testo-grafico">Testo e grafico</a><a class="i" href="#riproduci">Riproduci</a><a class="i" href="#segni">Segni dei grafici</a><a class="i" href="#retino-etichette">Retino ed etichette</a><a class="i" href="#cornice">Cornice dei grafici</a><a class="i" href="#chip">Chip</a><a class="i" href="#tooltip">Tooltip</a><a class="i" href="#scheda">Scheda</a><a class="i" href="#scrolly">Scrollytelling</a><a class="i" href="#footer">Footer</a><a class="i" href="#viste">Selettore di vista</a><a class="i" href="#globo">Mappamondo</a>
+  <a class="i" href="#scaletta">Scaletta</a><a class="i" href="#testo-tavola">Testo e tavola</a><a class="i" href="#timbro">Timbro di traccia</a><a class="i" href="#numeri">Numeri grandi</a><a class="i" href="#citazione">Citazione</a><a class="i" href="#albero">Albero delle formazioni</a><a class="i" href="#linea">Linea del tempo</a><a class="i" href="#testo-grafico">Testo e grafico</a><a class="i" href="#riproduci">Riproduci</a><a class="i" href="#segni">Segni dei grafici</a><a class="i" href="#retino-etichette">Retino ed etichette</a><a class="i" href="#cornice">Cornice dei grafici</a><a class="i" href="#chip">Chip</a><a class="i" href="#tooltip">Tooltip</a><a class="i" href="#scheda">Scheda</a><a class="i" href="#scrolly">Scrollytelling</a><a class="i" href="#footer">Footer</a><a class="i" href="#viste">Selettore di vista</a><a class="i" href="#globo">Mappamondo</a><a class="i" href="#copertina">Copertina di genere</a><a class="i" href="#scaffale">Scaffale</a><a class="i" href="#home">Sezioni della home</a>
   <h4>Stili</h4>
   <a class="i" href="#pagine">Pagine di servizio</a><a class="i" href="#sintonia">Sintonia (404)</a><a class="i" href="#stili">I generi</a><a class="i" href="#nuovo-stile">Uno stile nuovo</a>
   <h4>Movimento</h4>
@@ -465,6 +465,53 @@ g.stazioni(nuovaLista);   // quando cambia il decennio
 g.vai(-0.13, 51.51);      // porta Londra davanti
 // FQ.globo restituisce null se il browser non ha canvas: in quel caso resta la mappa</pre></details>
 </section>
+<section class="s" id="copertina">
+ <h2><span class="n">22b</span>Copertina di genere</h2>
+ <p class="intro">Il genere come la busta di un disco, nel colore che ha sull'atlante. In alto gli anni e le onde della F che trasmette, in basso il nome; sotto il titolo della storia, la città, la barra degli anni su una scala fissa 1950–2025 (confrontando le copertine si vede chi suonava insieme a chi) e lo stato. Tre stati, con la stessa legenda della linea temporale: pieno (in onda), a righe (in preparazione), tratteggiato (da raccontare). Solo le storie in onda sono link: al passaggio del mouse o al focus la busta si alza, il vinile esce di lato, le onde lampeggiano e il pulsante «Leggi →» si accende. Sul telefono l'effetto non c'è e il pulsante resta visibile. Con «riduci movimento» niente animazioni.</p>
+ <span class="path">.fq-copertina (.wip, .todo) · .fq-copertine · FQ.copertina(genere, {radice}) · base/v1/atlante.css + atlante.js</span>
+ <div class="palco fq" data-pelle="atlante" style="background:#0f0e0c"><div class="fq-copertine" id="cop-demo"></div></div>
+ <details><summary>Codice</summary><pre>&lt;div class="fq-copertine" id="generi"&gt;&lt;/div&gt;
+// i generi come nei dati dell'atlante (schema comune di dati/generi/)
+el.innerHTML = generi.map(g =&gt; FQ.copertina(g)).join('');
+// g = {name:'Bossa nova', city:'Rio de Janeiro', y:[1956,1967], st:'live',
+//      c:'#ff8a5c', title:'Desafinado', url:'bossa-nova/'}
+// st: 'live' in onda (link) · 'wip' in preparazione · 'todo' da raccontare
+// {radice:'../'} se la pagina non è nella cartella principale del sito</pre></details>
+</section>
+
+<section class="s" id="scaffale">
+ <h2><span class="n">22c</span>Scaffale</h2>
+ <p class="intro">Una fila di copertine che scorre di lato, come i dischi in un negozio: per quando i generi sono tanti. Nella home tiene quelli in arrivo; nel palinsesto, una fila per decennio. Si scorre con il dito, con i due pulsanti o con le frecce da tastiera; ogni copertina si ferma allineata a sinistra.</p>
+ <span class="path">.fq-scaffale · FQ.scaffale(el, {indietro, avanti}) · base/v1/atlante.css + atlante.js</span>
+ <div class="palco fq" data-pelle="atlante" style="background:#0f0e0c">
+  <div class="fq-home-head" style="margin-bottom:16px"><h3 class="fq-home-h3">In arrivo</h3><div class="fq-home-frecce"><button type="button" id="sc-p" aria-label="Indietro">←</button><button type="button" id="sc-n" aria-label="Avanti">→</button></div></div>
+  <div class="fq-scaffale" id="sc-demo" tabindex="0" aria-label="Generi in arrivo"></div></div>
+ <details><summary>Codice</summary><pre>&lt;div class="fq-home-frecce"&gt;&lt;button id="p" aria-label="Indietro"&gt;←&lt;/button&gt;&lt;button id="n" aria-label="Avanti"&gt;→&lt;/button&gt;&lt;/div&gt;
+&lt;div class="fq-scaffale" tabindex="0"&gt;…copertine…&lt;/div&gt;
+FQ.scaffale(el, {indietro: p, avanti: n});</pre></details>
+</section>
+
+<section class="s" id="home">
+ <h2><span class="n">22d</span>Sezioni della home</h2>
+ <p class="intro">Sotto l'atlante, che tiene il primo schermo, la home scorre in fasce: <b>Come funziona</b> (testo e quattro passi), <b>Ultima storia in onda</b> (illustrazione e titolo grande), <b>In onda</b> (al massimo due righe di copertine, dalla più recente, e il pulsante «Tutti i generi»), <b>In arrivo</b> (uno scaffale) e <b>Come nasce una storia</b> (quattro passi grigi). Le fasce sono larghe al massimo 1340px, separate da un filo.</p>
+ <span class="path">.fq-home · .fq-home-band · .occhiello · .lead · .fq-home-steps (.q) · .fq-home-novita · .fq-home-head · .fq-home-tutti · .fq-onde · FQ.onde(el, {colore, sole})</span>
+ <div class="palco fq fq-home" data-pelle="atlante" style="padding:0">
+  <div class="fq-home-band"><p class="occhiello">Come funziona</p><h2>Ogni genere è una stazione</h2><p class="lead">Ogni genere musicale nasce in un posto e in un momento precisi. Frequenze li mette sulla mappa e racconta ognuno con una storia a scorrimento.</p>
+   <ol class="fq-home-steps"><li><b>Sintonizza</b>Gira la manopola su un decennio.</li><li><b>Scegli</b>Tocca una città o una copertina.</li><li><b>Leggi</b>Una storia in capitoli, come i brani di un disco.</li><li><b>Verifica</b>Ogni dato ha la sua fonte.</li></ol></div>
+  <div class="fq-home-band"><p class="occhiello">Ultima storia in onda</p>
+   <a class="fq-home-novita" href="https://mmviti.github.io/frequenze/bossa-nova/"><div class="art" id="onde-demo" style="--spot:#ff8a5c"></div><div><p class="occhiello" style="color:#8d8574">Bossa nova · Rio de Janeiro · 1956–1967</p><p class="tit">Desafinado</p><span class="fq-home-vai">Leggi la storia →</span></div></a></div>
+  <div class="fq-home-band"><div class="fq-home-head"><div><p class="occhiello">Il palinsesto</p><h2>In onda</h2></div><button type="button" class="fq-home-tutti">Tutti i generi · 22 →</button></div><p class="lead" style="margin:0;font-size:15px">…due righe di copertine…</p></div>
+ </div>
+ <details><summary>Codice</summary><pre>&lt;main class="fq-home"&gt;
+ &lt;section class="fq-home-band"&gt;&lt;p class="occhiello"&gt;Come funziona&lt;/p&gt;&lt;h2&gt;…&lt;/h2&gt;&lt;p class="lead"&gt;…&lt;/p&gt;
+  &lt;ol class="fq-home-steps"&gt;&lt;li&gt;&lt;b&gt;Sintonizza&lt;/b&gt;…&lt;/li&gt;…&lt;/ol&gt;&lt;/section&gt;
+ &lt;section class="fq-home-band"&gt;&lt;a class="fq-home-novita" href="bossa-nova/"&gt;
+  &lt;div class="art" style="--spot:#ff8a5c"&gt;&lt;/div&gt;&lt;div&gt;…&lt;p class="tit"&gt;Desafinado&lt;/p&gt;&lt;span class="fq-home-vai"&gt;Leggi la storia →&lt;/span&gt;&lt;/div&gt;&lt;/a&gt;&lt;/section&gt;
+&lt;/main&gt;
+FQ.onde(document.querySelector('.fq-home-novita .art'));  // mare che scorre e sole con alone
+// la copertina della storia può usare un'altra illustrazione: .art è solo il riquadro</pre></details>
+</section>
+
 </div>
 
 <div class="gruppo"><div class="et">Stili</div>
@@ -635,6 +682,18 @@ usa(cur);
 // indice attivo
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.toc a.i').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
 $$('section.s').forEach(s=>io.observe(s));
+});
+</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const G=[{name:'Bossa nova',city:'Rio de Janeiro',y:[1956,1967],st:'live',c:'#ff8a5c',title:'Desafinado',url:'https://mmviti.github.io/frequenze/bossa-nova/'},
+  {name:'Thrash metal',city:'Bay Area',y:[1979,1992],st:'live',c:'#ff2a1a',title:'Corde stoppate',url:'https://mmviti.github.io/frequenze/thrash/'},
+  {name:'Rock psichedelico',city:'San Francisco',y:[1965,1971],st:'wip'},{name:'Trip hop',city:'Bristol',y:[1982,1998],st:'todo'}];
+ const N=[{name:'Hip hop',city:'New York',y:[1973,1990],st:'wip'},{name:'House',city:'Chicago',y:[1977,1992],st:'wip'},{name:'Afrobeat',city:'Lagos',y:[1965,1997],st:'wip'},{name:'Trap',city:'Atlanta',y:[2001,2010],st:'wip'},{name:'British R&B',city:'Londra',y:[1962,1967],st:'todo'},{name:'Techno',city:'Detroit',y:[1977,1992],st:'todo'},{name:'Madchester',city:'Manchester',y:[1986,1992],st:'todo'},{name:'Black metal',city:'Oslo',y:[1987,1996],st:'todo'},{name:'Grime',city:'Londra',y:[2002,2016],st:'todo'}];
+ document.getElementById('cop-demo').innerHTML=G.map(g=>FQ.copertina(g)).join('');
+ const sc=document.getElementById('sc-demo');sc.innerHTML=N.map(g=>FQ.copertina(g)).join('');
+ FQ.scaffale(sc,{indietro:document.getElementById('sc-p'),avanti:document.getElementById('sc-n')});
+ FQ.onde(document.getElementById('onde-demo'));
 });
 </script>
 </body>

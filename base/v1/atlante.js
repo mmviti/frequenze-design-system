@@ -1,4 +1,4 @@
-/* Frequenze · base comune v1 · componenti dell'atlante: selettore di vista (FQ.viste) e mappamondo (FQ.globo).
+/* Frequenze · base comune v1 · componenti dell'atlante e della home: FQ.viste, FQ.globo, FQ.copertina, FQ.scaffale, FQ.onde.
    Nessuna libreria: il mappamondo è una proiezione ortografica disegnata su canvas, con le terre a punti come la mappa.
    Documentazione: https://mmviti.github.io/frequenze-design-system/#viste e #globo */
 (function(){
@@ -108,4 +108,41 @@ FQ.globo=function(el,o={}){
  new ResizeObserver(misura).observe(el);
  return {stazioni,vai,zoom,ridisegna:()=>{misura()}};
 };
+})();
+
+/* ============================================================================
+   FQ.copertina(g, {radice}) → HTML di una copertina di genere (.fq-copertina).
+   g come nei dati dell'atlante: {name, city, y:[da,a], st:'live'|'wip'|'todo', c, title, url}
+   Solo le storie in onda (st 'live' con url) sono link, con vinile e pulsante «Leggi →».
+   ============================================================================ */
+(function(){
+ const FQ=window.FQ=window.FQ||{};
+ const e=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+ const ST={live:'In onda',wip:'In preparazione',todo:'Da raccontare'};
+ const W='<svg class="wv" viewBox="0 0 100 100" aria-hidden="true"><circle cx="14" cy="86" r="7" fill="#0f0e0c"/>'+[34,58,82].map(r=>`<path class="a" style="--i:${r}" d="M14 ${86-r}A${r} ${r} 0 0 1 ${14+r} 86" fill="none" stroke="#0f0e0c" stroke-width="7" stroke-linecap="round"/>`).join('')+'</svg>';
+ const x=y=>Math.max(0,Math.min(100,(y-1950)/75*100));
+ FQ.copertina=function(g,o={}){
+  const live=g.st==='live'&&g.url,tag=live?'a':'div',y=g.y||[],abs=/^https?:/.test(g.url||'');
+  const href=live?(abs?g.url:(o.radice||'')+g.url):'';
+  return `<${tag} class="fq-copertina${live?'':' '+e(g.st)}"${live?` href="${e(href)}"${abs?' rel="noopener"':''}`:''} style="--spot:${live&&g.c?e(g.c):'#8d8574'}">`+
+   `<div class="sl">${live?W:''}<span class="yr">${e(y[0])}–${e(y[1])}</span><p class="gn">${e(g.name)}</p></div>${live?'<div class="vn"></div>':''}`+
+   `<div class="mt"><span class="ttl">${g.title?'«'+e(g.title)+'»':'Storia in arrivo'}</span><span class="ct">${e(g.city)}</span>`+
+   `<span class="bar"><i style="left:${x(y[0]).toFixed(1)}%;width:${(x(y[1])-x(y[0])).toFixed(1)}%"></i></span><span class="gs">${ST[g.st]||''}</span>`+
+   `${live?'<span class="cta">Leggi <span aria-hidden="true">→</span></span>':''}</div></${tag}>`;
+ };
+ /* FQ.scaffale(el, {indietro, avanti}): fila .fq-scaffale che scorre di lato con due pulsanti e le frecce da tastiera */
+ FQ.scaffale=function(el,o={}){
+  const step=d=>el.scrollBy({left:d*el.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  if(o.indietro)o.indietro.addEventListener('click',()=>step(-1));
+  if(o.avanti)o.avanti.addEventListener('click',()=>step(1));
+  el.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')step(1);if(ev.key==='ArrowLeft')step(-1)});
+  return{step};
+ };
+ /* FQ.onde(el, {colore, sole}): illustrazione animata .fq-onde (mare a righe che scorre, sole con alone) */
+ FQ.onde=function(el,o={}){
+  const w=i=>{const y=110+i*16,a=22-i*2;let d=`M-160 ${y}`;for(let k=0;k<6;k++)d+=' q40 '+(-a)+' 80 0 t80 0';return `<path class="w w${i}" d="${d}" opacity="${(1-i*.14).toFixed(2)}"/>`};
+  el.classList.add('fq-onde');if(o.colore)el.style.background=o.colore;
+  const s=o.sole||'#ffd8a8';
+  el.innerHTML=`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class="sun" cx="248" cy="62" r="28" fill="${e(s)}"/><circle class="alone" cx="248" cy="62" r="28" fill="none" stroke="${e(s)}" stroke-width="2"/><g fill="none" stroke="#0f0e0c" stroke-width="6" stroke-linecap="round">${[0,1,2,3,4].map(w).join('')}</g></svg>`;
+ };
 })();
