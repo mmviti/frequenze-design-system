@@ -30,7 +30,7 @@ FQ.asse=function(el,o={}){
  el.innerHTML='<div class="fq-asse-lettura" aria-hidden="true"><b></b><span></span><small></small></div>'+
   '<div class="fq-asse-scala" tabindex="0" role="slider" aria-label="'+(o.etichetta||'Decennio')+'" aria-valuemin="'+da+'" aria-valuemax="'+a+'">'+
   D.map(d=>'<div class="fq-asse-dec" data-d="'+d+'"><span class="fq-asse-eq"></span><span class="fq-asse-righello"></span><span class="fq-asse-lab">'+k(d)+'</span></div>').join('')+
-  '<div class="fq-asse-ago"></div></div>';
+  '<div class="fq-asse-ago"></div></div><div class="fq-asse-manopola" aria-hidden="true" title="Gira per cambiare decennio"><i></i></div>';
  const sc=el.querySelector('.fq-asse-scala'),ago=el.querySelector('.fq-asse-ago'),cols=[...el.querySelectorAll('.fq-asse-dec')];
  const oggi=o.oggi===false?null:(o.oggi||new Date().getFullYear());
  if(oggi&&oggi>=da&&oggi<a+10){const t=document.createElement('div');t.className='fq-asse-oggi';t.style.left=((oggi-da)/(N*10)*100).toFixed(2)+'%';sc.insertBefore(t,ago)}
@@ -39,7 +39,8 @@ FQ.asse=function(el,o={}){
  const aggiorna=()=>cols.forEach((c,i)=>{const L=sg(D[i]);
   c.querySelector('.fq-asse-eq').innerHTML=L.map(g=>'<i class="'+(g.st==='live'?'live':g.st==='wip'?'wip':'todo')+'" style="height:'+Math.round(25+75*Math.max(0,Math.min(1,g.peso??1)))+'%'+(g.c&&g.st==='live'?';--c:'+g.c:'')+'"'+(g.nome?' title="'+String(g.nome).replace(/"/g,'&quot;')+'"':'')+'></i>').join('')});
  const x=d=>((D.indexOf(d)+.5)/N*100)+'%';
- const mostra=()=>{const L=sg(v);ago.style.left=x(v);cols.forEach(c=>c.classList.toggle('on',+c.dataset.d===v));
+ const mn=el.querySelector('.fq-asse-manopola'),ang=d=>-135+(N>1?D.indexOf(d)/(N-1)*270:0);
+ const mostra=()=>{const L=sg(v);ago.style.left=x(v);mn.firstChild.style.transform='rotate('+ang(v)+'deg)';cols.forEach(c=>c.classList.toggle('on',+c.dataset.d===v));
   el.querySelector('.fq-asse-lettura b').textContent=k(v);el.querySelector('.fq-asse-lettura span').textContent='anni '+v;el.querySelector('.fq-asse-lettura small').textContent=conta(L);
   sc.setAttribute('aria-valuenow',v);sc.setAttribute('aria-valuetext','anni '+v+': '+(L.length?L.map(g=>g.nome).filter(Boolean).join(', ')||conta(L):'nessun genere'))};
  const imposta=(d,silenzio)=>{if(!D.includes(d))return;const cambiato=d!==v;v=d;mostra();if(cambiato&&!silenzio&&o.cambia)o.cambia(d)};
@@ -50,6 +51,15 @@ FQ.asse=function(el,o={}){
  const fine=()=>{sc.classList.remove('tira');ago.style.left=x(v)};sc.addEventListener('pointerup',fine);sc.addEventListener('pointercancel',fine);
  sc.addEventListener('keydown',e=>{const i=D.indexOf(v),j={ArrowRight:i+1,ArrowUp:i+1,PageUp:i+1,ArrowLeft:i-1,ArrowDown:i-1,PageDown:i-1,Home:0,End:N-1}[e.key];
   if(j===undefined)return;e.preventDefault();imposta(D[Math.max(0,Math.min(N-1,j))])});
+ /* manopola: trascinando gira di un decennio ogni 30px; un tocco a sinistra o a destra del centro scende o sale; rotellina */
+ let m0=null;
+ mn.addEventListener('pointerdown',e=>{mn.setPointerCapture(e.pointerId);mn.classList.add('gira');m0={x:e.clientX,y:e.clientY,i:D.indexOf(v),mosso:false}});
+ mn.addEventListener('pointermove',e=>{if(!m0)return;const t=(e.clientX-m0.x)-(e.clientY-m0.y);if(Math.abs(t)>6)m0.mosso=true;
+  const j=Math.max(0,Math.min(N-1,m0.i+Math.round(t/30)));if(D[j]!==v)imposta(D[j])});
+ const mfine=e=>{if(!m0)return;mn.classList.remove('gira');if(!m0.mosso&&e.type==='pointerup'){const r=mn.getBoundingClientRect(),i=D.indexOf(v);
+  imposta(D[Math.max(0,Math.min(N-1,i+(e.clientX<r.left+r.width/2?-1:1)))])}m0=null};
+ mn.addEventListener('pointerup',mfine);mn.addEventListener('pointercancel',mfine);
+ mn.addEventListener('wheel',e=>{e.preventDefault();const i=D.indexOf(v);imposta(D[Math.max(0,Math.min(N-1,i+(e.deltaY>0||e.deltaX>0?1:-1)))])},{passive:false});
  aggiorna();mostra();
  return {imposta,valore:()=>v,aggiorna:()=>{aggiorna();mostra()}};
 };
