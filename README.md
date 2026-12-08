@@ -5,6 +5,7 @@ La base comune di [Frequenze](https://mmviti.github.io/frequenze/), l'atlante de
 | Cartella | Cosa contiene |
 | --- | --- |
 | `base/v1/` | `frequenze.css` (footer, scaletta, cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono) e `frequenze.js` (footer automatico e helper `FQ`). Uguali a `/comune/` del sito. |
+| `base/v1/atlante.*` | Componenti della home dell'atlante: selettore di vista (`.fq-viste`, `FQ.viste`) e mappamondo (`.fq-globo`, `FQ.globo`, canvas senza librerie). File a parte: le storie non li caricano. |
 | `pelli/` | Uno stile per genere: colori, serie dei grafici e font. Generati, non modificarli a mano. |
 | `tokens/` | `pelli.json` (fonte degli stili), `base.json` (tipo dei dati, spazi, raggi, ombre), `tokens.json` (tutto insieme, generato). |
 | `storie/` | Il foglio di stile completo delle storie già online (grunge, punk, nu metal, ska e reggae, rock and roll), spostato dalle pagine senza modifiche. Ogni storia carica il suo file. |

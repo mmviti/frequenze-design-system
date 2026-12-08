@@ -1,0 +1,93 @@
+/* Frequenze · base comune v1 · componenti dell'atlante: selettore di vista (FQ.viste) e mappamondo (FQ.globo).
+   Nessuna libreria: il mappamondo è una proiezione ortografica disegnata su canvas, con le terre a punti come la mappa.
+   Documentazione: https://mmviti.github.io/frequenze-design-system/#viste e #globo */
+(function(){
+const FQ=window.FQ=window.FQ||{};
+const RID=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* FQ.viste(el, cambia): el contiene <button data-vista="..."> ; gestisce aria-pressed e frecce da tastiera */
+FQ.viste=function(el,cambia){
+ const bs=[...el.querySelectorAll('[data-vista]')];
+ const usa=(v,muovi)=>{bs.forEach(b=>{const on=b.dataset.vista===v;b.setAttribute('aria-pressed',on);b.tabIndex=on?0:-1;if(on&&muovi)b.focus()});cambia&&cambia(v)};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-vista]');if(b&&!b.disabled)usa(b.dataset.vista)});
+ el.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();
+  const ok=bs.filter(b=>!b.disabled),i=ok.indexOf(document.activeElement);usa(ok[(i+d+ok.length)%ok.length].dataset.vista,1)});
+ const v0=(bs.find(b=>b.getAttribute('aria-pressed')==='true')||bs[0]).dataset.vista;bs.forEach(b=>b.tabIndex=b.dataset.vista===v0?0:-1);
+ return {usa:v=>usa(v),vista:()=>(bs.find(b=>b.getAttribute('aria-pressed')==='true')||{}).dataset?.vista};
+};
+
+/* terre: griglia di 2° (88 righe da 86°N, 180 colonne da 179°W), un bit per cella, da Natural Earth 110m */
+const LAND='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg/3P/XwAAAAAAAAAAAAAAAAAAAAAAwPv3//8fAMAPAAAA8AAAAAAAAAAAAISC5////wAAJgAAAAAAAAAAAAAAAACymQEA//8PAAAAAHAAoH8AGAAAAAAA8AAIAMD//wAAAABgAOD/AQAAAAAAAID7M/4B/P8DAAAAAAO7//8/8AEAAP4Hhf+M+4D/fwAA8AEAsP//////gzD4//8P5xse+D8AAMD/k///////////3v////9/4Ib/QAcA/8f//////////w/A/////ykc8AM4APj+/v////////9/gP////8HOAAeAADg5///////////9wPwj///f4AnAAAAAH7i/////////4cBABiA//8P+AcAAIAAw/////////8ABgBAAPD//wP/AAAACBT+////////B3AAAACA/v///R8AAGDC//////////8AAwAAAMD//5//AwAAev//////////PxAAAAAA9P///yEAAAD8//////////8CAAAAAAD+//8fDwAA8P//////////DwAAAAAA8P///wsAAAD+/+Hj/////38AAAAAAAD///8nAAAA4MsPvP//////YwAAAAAA8P//fwAAAOBP84jz/////wcBAAAAAAD///8BAAAAPgT5f/7///87EAAAAAAA4P//DwAAAMADo//n////HwMAAAAAAAD+//8AAAAAwAcA//////9jDAAAAAAAgP//BwAAAMB/APD/////PxgAAAAAAADw/z8AAAAA/j+D//////+HAAAAAAAAAP2fAQAAAOD////7////fwAAAAAAAADgPyAAAAAA//9/P/////8HAAAAAAAAAPgBAgAAAPj///eH////PwAAAAAAAAAAHwAAAADA/////gf///8FAAAAAAAAAOABBAAAAPz//8//4H//BwAAAAAAAAAAPoIBAADA/////Qf88QcAAAAAAAAAAIA/CAEAAPz//58/gA9+QAAAAAAAAAAAoAMAAADA////+wA4oA8EAAAAAAAAAADwAAAAAPz//38DgAP4wQAAAAAAAAAAAAgAAADA////jwAwgB4QAAAAAAAAAACA8AcAAPj///8HAANIoAAAAAAAAAAAAKD/AACA////fwBAgAAYAAAAAAAAAAAA+F8AAOD3//8DAAAQEAEAAAAAAAAAAID/DwAAAPz/PwAAQIMBAAAAAAAAAAAA+P8BAACA//8BAAA4HAAAAAAAAAAAAMD/HwAAAPj/BwAAAOMBAAAAAAAAAAAA/P8PAACA/38AAAAwTtAAAAAAAAAAAOD//wcAAPD/AwAAAIYAPwQAAAAAAAAA/v//AAAA/x8AAACAAICfAAAAAAAAAMD//x8AAOD/AwAAAGAAuCAAAAAAAAAA+P//AAAA/j8AAAAAAAAQAAAAAAAAAID//wcAAOD/AwAAAAAAIQAAAAAAAAAA8P9/AAAA/z8EAAAAADoCAAAAAAAAAAD+/wcAAPD/YwAAAADwZwAAAAAAAAAAgP8/AAAA/w8HAAAAgP8HAAAAAAAAAAD4/wMAAPB/MAAAAAD8/wAAAAAAAAAAgP8fAAAA/g8DAAAA+P8fAAAAAAAAAAD4fwAAAOD/MAAAAID//wMAAAAAAAAAgP8DAAAA/gMAAAAA+P9/AAAAAAAAAAD8PwAAAMA/AAAAAID//wcAAAAAAAAAwP8BAAAA+AEAAAAA8P9/AAAAAAAAAAD8DwAAAIAfAAAAAAA//wMAAAAAAAAAwH8AAAAAGAAAAAAAMIA/AAAAAAAAAAD8AQAAAAAAAAAAAAAA8AEAAAAAAAAA4B8AAAAAAAAAAAAAAAALAAYAAAAAAAB+AAAAAAAAAAAAAAAAAAAgAAAAAAAA4AMAAAAAAAAAAAAAAAAIAAEAAAAAAAAeAAAAAAAAAAAAAAAAAAAMAAAAAAAA4AAAAAAAAAAAAAAAAAAAYAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAACPAQAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAwAAAgACAAAAAAAAAAAAAQAAAAAAAA4P/A/////wAAAAAAAAAAQAcAAAAADP7/j///////AwAAAAAAOAB+AAAA///////8//////8PAAAAIID//wcAAPz/////////////PwAA4P////8PAAD4//////////////8AAPj/////HwAE/v//////////////DwAA4P////+A8ID//////////////z8AAOD//////wfv////////////////BwAB+P////////////////////////8P////////////////////////////////////////////////////////////';
+let TERRE=null;
+function terre(){if(TERRE)return TERRE;const b=atob(LAND),p=[];
+ for(let r=0;r<88;r++){const lat=86-r*2,k=Math.max(1,Math.round(1/Math.cos(lat*Math.PI/180)));
+  for(let c=0;c<180;c+=k){const i=r*180+c;if(b.charCodeAt(i>>3)>>(i&7)&1)p.push([(-179+c*2)*Math.PI/180,lat*Math.PI/180])}}
+ return TERRE=p}
+
+/* FQ.globo(el, {stazioni, centro:[lon,lat], scegli(id), etichetta})
+   stazioni: [{id, nome, lon, lat, on, colore, titolo}] · on = acceso nel decennio scelto
+   ritorna {stazioni(lista), vai(lon,lat), zoom(f), ridisegna()} oppure null se il canvas non c'è */
+FQ.globo=function(el,o={}){
+ const cv=document.createElement('canvas');const x=cv.getContext&&cv.getContext('2d');if(!x)return null;
+ el.classList.add('fq-globo');el.innerHTML='';
+ cv.setAttribute('aria-hidden','true');
+ const lay=document.createElement('div');lay.className='fq-globo-pin';
+ const zm=document.createElement('div');zm.className='fq-globo-zoom';zm.innerHTML='<button type="button" data-z="1.35" aria-label="Avvicina">+</button><button type="button" data-z="0.74" aria-label="Allontana">−</button>';
+ const sup=document.createElement('div');sup.className='fq-globo-sup';sup.tabIndex=0;sup.setAttribute('role','application');
+ sup.setAttribute('aria-label',o.etichetta||'Mappamondo: trascina o usa le frecce per girarlo, + e − per lo zoom');
+ sup.appendChild(cv);el.append(sup,lay,zm);
+ let lon0=(o.centro||[-40,30])[0],lat0=(o.centro||[-40,30])[1],z=1,vx=0,vy=0,tw=null,fermo=0,raf=0,W=0,H=0,R=0,dpr=1,st=[],bt={};
+ const T=terre(),rad=Math.PI/180;
+ const prj=(l,f)=>{const L=l-lon0*rad,cl=Math.cos(f),a=cl*Math.cos(L),y=cl*Math.sin(L),zz=Math.sin(f),c0=Math.cos(lat0*rad),s0=Math.sin(lat0*rad);
+  return [a*c0+zz*s0,W/2+R*y,H/2-R*(-a*s0+zz*c0)]};
+ const col=()=>{const s=getComputedStyle(el),g=(v,d)=>s.getPropertyValue(v).trim()||d;
+  return {terra:g('--grey','#8d8574'),mare:g('--surface','#171512'),filo:g('--hair','#2b2822'),spot:g('--spot','#ffb347')}};
+ function misura(){const r=el.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';vai0()}
+ function disegna(){
+  R=Math.min(W*.4,H*.5)*z;const c=col();x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+  x.beginPath();x.arc(W/2,H/2,R,0,7);x.fillStyle=c.mare;x.fill();x.lineWidth=1;x.strokeStyle=c.filo;x.stroke();
+  const s=Math.max(1.1,R/150);x.fillStyle=c.terra;
+  for(const [l,f] of T){const [d,px,py]=prj(l,f);if(d<-.05)continue;if(px<-4||px>W+4||py<-4||py>H+4)continue;
+   x.globalAlpha=d<0?.15:.45+.55*d;const q=s*(.55+.45*Math.max(0,d));x.fillRect(px-q/2,py-q/2,q,q)}
+  x.globalAlpha=1;
+  /* pin: bottoni sopra il canvas; etichette solo se non si sovrappongono */
+  const vis=[];
+  for(const v of st){const b=bt[v.id],[d,px,py]=prj(v.lon*rad,v.lat*rad),dentro=d>.08&&px>0&&px<W&&py>0&&py<H;
+   b.hidden=!dentro;if(!dentro)continue;b.style.transform='translate('+px.toFixed(1)+'px,'+py.toFixed(1)+'px)';b.style.opacity=Math.min(1,.4+d);if(v.on)vis.push([b,px,py,d])}
+  vis.sort((a,b)=>b[3]-a[3]);const occ=[];
+  for(const [b,px,py] of vis){const w=b.textContent.length*7.6+14,r=[px+8,py-9,px+8+w,py+9],lib=!occ.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]);b.classList.toggle('muto',!lib);if(lib)occ.push(r)}
+ }
+ function ciclo(t){raf=0;let muove=false;
+  if(tw){const k=Math.min(1,(t-tw.t0)/tw.d),e=k<.5?2*k*k:1-(-2*k+2)**2/2;lon0=tw.a[0]+(tw.b[0]-tw.a[0])*e;lat0=tw.a[1]+(tw.b[1]-tw.a[1])*e;if(k<1)muove=true;else tw=null}
+  else if(Math.abs(vx)+Math.abs(vy)>.01){lon0-=vx;lat0=Math.max(-70,Math.min(70,lat0+vy));vx*=.92;vy*=.92;muove=true}
+  else if(!RID.matches&&o.gira!==false&&performance.now()>fermo&&el.offsetParent){lon0-=.06;muove=true}
+  disegna();if(muove&&el.offsetParent)raf=requestAnimationFrame(ciclo)}
+ const vai0=()=>{if(!raf)raf=requestAnimationFrame(ciclo)};
+ const pausa=ms=>{fermo=performance.now()+ms};
+ /* trascina, pizzica, rotella */
+ const pt=new Map();let d0=0,z0=1;
+ sup.addEventListener('pointerdown',e=>{sup.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);tw=null;vx=vy=0;pausa(1e9);if(pt.size===2){const [a,b]=[...pt.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=z}});
+ sup.addEventListener('pointermove',e=>{const p=pt.get(e.pointerId);if(!p)return;
+  if(pt.size===2){pt.set(e.pointerId,[e.clientX,e.clientY]);const [a,b]=[...pt.values()];zoom(z0*Math.hypot(a[0]-b[0],a[1]-b[1])/d0/z,1);return}
+  const k=57/R;vx=(e.clientX-p[0])*k;vy=(e.clientY-p[1])*k;lon0-=vx;lat0=Math.max(-70,Math.min(70,lat0+vy));pt.set(e.pointerId,[e.clientX,e.clientY]);disegna()});
+ const su=e=>{pt.delete(e.pointerId);if(!pt.size){pausa(4000);if(RID.matches)vx=vy=0;vai0()}};
+ sup.addEventListener('pointerup',su);sup.addEventListener('pointercancel',su);
+ sup.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:.89)},{passive:false});
+ sup.addEventListener('keydown',e=>{const m={ArrowLeft:[10,0],ArrowRight:[-10,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];
+  if(m){e.preventDefault();pausa(6000);vai(lon0-m[0]/z,lat0-m[1]/z)}else if(e.key==='+'||e.key==='=')zoom(1.35);else if(e.key==='-')zoom(.74)});
+ zm.onclick=e=>{const b=e.target.closest('[data-z]');if(b)zoom(+b.dataset.z)};
+ lay.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&o.scegli)o.scegli(b.dataset.id)});
+ lay.addEventListener('pointerenter',()=>pausa(1e9),true);lay.addEventListener('pointerleave',()=>{pausa(3000);vai0()},true);
+ el.addEventListener('focusin',()=>pausa(1e9));el.addEventListener('focusout',()=>{pausa(3000);vai0()});
+ function zoom(f,subito){z=Math.max(.8,Math.min(4,z*f));pausa(5000);subito?disegna():vai0()}
+ function vai(l,f){const a=[lon0,lat0];let b=[l,Math.max(-70,Math.min(70,f))];b[0]=a[0]+((b[0]-a[0]+540)%360-180);
+  if(RID.matches){lon0=b[0];lat0=b[1];disegna();return}tw={a,b,t0:performance.now(),d:900};vai0()}
+ function stazioni(l){st=l;lay.innerHTML=l.map(v=>'<button type="button" class="fq-globo-p'+(v.on?' on':'')+'" data-id="'+v.id+'" style="--c:'+(v.colore||'var(--spot,#ffb347)')+'" aria-label="'+(v.titolo||v.nome)+'"><i></i><span>'+v.nome+'</span></button>').join('');
+  bt={};lay.querySelectorAll('[data-id]').forEach(b=>bt[b.dataset.id]=b);
+  /* in tastiera si passa solo dalle stazioni accese */
+  l.forEach(v=>{if(!v.on)bt[v.id].tabIndex=-1});if(W)disegna()}
+ stazioni(o.stazioni||[]);
+ new ResizeObserver(misura).observe(el);
+ return {stazioni,vai,zoom,ridisegna:()=>{misura()}};
+};
+})();
