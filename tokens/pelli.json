@@ -1,5 +1,5 @@
 {
-  "nota": "Fonte unica delle pelli. Dopo una modifica: python3 strumenti/genera.py (rigenera pelli/*.css, tokens/tokens.json e i dati di index.html).",
+  "nota": "Fonte unica degli stili dei generi (nel codice: pelli). Dopo una modifica: python3 strumenti/genera.py (rigenera pelli/*.css, tokens/tokens.json e i dati di index.html).",
   "pelli": [
     {
       "id": "atlante", "nome": "Atlante", "storia": "La mappa di Frequenze", "luogo": "Tutto il mondo",

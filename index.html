@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Frequenze · design</title>
-<meta name="claude:search" content="Documentazione del design system di Frequenze, un atlante di generi musicali raccontati con i dati. Si sfogliano token di colore, tipografia e spazi, componenti vivi come cornice dei grafici, chip, tooltip e scaletta, e le pelli dei generi da provare con un selettore. Pagina lunga con indice laterale scuro e carta crema, in stile guida di stile editoriale.">
-<meta name="description" content="La base comune di Frequenze: token, componenti e pelli dei generi musicali raccontati con i dati.">
+<meta name="claude:search" content="Documentazione del design system di Frequenze, un atlante di generi musicali raccontati con i dati. Si sfogliano token di colore, tipografia e spazi, componenti vivi come cornice dei grafici, chip, tooltip e scaletta, e gli stili dei generi da provare con un selettore. Pagina lunga con indice laterale scuro e carta crema, in stile guida di stile editoriale.">
+<meta name="description" content="La base comune di Frequenze: token, componenti e stili dei generi musicali raccontati con i dati.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800&family=IBM+Plex+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap">
 <link rel="stylesheet" href="base/v1/frequenze.css">
@@ -122,8 +122,8 @@ body>.fq-foot{margin-left:var(--toc)}
   <a class="i" href="#principi">Principi</a><a class="i" href="#colori">Colori</a><a class="i" href="#tipografia">Tipografia</a><a class="i" href="#spazi">Spazi e forma</a>
   <h4>Componenti</h4>
   <a class="i" href="#scaletta">Scaletta</a><a class="i" href="#testo-tavola">Testo e tavola</a><a class="i" href="#timbro">Timbro di traccia</a><a class="i" href="#numeri">Numeri grandi</a><a class="i" href="#citazione">Citazione</a><a class="i" href="#albero">Albero delle formazioni</a><a class="i" href="#linea">Linea del tempo</a><a class="i" href="#testo-grafico">Testo e grafico</a><a class="i" href="#riproduci">Riproduci</a><a class="i" href="#segni">Segni dei grafici</a><a class="i" href="#cornice">Cornice dei grafici</a><a class="i" href="#chip">Chip</a><a class="i" href="#tooltip">Tooltip</a><a class="i" href="#scheda">Scheda</a><a class="i" href="#scrolly">Scrollytelling</a><a class="i" href="#footer">Footer</a>
-  <h4>Pelli</h4>
-  <a class="i" href="#pelli">I generi</a><a class="i" href="#nuova-pelle">Una pelle nuova</a>
+  <h4>Stili</h4>
+  <a class="i" href="#stili">I generi</a><a class="i" href="#nuovo-stile">Uno stile nuovo</a>
   <h4>Movimento</h4>
   <a class="i" href="#movimento">Ingressi</a>
   <h4>Uso</h4>
@@ -132,13 +132,13 @@ body>.fq-foot{margin-left:var(--toc)}
  <div class="piede">Base v1 · <a href="https://github.com/mmviti/frequenze-design-system">GitHub</a><br><a href="https://mmviti.github.io/frequenze/">← Atlante</a></div>
 </aside>
 
-<div class="barra" role="group" aria-label="Pelle in anteprima"><span>Pelle in anteprima</span><div id="scelta" style="display:flex;gap:8px"></div></div>
+<div class="barra" role="group" aria-label="Stile in anteprima"><span>Stile in anteprima</span><div id="scelta" style="display:flex;gap:8px"></div></div>
 
 <main class="doc" id="top">
 <header class="hero">
- <h1>Una base,<em>tante pelli</em></h1>
+ <h1>Una base,<em>tanti stili</em></h1>
  <p>Frequenze è un atlante dei generi musicali raccontati con i dati. Ogni genere è un sito con la sua identità visiva, ma l'impaginato interno è sempre lo stesso: come una collana editoriale, dove cambiano le copertine e resta la gabbia.</p>
- <p>Questa pagina raccoglie la gabbia. Token, componenti e pelli sono gli stessi file che le nuove storie caricano: quello che vedi qui sotto è codice vero, non un'immagine. Scegli una pelle in alto e tutti gli esempi cambiano genere.</p>
+ <p>Questa pagina raccoglie la gabbia. Token, componenti e stili sono gli stessi file che le nuove storie caricano: quello che vedi qui sotto è codice vero, non un'immagine. Scegli uno stile in alto e tutti gli esempi cambiano genere.</p>
  <div class="meta"><span>base/v1/frequenze.css</span><span>base/v1/frequenze.js</span><span>pelli/*.css</span><span>tokens/tokens.json</span></div>
 </header>
 
@@ -162,16 +162,16 @@ body>.fq-foot{margin-left:var(--toc)}
 
 <section class="s" id="colori">
  <h2><span class="n">02</span>Colori</h2>
- <p class="intro">Ogni pelle ridefinisce gli stessi sette ruoli e sei serie. I componenti usano solo questi nomi, quindi cambiano genere da soli. Tocca un nome per copiare la variabile.</p>
+ <p class="intro">Ogni stile ridefinisce gli stessi sette ruoli e sei serie. I componenti usano solo questi nomi, quindi cambiano genere da soli. Tocca un nome per copiare la variabile.</p>
  <div class="sw" id="sw-core"></div>
  <h3 style="font:800 28px var(--disp);text-transform:uppercase;margin:44px 0 12px">Serie dei grafici</h3>
  <div class="sw" id="sw-serie"></div>
- <p class="dida">I valori mostrati sono quelli della pelle scelta in alto.</p>
+ <p class="dida">I valori mostrati sono quelli dello stile scelto in alto.</p>
 </section>
 
 <section class="s" id="tipografia">
  <h2><span class="n">03</span>Tipografia</h2>
- <p class="intro">Due strati. I dati usano gli stili comuni in IBM Plex Mono; titoli e testo usano i due font scelti da ogni pelle, letti da <code>--fq-title</code> e <code>--fq-text</code>.</p>
+ <p class="intro">Due strati. I dati usano gli stili comuni in IBM Plex Mono; titoli e testo usano i due font scelti da ogni stile, letti da <code>--fq-title</code> e <code>--fq-text</code>.</p>
  <div class="palco fq" data-pelle="atlante" id="tipo-pelle">
   <div class="m" style="color:var(--grey);letter-spacing:.14em;font-size:11px">--fq-title</div>
   <div id="tp-tit" style="font:400 clamp(40px,5vw,64px)/1 var(--fq-title);margin:6px 0 22px">Il rumore di una città</div>
@@ -199,7 +199,7 @@ body>.fq-foot{margin-left:var(--toc)}
    <a class="t" href="#scaletta"><span>01</span><span>Intro</span></a><a class="t on" href="#scaletta"><span>02</span><span>La radice comune</span></a><a class="t" href="#scaletta"><span>03</span><span>Nirvana</span></a><a class="t" href="#scaletta"><span>04</span><span>La scena</span></a><a class="t" href="#scaletta"><span>—</span><span>Fonti</span></a>
    <button class="snd" type="button">♪ Audio spento</button></nav>
   <div class="stati" style="flex-direction:column;max-width:360px">
-   <p class="dida">Traccia attiva: filetto dello <code>spot</code> della pelle e fondo più chiaro. La scaletta resta scura in ogni genere.</p>
+   <p class="dida">Traccia attiva: filetto dello <code>spot</code> dello stile e fondo più chiaro. La scaletta resta scura in ogni genere.</p>
    <p class="dida">Il numero viene dall'ordine delle <code>section[data-t]</code>; la sezione con id <code>fonti</code> prende il trattino.</p>
   </div>
  </div>
@@ -234,10 +234,10 @@ body>.fq-foot{margin-left:var(--toc)}
     </g>
     <path d="M210 230 C 250 280, 330 280, 380 250" fill="none" stroke="var(--spot)" stroke-width="4"/>
     <rect x="232" y="40" width="10" height="10" fill="var(--series-2)"/><rect x="250" y="40" width="10" height="10" fill="var(--series-3)"/><rect x="268" y="40" width="10" height="10" fill="var(--series-4)"/>
-   </svg><figcaption>Un amplificatore e un disco. Tavola disegnata nel codice con i colori della pelle.</figcaption></figure>
+   </svg><figcaption>Un amplificatore e un disco. Tavola disegnata nel codice con i colori dello stile.</figcaption></figure>
   </div>
  </div>
- <p class="dida">L'illustrazione usa solo le variabili della pelle (<code>--ink</code>, <code>--spot</code>, <code>--series-N</code>…), quindi cambia genere da sola.</p>
+ <p class="dida">L'illustrazione usa solo le variabili dello stile (<code>--ink</code>, <code>--spot</code>, <code>--series-N</code>…), quindi cambia genere da sola.</p>
  <details><summary>Codice</summary><pre>&lt;div class="tt"&gt;            <b>&lt;!-- .tt inv: tavola a sinistra --&gt;</b>
   &lt;div class="tt-testo"&gt;&lt;h2&gt;Titolo del capitolo&lt;/h2&gt;&lt;p&gt;…&lt;/p&gt;&lt;/div&gt;
   &lt;figure class="tt-tavola"&gt;&lt;svg viewBox="0 0 400 300"&gt;…&lt;/svg&gt;&lt;figcaption&gt;…&lt;/figcaption&gt;&lt;/figure&gt;
@@ -246,18 +246,18 @@ body>.fq-foot{margin-left:var(--toc)}
 
 <section class="s" id="timbro">
  <h2><span class="n">07</span>Timbro di traccia</h2>
- <p class="intro">Apre ogni capitolo: numero della traccia, soggetto e anni, in maiuscolo mono nel colore <code>spot</code>. Nelle pelli più ruvide si storta di tre gradi.</p>
+ <p class="intro">Apre ogni capitolo: numero della traccia, soggetto e anni, in maiuscolo mono nel colore <code>spot</code>. Negli stili più ruvidi si storta di tre gradi.</p>
  <span class="path">.stamp · .stamp.storto</span>
  <div class="palco fq pelle-viva"><div class="stati">
   <div><p class="stamp">Traccia 05 · Nirvana · 1987–1994</p><p class="dida">Dritto</p></div>
-  <div><p class="stamp storto">Traccia 09 · La scena</p><p class="dida">Storto, per le pelli da fanzine</p></div>
+  <div><p class="stamp storto">Traccia 09 · La scena</p><p class="dida">Storto, per gli stili da fanzine</p></div>
  </div></div>
- <p class="dida">Sui fondi scuri controlla il contrasto dello spot nella tabella delle pelli: sotto 4,5:1 serve una variante più chiara.</p>
+ <p class="dida">Sui fondi scuri controlla il contrasto dello spot nella tabella degli stili: sotto 4,5:1 serve una variante più chiara.</p>
 </section>
 
 <section class="s" id="numeri">
  <h2><span class="n">08</span>Numeri grandi</h2>
- <p class="intro">Tre cifre chiave in apertura di storia o di capitolo, nel font dei titoli della pelle, con l'etichetta in mono. Ogni numero ha la sua fonte nel testo o nella didascalia.</p>
+ <p class="intro">Tre cifre chiave in apertura di storia o di capitolo, nel font dei titoli dello stile, con l'etichetta in mono. Ogni numero ha la sua fonte nel testo o nella didascalia.</p>
  <span class="path">.kpis · .kpi · .kpi.spot</span>
  <div class="palco fq pelle-viva" style="display:grid;gap:18px">
   <div class="kpis"><div class="kpi"><b>94</b><span>musicisti nelle formazioni</span></div><div class="kpi"><b>14</b><span>di loro hanno suonato in più band</span></div><div class="kpi spot"><b>41</b><span>album ed EP nel periodo</span></div></div>
@@ -325,7 +325,7 @@ body>.fq-foot{margin-left:var(--toc)}
 
 <section class="s" id="riproduci">
  <h2><span class="n">13</span>Riproduci</h2>
- <p class="intro">Un pulsante che fa scorrere il grafico nel tempo, un passo alla volta, con la scheda che racconta il passo. Premuto diventa «Ferma» e un secondo tocco riporta il grafico completo. Va accanto ai chip; il grafico deve essere leggibile anche senza premerlo. È inchiostro su carta in ogni pelle; premuto prende il bordo dello spot. Una storia può colorarlo con la sua pelle, come il giallo sole di 706 Union.</p>
+ <p class="intro">Un pulsante che fa scorrere il grafico nel tempo, un passo alla volta, con la scheda che racconta il passo. Premuto diventa «Ferma» e un secondo tocco riporta il grafico completo. Va accanto ai chip; il grafico deve essere leggibile anche senza premerlo. È inchiostro su carta in ogni stile; premuto prende il bordo dello spot. Una storia può colorarlo con la suo stile, come il giallo sole di 706 Union.</p>
  <span class="path">button.riproduci[aria-pressed]</span>
  <div class="palco fq pelle-viva"><div class="cf" style="margin:0">
   <h3>Un anno alla volta</h3><p class="sub2">ESEMPIO · dati dimostrativi</p>
@@ -415,26 +415,26 @@ FQ.segni(fig,'punti',dati,{
 
 <section class="s" id="footer">
  <h2><span class="n">20</span>Footer</h2>
- <p class="intro">Uguale in tutte le pagine, in tutte le pelli: i colori sono quelli dell'atlante. Non si scrive a mano, lo aggiunge <code>frequenze.js</code> leggendo <code>data-fq-root</code>. Quello vero è in fondo a questa pagina.</p>
+ <p class="intro">Uguale in tutte le pagine, in tutti gli stili: i colori sono quelli dell'atlante. Non si scrive a mano, lo aggiunge <code>frequenze.js</code> leggendo <code>data-fq-root</code>. Quello vero è in fondo a questa pagina.</p>
  <span class="path">.fq-foot · .fq-foot.fixed</span>
  <div class="palco" style="padding:0"><footer class="fq-foot" aria-label="Esempio"><b>FREQUENZE</b><a href="https://mmviti.github.io/frequenze/">Atlante</a><a href="https://mmviti.github.io/frequenze/fonti/">Fonti</a><a href="https://mmviti.github.io/frequenze/risorse/">Risorse</a><a href="https://mmviti.github.io/frequenze/il-progetto/">Il progetto</a><a href="https://mmviti.github.io/frequenze/chi-sono/">Chi sono</a></footer></div>
 </section>
 </div>
 
-<div class="gruppo"><div class="et">Pelli</div>
-<section class="s" id="pelli">
+<div class="gruppo"><div class="et">Stili</div>
+<section class="s" id="stili">
  <h2><span class="n">21</span>I generi</h2>
- <p class="intro">Una pelle è un file CSS che ridefinisce i colori, le serie e i due font di un genere. I valori sono presi dalle storie online; nessuna storia online è stata toccata.</p>
+ <p class="intro">Uno stile è un file CSS che ridefinisce i colori, le serie e i due font di un genere. I valori sono presi dalle storie online; nessuna storia online è stata toccata.</p>
  <div class="pelli" id="pelli-g"></div>
 </section>
-<section class="s" id="nuova-pelle">
- <h2><span class="n">22</span>Una pelle nuova</h2>
+<section class="s" id="nuovo-stile">
+ <h2><span class="n">22</span>Uno stile nuovo</h2>
  <ol class="intro" style="padding-left:20px">
   <li>Aggiungi il genere a <code>tokens/pelli.json</code>: sette colori, sei serie con il nome della band, due font di Google Fonts.</li>
   <li>Lancia <code>python3 strumenti/genera.py</code>: crea <code>pelli/&lt;genere&gt;.css</code> e aggiorna questa pagina.</li>
   <li>Controlla qui sotto il contrasto: <code>muted</code> e <code>ink</code> ≥ 4,5:1 sulla <code>surface</code>.</li>
  </ol>
- <table class="tab" id="contrasti"><tr><th>Pelle</th><th>ink su surface</th><th>muted su surface</th><th>spot su surface</th></tr></table>
+ <table class="tab" id="contrasti"><tr><th>Stile</th><th>ink su surface</th><th>muted su surface</th><th>spot su surface</th></tr></table>
  <p class="dida">Lo spot sotto 4,5:1 va usato solo per testo ≥ 24px, riempimenti o focus.</p>
 </section>
 </div>
@@ -451,7 +451,7 @@ FQ.segni(fig,'punti',dati,{
 <div class="gruppo"><div class="et">Uso</div>
 <section class="s" id="uso">
  <h2><span class="n">24</span>Nuova storia</h2>
- <p class="intro">Le nuove storie caricano la base e la loro pelle da questo repository. Anche le storie già online caricano da qui la base e il proprio stile completo, in <code>storie/&lt;genere&gt;.css</code>, spostato dalle pagine senza modifiche: chi cambia quei file cambia la storia online.</p>
+ <p class="intro">Le nuove storie caricano la base e il loro stile da questo repository. Anche le storie già online caricano da qui la base e il proprio foglio di stile completo, in <code>storie/&lt;genere&gt;.css</code>, spostato dalle pagine senza modifiche: chi cambia quei file cambia la storia online.</p>
  <pre>&lt;head&gt;
   &lt;link rel="stylesheet" href="<b>https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css</b>"&gt;
   &lt;link rel="stylesheet" href="<b>https://mmviti.github.io/frequenze-design-system/pelli/thrash.css</b>"&gt;
@@ -501,7 +501,7 @@ $('#contrasti').insertAdjacentHTML('beforeend',P.flatMap(p=>{const r=[[p.nome,p.
 $('#pelli-g').innerHTML=P.map(p=>`<article class="pelle" data-pelle="${p.id}"><div class="l">pelli/${p.id}.css · ${esc(p.font.titolo)} + ${esc(p.font.testo)}</div><h3>${esc(p.storia)}</h3><p>${esc(p.nome)} · ${esc(p.luogo)}</p>
  <div class="strip">${p.serie.map(s=>`<i style="background:${s[1]}" title="${esc(s[0])}"></i>`).join('')}</div>
  <div class="core">${Object.entries(p.colori).map(([k,v])=>`<span><b style="background:${v}"></b>${k}</span>`).join('')}</div>
- <p class="nota">${esc(p.note)}</p><button class="prova" type="button" data-p="${p.id}">Prova questa pelle ↑</button></article>`).join('');
+ <p class="nota">${esc(p.note)}</p><button class="prova" type="button" data-p="${p.id}">Prova questo stile ↑</button></article>`).join('');
 $('#pelli-g').onclick=e=>{const b=e.target.closest('.prova');if(b){usa(b.dataset.p);scrollTo({top:$('#colori').offsetTop-60})}};
 // grafico dimostrativo
 const {el,tx,hov}=FQ,g=$('#demo-g');

@@ -1,7 +1,7 @@
-"""Rigenera le pelli e i token a partire da tokens/pelli.json.
+"""Rigenera gli stili dei generi e i token a partire da tokens/pelli.json.
 
 Uso, dalla radice del repository:  python3 strumenti/genera.py
-- pelli/<id>.css       una pelle per genere (variabili della base comune)
+- pelli/<id>.css       uno stile per genere (variabili della base comune)
 - tokens/tokens.json   token comuni (tokens/base.json) + pelli, in un file solo
 - index.html           aggiorna il blocco di dati tra <!--DATI--> e <!--/DATI-->
 """
@@ -24,7 +24,7 @@ def blocco(col, serie):
 
 for p in P:
     f, fb = p["font"], p["fallback"]
-    css = [f"/* Frequenze · pelle «{p['nome']}» ({p['storia']}). Generata da strumenti/genera.py: non modificare a mano. */",
+    css = [f"/* Frequenze · stile «{p['nome']}» ({p['storia']}). Generato da strumenti/genera.py: non modificare a mano. */",
            f"@import url('https://fonts.googleapis.com/css2?family={f['google']}&family=IBM+Plex+Mono:wght@400;600&display=swap');",
            f"[data-pelle=\"{p['id']}\"]{{{blocco(p['colori'], [s[1] for s in p['serie']])};"
            f"--fq-title:'{f['titolo']}',{fb['titolo']};--fq-text:'{f['testo']}',{fb['testo']}}}"]
@@ -44,4 +44,4 @@ dati = json.dumps({"pelli": P, "base": BASE}, ensure_ascii=False)
 h = re.sub(r"<!--DATI-->.*?<!--/DATI-->",
            lambda m: f'<!--DATI--><script id="dati" type="application/json">{dati}</script><!--/DATI-->', h, flags=re.S)
 idx.write_text(h)
-print(f"{len(P)} pelli generate")
+print(f"{len(P)} stili generati")

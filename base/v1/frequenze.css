@@ -98,7 +98,7 @@
 .fq .tg>.cf{margin:0}
 .fq .tg-testo>:first-child{margin-top:0}
 /* riproduci (aggiunto in v1): fa scorrere un grafico nel tempo; premuto diventa «ferma» */
-/* ink su paper in ogni pelle (sempre oltre 14:1); lo spot segna solo lo stato premuto, perché spot/on-spot non arriva a 4,5:1 in tutte le pelli */
+/* ink su paper in ogni stile (sempre oltre 14:1); lo spot segna solo lo stato premuto, perché spot/on-spot non arriva a 4,5:1 in tutti gli stili */
 .fq .riproduci{font:600 13px 'IBM Plex Mono',monospace;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:8px 14px;min-height:40px;border-radius:999px;cursor:pointer}
 .fq .riproduci[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--spot);box-shadow:inset 0 0 0 2px var(--spot)}
 .fq .riproduci:focus-visible{outline:3px solid var(--spot);outline-offset:2px}

@@ -1,6 +1,6 @@
 /* Frequenze · stile della storia «706 Union» (rock and roll, Memphis 1951–1963).
    Si carica dopo base/v1/frequenze.css e pelli/rock-and-roll.css, con <body class="fq" data-pelle="rock-and-roll">.
-   Le sezioni scure sono .ch.dk.scuro: la pelle cambia i colori, qui restano solo le eccezioni.
+   Le sezioni scure sono .ch.dk.scuro: lo stile del genere (pelli/rock-and-roll.css) cambia i colori, qui restano solo le eccezioni.
    IDEA: l'etichetta gialla di un 78 giri e il manifesto tipografico da concerto di provincia. */
 [data-pelle="rock-and-roll"]{color-scheme:light;--sun:#f2b705;--nero:#1d1712;--crema:#f3ead7;--halo:#fbf7ee;
  --elvis:var(--series-1);--cash:var(--series-2);--perkins:var(--series-3);--lewis:var(--series-4);--orbison:var(--series-5);--brenston:var(--series-6);--other:#a39886}
