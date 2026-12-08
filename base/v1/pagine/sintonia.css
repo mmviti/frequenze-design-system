@@ -3,12 +3,12 @@
    indicatore di segnale e scheda della stazione agganciata. Va con sintonia.js (FQ.sintonia).
    Colori dell'atlante; ogni stazione porta il suo spot come --c. */
 .fq-sin{--bg:#0f0e0c;--panel:#171512;--cream:#efe6d2;--dim:#8d8574;--amber:#ffb347;--line:#2b2822;
- position:relative;min-height:100vh;min-height:100svh;background:var(--bg);color:var(--cream);overflow:hidden;display:flex;flex-direction:column;
+ position:relative;min-height:100vh;min-height:100svh;background:var(--bg);color:var(--cream);overflow-x:clip;display:flex;flex-direction:column;
  font:18px/1.55 'Fraunces',Georgia,serif}
 .fq-sin *{box-sizing:border-box}
 .fq-sin a{color:var(--cream)}
-.fq-sin-rumore{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;opacity:var(--rumore,.6);transition:opacity .25s}
-.fq-sin-rumore+.fq-sin-vel{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 30%,var(--bg) 92%),repeating-linear-gradient(0deg,#0000 0 2px,#0000004d 2px 3px)}
+.fq-sin-rumore{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;opacity:var(--rumore,.6);transition:opacity .25s}
+.fq-sin-rumore+.fq-sin-vel{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 30%,var(--bg) 92%),repeating-linear-gradient(0deg,#0000 0 2px,#0000004d 2px 3px)}
 .fq-sin-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;gap:16px}
 .fq-sin-top .back{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);padding:10px 12px;background:var(--bg)}
 .fq-sin-top .back:hover,.fq-sin-top .back:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
@@ -65,4 +65,5 @@
  .fq-sin-scala svg .citta{font-size:10px;letter-spacing:.02em}
  .fq-sin-stazione a.vai{margin-left:0}
 }
+@media (max-height:760px){.fq-sin h1{font-size:clamp(44px,7.5vw,88px)}.fq-sin-corpo{justify-content:flex-start;padding-top:1vh}.fq-sin-testo{margin-bottom:20px}}
 @media (prefers-reduced-motion:reduce){.fq-sin *{animation:none!important;transition:none!important}}
