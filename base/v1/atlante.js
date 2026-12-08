@@ -1,4 +1,4 @@
-/* Frequenze · base comune v1 · componenti dell'atlante e della home: FQ.viste, FQ.globo, FQ.copertina, FQ.scaffale, FQ.onde.
+/* Frequenze · base comune v1 · componenti dell'atlante e della home: FQ.viste, FQ.asse, FQ.globo, FQ.copertina, FQ.scaffale, FQ.onde.
    Nessuna libreria: il mappamondo è una proiezione ortografica disegnata su canvas, con le terre a punti come la mappa.
    Documentazione: https://mmviti.github.io/frequenze-design-system/#viste e #globo */
 (function(){
@@ -14,6 +14,44 @@ FQ.viste=function(el,cambia){
   const ok=bs.filter(b=>!b.disabled),i=ok.indexOf(document.activeElement);usa(ok[(i+d+ok.length)%ok.length].dataset.vista,1)});
  const v0=(bs.find(b=>b.getAttribute('aria-pressed')==='true')||bs[0]).dataset.vista;bs.forEach(b=>b.tabIndex=b.dataset.vista===v0?0:-1);
  return {usa:v=>usa(v),vista:()=>(bs.find(b=>b.getAttribute('aria-pressed')==='true')||{}).dataset?.vista};
+};
+
+/* FQ.asse(el, {da, a, valore, segnali(d), cambia(d), oggi, etichetta})
+   la scala dei decenni: da/a = primo e ultimo decennio (1950, 2020); valore = decennio acceso;
+   segnali(d) = generi del decennio d: [{st:'live'|'wip'|'todo', c:'#colore', peso:0..1, nome}]
+   (peso = parte del decennio in cui il genere suona); cambia(d) quando si sintonizza un altro decennio;
+   oggi = anno della tacca «oggi» (predefinito: l'anno in corso; false la toglie).
+   ritorna {imposta(d, silenzio), valore(), aggiorna()} */
+FQ.asse=function(el,o={}){
+ const da=o.da||1950,a=o.a||2020,D=[];for(let d=da;d<=a;d+=10)D.push(d);
+ const N=D.length,sg=o.segnali||(()=>[]),k=d=>'’'+String(d).slice(2);
+ let v=D.includes(o.valore)?o.valore:D[N-1];
+ el.classList.add('fq-asse');
+ el.innerHTML='<div class="fq-asse-lettura" aria-hidden="true"><b></b><span></span><small></small></div>'+
+  '<div class="fq-asse-scala" tabindex="0" role="slider" aria-label="'+(o.etichetta||'Decennio')+'" aria-valuemin="'+da+'" aria-valuemax="'+a+'">'+
+  D.map(d=>'<div class="fq-asse-dec" data-d="'+d+'"><span class="fq-asse-eq"></span><span class="fq-asse-righello"></span><span class="fq-asse-lab">'+k(d)+'</span></div>').join('')+
+  '<div class="fq-asse-ago"></div></div>';
+ const sc=el.querySelector('.fq-asse-scala'),ago=el.querySelector('.fq-asse-ago'),cols=[...el.querySelectorAll('.fq-asse-dec')];
+ const oggi=o.oggi===false?null:(o.oggi||new Date().getFullYear());
+ if(oggi&&oggi>=da&&oggi<a+10){const t=document.createElement('div');t.className='fq-asse-oggi';t.style.left=((oggi-da)/(N*10)*100).toFixed(2)+'%';sc.insertBefore(t,ago)}
+ const conta=L=>{const n=L.filter(g=>g.st==='live').length,w=L.filter(g=>g.st!=='live').length;
+  return !L.length?'frequenza libera':(n?n+' in onda':'')+(n&&w?' · ':'')+(w?w+' in arrivo':'')};
+ const aggiorna=()=>cols.forEach((c,i)=>{const L=sg(D[i]);
+  c.querySelector('.fq-asse-eq').innerHTML=L.map(g=>'<i class="'+(g.st==='live'?'live':g.st==='wip'?'wip':'todo')+'" style="height:'+Math.round(25+75*Math.max(0,Math.min(1,g.peso??1)))+'%'+(g.c&&g.st==='live'?';--c:'+g.c:'')+'"'+(g.nome?' title="'+String(g.nome).replace(/"/g,'&quot;')+'"':'')+'></i>').join('')});
+ const x=d=>((D.indexOf(d)+.5)/N*100)+'%';
+ const mostra=()=>{const L=sg(v);ago.style.left=x(v);cols.forEach(c=>c.classList.toggle('on',+c.dataset.d===v));
+  el.querySelector('.fq-asse-lettura b').textContent=k(v);el.querySelector('.fq-asse-lettura span').textContent='anni '+v;el.querySelector('.fq-asse-lettura small').textContent=conta(L);
+  sc.setAttribute('aria-valuenow',v);sc.setAttribute('aria-valuetext','anni '+v+': '+(L.length?L.map(g=>g.nome).filter(Boolean).join(', ')||conta(L):'nessun genere'))};
+ const imposta=(d,silenzio)=>{if(!D.includes(d))return;const cambiato=d!==v;v=d;mostra();if(cambiato&&!silenzio&&o.cambia)o.cambia(d)};
+ const da_x=cx=>{const r=sc.getBoundingClientRect();return D[Math.max(0,Math.min(N-1,Math.floor((cx-r.left)/r.width*N)))]};
+ sc.addEventListener('pointerdown',e=>{sc.setPointerCapture(e.pointerId);sc.classList.add('tira');imposta(da_x(e.clientX))});
+ sc.addEventListener('pointermove',e=>{if(!sc.classList.contains('tira'))return;const r=sc.getBoundingClientRect();
+  ago.style.left=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%';const d=da_x(e.clientX);if(d!==v)imposta(d)});
+ const fine=()=>{sc.classList.remove('tira');ago.style.left=x(v)};sc.addEventListener('pointerup',fine);sc.addEventListener('pointercancel',fine);
+ sc.addEventListener('keydown',e=>{const i=D.indexOf(v),j={ArrowRight:i+1,ArrowUp:i+1,PageUp:i+1,ArrowLeft:i-1,ArrowDown:i-1,PageDown:i-1,Home:0,End:N-1}[e.key];
+  if(j===undefined)return;e.preventDefault();imposta(D[Math.max(0,Math.min(N-1,j))])});
+ aggiorna();mostra();
+ return {imposta,valore:()=>v,aggiorna:()=>{aggiorna();mostra()}};
 };
 
 /* terre: griglia di 2° (88 righe da 86°N, 180 colonne da 179°W), un bit per cella, da Natural Earth 110m */
