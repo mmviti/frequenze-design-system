@@ -5,7 +5,7 @@ La base comune di [Frequenze](https://mmviti.github.io/frequenze/), l'atlante de
 | Cartella | Cosa contiene |
 | --- | --- |
 | `base/v1/` | `frequenze.css` (footer, scaletta, cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono) e `frequenze.js` (footer automatico e helper `FQ`, compresi `FQ.retino` e `FQ.etichette` per i grafici SVG). Uguali a `/comune/` del sito. |
-| `base/v1/atlante.*` | Componenti della home dell'atlante: selettore di vista (`.fq-viste`, `FQ.viste`) e mappamondo (`.fq-globo`, `FQ.globo`, canvas senza librerie). File a parte: le storie non li caricano. |
+| `base/v1/atlante.*` | Componenti della home dell'atlante: selettore di vista (`.fq-viste`, `FQ.viste`), mappamondo (`.fq-globo`, `FQ.globo`, canvas senza librerie), copertina di genere (`.fq-copertina`, `FQ.copertina`), scaffale (`.fq-scaffale`, `FQ.scaffale`), sezioni della home (`.fq-home`) e onde animate (`.fq-onde`, `FQ.onde`). File a parte: le storie non li caricano. |
 | `base/v1/pagine/` | `testo.css` (Chi sono, Il progetto) e `archivio.css` (Fonti, Risorse): gli stili delle pagine di servizio dell'atlante. `sintonia.css` + `sintonia.js` (`FQ.sintonia`): la radio da sintonizzare della pagina 404. |
 | `pelli/` | Uno stile per genere: colori, serie dei grafici e font. Generati, non modificarli a mano. |
 | `tokens/` | `pelli.json` (fonte degli stili), `base.json` (tipo dei dati, spazi, raggi, ombre), `tokens.json` (tutto insieme, generato). |
