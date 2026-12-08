@@ -325,7 +325,7 @@ body>.fq-foot{margin-left:var(--toc)}
 
 <section class="s" id="riproduci">
  <h2><span class="n">13</span>Riproduci</h2>
- <p class="intro">Un pulsante che fa scorrere il grafico nel tempo, un passo alla volta, con la scheda che racconta il passo. Premuto diventa «Ferma» e un secondo tocco riporta il grafico completo. Va accanto ai chip; il grafico deve essere leggibile anche senza premerlo.</p>
+ <p class="intro">Un pulsante che fa scorrere il grafico nel tempo, un passo alla volta, con la scheda che racconta il passo. Premuto diventa «Ferma» e un secondo tocco riporta il grafico completo. Va accanto ai chip; il grafico deve essere leggibile anche senza premerlo. È inchiostro su carta in ogni pelle; premuto prende il bordo dello spot. Una storia può colorarlo con la sua pelle, come il giallo sole di 706 Union.</p>
  <span class="path">button.riproduci[aria-pressed]</span>
  <div class="palco fq pelle-viva"><div class="cf" style="margin:0">
   <h3>Un anno alla volta</h3><p class="sub2">ESEMPIO · dati dimostrativi</p>
@@ -538,7 +538,7 @@ FQ.albero($('#albero-g'),{band:[{nome:'Green River',serie:3},{nome:'Mudhoney',se
 // testo e grafico: pendenze dimostrative
 (()=>{const g=$('#tg-g');if(!g)return;const X=[90,280,470],Y=v=>30+Math.log(v)/Math.log(30)*190;
  FQ.tx(g,X[0],250,'pop',{'text-anchor':'middle',class:'m'});FQ.tx(g,X[1],250,'country',{'text-anchor':'middle',class:'m'});FQ.tx(g,X[2],250,'UK',{'text-anchor':'middle',class:'m'});
- [[[2,1,10],'var(--series-3)'],[[20,30,9],'var(--series-1)']].forEach(([v,c])=>{const pts=v.map((n,i)=>[X[i],Y(n)]);FQ.el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':4},g);pts.forEach(([x,y],i)=>{FQ.el('circle',{cx:x,cy:y,r:12,fill:c,stroke:'var(--surface)','stroke-width':2},g);FQ.tx(g,x,y+4,v[i],{'text-anchor':'middle',style:'font:600 11px IBM Plex Mono,monospace;fill:#fff'})})})})();
+ [[[2,1,10],'var(--series-3)'],[[20,30,9],'var(--series-1)']].forEach(([v,c])=>{const pts=v.map((n,i)=>[X[i],Y(n)]);FQ.el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':4},g);pts.forEach(([x,y],i)=>{FQ.el('circle',{cx:x,cy:y,r:9,fill:c,stroke:'var(--ink)','stroke-width':1.5},g);FQ.tx(g,x+18,y+4,'n. '+v[i],{style:'font:600 11px IBM Plex Mono,monospace;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px'})})})})();
 // riproduci: barre che compaiono una per volta
 (()=>{const g=$('#rip-g'),b=$('#rip-b');if(!g)return;const v=[3,5,8,6,9,4,7,10];let k=v.length,t=null;
  const dis=()=>{g.innerHTML='';v.forEach((n,i)=>{FQ.el('rect',{x:40+i*118,y:180-n*16,width:90,height:n*16,fill:i<k?'var(--series-'+(i%6+1)+')':'var(--hair)',stroke:'var(--ink)'},g);FQ.tx(g,85+i*118,196,1950+i,{'text-anchor':'middle',class:'m',style:'font-size:12px'})})};
