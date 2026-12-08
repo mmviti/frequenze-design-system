@@ -62,13 +62,13 @@
     },
     {
       "id": "bossa-nova", "nome": "Bossa nova", "storia": "Desafinado", "luogo": "Rio de Janeiro, 1956–1967",
-      "font": {"titolo": "Jost", "testo": "Source Serif 4", "google": "Jost:wght@300;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600"},
+      "font": {"titolo": "Jost", "testo": "Source Serif 4", "google": "Jost:ital,wght@0,300;0,500;0,600;1,300&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400"},
       "fallback": {"titolo": "Futura, sans-serif", "testo": "Georgia, serif"},
-      "colori": {"ground": "#f7f4ee", "surface": "#fffdf8", "ink": "#141414", "muted": "#5b5852", "hairline": "#d9d4ca", "spot": "#c8231a", "on-spot": "#fffdf8"},
-      "scuro": {"ground": "#141414", "surface": "#1d1c1a", "ink": "#f7f4ee", "muted": "#bdb8ae", "hairline": "#34332f", "spot": "#ff6b5e", "on-spot": "#141414",
-                "serie": ["#5b9bd0", "#ff6b5e", "#b48ad6", "#f0a35e", "#5fbf86", "#3fc1c6"]},
-      "serie": [["Jobim", "#1f5f8b"], ["João Gilberto", "#c8231a"], ["Vinicius de Moraes", "#7a4fa0"], ["Nara Leão", "#d9731a"], ["Carlos Lyra", "#2f7d4f"], ["Roberto Menescal", "#13858a"]],
-      "note": "Copertina Elenco: le copertine bianche e nere dei dischi Elenco (1963–68) con i punti rossi. Carta chiara e notte del Beco das Garrafas (classe .scuro). Un solo rosso, che sul nero si schiarisce a #ff6b5e. #d9731a (Nara) e #e0b43a (Astrud) solo come riempimenti con contorno, mai testo sul chiaro."
+      "colori": {"ground": "#f3e6cc", "surface": "#fffaf0", "ink": "#1c1a16", "muted": "#5e5547", "hairline": "#dccaa6", "spot": "#b8361a", "on-spot": "#fffaf0"},
+      "scuro": {"ground": "#0d2d3a", "surface": "#123a4a", "ink": "#f6ecd8", "muted": "#b9c6c4", "hairline": "#2a5566", "spot": "#ff8a5c", "on-spot": "#0d2d3a",
+                "serie": ["#7fb2ec", "#ff8a5c", "#c4a0e6", "#f2b36b", "#7fd19a", "#5fd3d0"]},
+      "serie": [["Jobim", "#1d4e89"], ["João Gilberto", "#b8361a"], ["Vinicius de Moraes", "#7a4fa0"], ["Nara Leão", "#b5621a"], ["Carlos Lyra", "#2f7d4f"], ["Roberto Menescal", "#13858a"]],
+      "note": "Copacabana al tramonto: sabbia, mare di notte (classe .scuro) e il rosso-arancio del sole sul Pão de Açúcar, con le onde bianche e nere del calçadão come filo fra i capitoli. Morbido come la bossa nova: niente contrasti duri, grana leggera. #e0b43a (Astrud) solo riempimento con contorno."
     }
   ]
 }

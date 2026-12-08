@@ -2,14 +2,17 @@
    Si carica dopo base/v1/frequenze.css e pelli/bossa-nova.css, con <body class="fq" data-pelle="bossa-nova">.
    Le sezioni scure sono .ch.dk.scuro: lo stile del genere (pelli/bossa-nova.css) cambia i colori, qui restano solo le eccezioni.
    VOICE: la più quieta della serie, come la voce sussurrata di João Gilberto.
-   IDEA: «Copertina Elenco»: le copertine bianche e nere dei dischi Elenco (1963–68), molto bianco e tre punti rossi.
+   IDEA: Copacabana al tramonto, fine anni '50: sabbia, mare di notte, il sole arancio dietro il Pão de Açúcar e le onde
+   bianche e nere del calçadão come filo fra un capitolo e l'altro. Calda ma morbida, come una voce a bassa voce.
    TYPE: titoli Jost 300 minuscoli, testo Source Serif 4, dati IBM Plex Mono (filo comune di Frequenze). */
 [data-pelle="bossa-nova"]{color-scheme:light}
 /* protagonisti: uguali in tutti i grafici, seguono la serie (che sul nero si schiarisce: per questo si dichiarano anche su .scuro) */
 [data-pelle="bossa-nova"],[data-pelle="bossa-nova"] .scuro{
  --jobim:var(--series-1);--joao:var(--series-2);--vinicius:var(--series-3);--nara:var(--series-4);--lyra:var(--series-5);--menescal:var(--series-6);
- --astrud:#e0b43a;--group:#6e6a63;--usa:#3d3d3d;--other:#a39e94}
-[data-pelle="bossa-nova"] .scuro{--group:#8f8a81;--usa:#d8d3c9;--other:#7d786f}
+ --astrud:#e0b43a;--group:#7a6f5e;--usa:#3d3a34;--other:#a8997e;
+ --onda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16'%3E%3Cpath d='M0 9C8 1 24 1 32 9S56 17 64 9V16H0Z'/%3E%3C/svg%3E");
+ --grana:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E")}
+[data-pelle="bossa-nova"] .scuro{--group:#93a6a8;--usa:#e6dcc6;--other:#6f8a92}
 [data-pelle="bossa-nova"] *{box-sizing:border-box;min-width:0}
 html:has(body[data-pelle="bossa-nova"]){scroll-behavior:smooth}
 body[data-pelle="bossa-nova"]{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--fq-text);overflow-x:clip}
@@ -19,46 +22,59 @@ body[data-pelle="bossa-nova"]{margin:0;background:var(--paper);color:var(--ink);
 [data-pelle="bossa-nova"] h3{font-weight:600}
 /* scaletta: il nome della storia con il punto rosso */
 [data-pelle="bossa-nova"] .nav b{font:300 22px/1.1 var(--fq-title);text-transform:lowercase}
-[data-pelle="bossa-nova"] .nav b::before{content:'';display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#ff6b5e;margin-right:.3em}
-[data-pelle="bossa-nova"] .nav a.t.on{box-shadow:inset 3px 0 0 #ff6b5e}
+[data-pelle="bossa-nova"] .nav{background:#0d2d3a linear-gradient(to top,#0a2430,#0d2d3a 40%)}
+[data-pelle="bossa-nova"] .nav b::before{content:'';display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#ff8a5c;margin-right:.3em}
+[data-pelle="bossa-nova"] .nav a.t{color:#c9d3cf}
+[data-pelle="bossa-nova"] .nav a.t.on{box-shadow:inset 3px 0 0 #ff8a5c;background:#174556}
+[data-pelle="bossa-nova"] .nav::after{content:'';display:block;height:14px;margin:14px -12px 0;background:#f6ecd8;opacity:.5;-webkit-mask:var(--onda) repeat-x 0 0/48px 12px;mask:var(--onda) repeat-x 0 0/48px 12px}
+[data-pelle="bossa-nova"] .mbar{background:#0d2d3a}
 [data-pelle="bossa-nova"] :is(a,button,select,input):focus-visible{outline:2px solid var(--spot);outline-offset:2px}
 [data-pelle="bossa-nova"] select{border:1.5px solid currentColor;background:transparent;color:inherit;padding:7px 8px;min-height:38px;font:14px 'IBM Plex Mono',monospace}
 [data-pelle="bossa-nova"] .scuro select option{color:#111}
 [data-pelle="bossa-nova"] input[type=range]{accent-color:var(--spot)}
 [data-pelle="bossa-nova"] .hint{font:13px 'IBM Plex Mono',monospace;color:var(--grey)}
 /* apertura: testo a sinistra, copertina a destra */
-[data-pelle="bossa-nova"] .intro{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;align-items:center;padding:8vh 5vw}
+[data-pelle="bossa-nova"] .intro{background:var(--grana),linear-gradient(170deg,#f8ecd4 0%,#f6d9ab 60%,#efc08a 100%);position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;align-items:center;padding:8vh 5vw}
 [data-pelle="bossa-nova"] .intro h1{font-size:clamp(52px,8vw,124px);margin:0 0 14px}
 [data-pelle="bossa-nova"] .intro h1 .dot{color:var(--spot)}
+[data-pelle="bossa-nova"] .intro::after{content:'';position:absolute;left:0;right:0;bottom:0;height:26px;background:var(--ink);-webkit-mask:var(--onda) repeat-x 0 0/96px 26px;mask:var(--onda) repeat-x 0 0/96px 26px}
+[data-pelle="bossa-nova"] .intro .tk{color:var(--spot)}
 [data-pelle="bossa-nova"] .intro .sub{font-size:clamp(19px,2vw,26px);line-height:1.35;margin:0 0 18px;max-width:32ch;font-style:italic}
-[data-pelle="bossa-nova"] .kpi b{font-weight:600;color:var(--spot)}
+[data-pelle="bossa-nova"] .kpi{background:rgba(255,250,240,.6);border-top:3px solid var(--spot);padding:10px 12px;border-radius:0 0 6px 6px}
+[data-pelle="bossa-nova"] .kpi b{font-weight:500;color:var(--spot)}
 /* copertina Elenco: illustrazione in bianco e nero con retino e tre punti rossi */
-[data-pelle="bossa-nova"] .copertina{margin:0;background:var(--surface);border:1px solid var(--hair);aspect-ratio:1;position:relative}
+[data-pelle="bossa-nova"] .copertina{margin:0;aspect-ratio:4/5;position:relative;border-radius:200px 200px 8px 8px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(80,40,10,.55)}
 [data-pelle="bossa-nova"] .copertina svg{display:block;width:100%;height:100%}
-[data-pelle="bossa-nova"] .copertina figcaption{position:absolute;left:14px;top:10px;font:12px 'IBM Plex Mono',monospace;color:var(--grey)}
+[data-pelle="bossa-nova"] .copertina figcaption{position:absolute;left:0;right:0;top:46px;text-align:center;font:12px 'IBM Plex Mono',monospace;color:#6a3b4c;letter-spacing:.1em}
 [data-pelle="bossa-nova"] .punti{display:inline-flex;gap:.35em;vertical-align:middle}
 [data-pelle="bossa-nova"] .punti i{width:.55em;height:.55em;border-radius:50%;background:var(--spot)}
 /* capitoli */
-[data-pelle="bossa-nova"] .ch{padding:clamp(48px,8vw,110px) 5vw;border-top:1px solid var(--hair);position:relative;background:var(--paper);color:var(--ink)}
-[data-pelle="bossa-nova"] .tk{font:13px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--grey);margin:0 0 6px;text-transform:uppercase}
+[data-pelle="bossa-nova"] .ch{padding:clamp(60px,9vw,120px) 5vw clamp(48px,8vw,110px);position:relative;background:var(--grana),var(--paper);color:var(--ink)}
+[data-pelle="bossa-nova"] .ch.scuro{background:var(--grana),radial-gradient(ellipse at 85% 0%,#1d5266 0%,transparent 55%),var(--paper)}
+/* le onde del calçadão aprono ogni capitolo */
+[data-pelle="bossa-nova"] .ch::before{content:'';position:absolute;left:0;right:0;top:0;height:16px;background:var(--ink);opacity:.85;-webkit-mask:var(--onda) repeat-x 0 0/64px 16px;mask:var(--onda) repeat-x 0 0/64px 16px}
+[data-pelle="bossa-nova"] .ch.scuro::before{opacity:.35}
+[data-pelle="bossa-nova"] .tk{font:13px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--spot);margin:0 0 6px;text-transform:uppercase}
+[data-pelle="bossa-nova"] .tk::before{content:'';display:inline-block;width:.7em;height:.7em;border-radius:50%;background:currentColor;margin-right:.5em;vertical-align:-.05em;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 25%,transparent)}
 [data-pelle="bossa-nova"] .chh{max-width:820px;margin-bottom:28px}
 [data-pelle="bossa-nova"] .chh h2{font-size:clamp(36px,5vw,68px);margin:0 0 12px}
 [data-pelle="bossa-nova"] .kick{font-size:clamp(19px,1.9vw,24px);line-height:1.32;margin:0 0 14px;max-width:46ch;font-weight:600}
 [data-pelle="bossa-nova"] .lede{max-width:66ch;margin:0 0 .8em}
 /* cornice dei grafici: più leggera delle altre storie, filo sottile come il bianco delle copertine */
-[data-pelle="bossa-nova"] .cf{border:1px solid var(--hair);border-radius:2px}
+[data-pelle="bossa-nova"] .cf{border:0;border-radius:8px;box-shadow:0 18px 40px -26px rgba(70,40,10,.45),0 0 0 1px var(--hair)}
+[data-pelle="bossa-nova"] .scuro .cf{box-shadow:0 18px 40px -24px rgba(0,0,0,.7),0 0 0 1px var(--hair)}
 [data-pelle="bossa-nova"] .cf h3{font-size:clamp(18px,2vw,24px)}
-[data-pelle="bossa-nova"] .card{border:1px solid currentColor;background:transparent}
+[data-pelle="bossa-nova"] .card{border:0;border-left:3px solid var(--spot);background:var(--paper);border-radius:0 6px 6px 0}
 [data-pelle="bossa-nova"] .chip{border-radius:19px;background:transparent;color:inherit;border-color:currentColor}
 [data-pelle="bossa-nova"] .chip[aria-pressed=true]{background:var(--ink);color:var(--surface)}
 [data-pelle="bossa-nova"] .lg i.dot{border-radius:50%}
 [data-pelle="bossa-nova"] .lg i.hatch{background:repeating-linear-gradient(45deg,currentColor 0 1px,transparent 1px 4px)}
 [data-pelle="bossa-nova"] svg text:not([fill]){fill:currentColor}
-[data-pelle="bossa-nova"] .fq-tip{border:1px solid #ff6b5e}
+[data-pelle="bossa-nova"] .fq-tip{background:#0d2d3a;color:#f6ecd8;border-left:3px solid #ff8a5c;border-radius:4px}
 /* scrollytelling della mappa */
 [data-pelle="bossa-nova"] .steps{padding-bottom:30vh}
-[data-pelle="bossa-nova"] .step>div{border:1px solid var(--hair)}
-[data-pelle="bossa-nova"] .step.on>div{border-color:var(--spot)}
+[data-pelle="bossa-nova"] .step>div{border:0;border-radius:8px;box-shadow:0 0 0 1px var(--hair)}
+[data-pelle="bossa-nova"] .step.on>div{box-shadow:0 0 0 2px var(--spot),0 18px 40px -26px rgba(70,40,10,.45)}
 [data-pelle="bossa-nova"] .step small{display:block;font:12px 'IBM Plex Mono',monospace;color:var(--grey);margin-bottom:4px}
 [data-pelle="bossa-nova"] .step p{margin:0}
 [data-pelle="bossa-nova"] .fig .cf{flex:1;display:flex;flex-direction:column;margin:0}
