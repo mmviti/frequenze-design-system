@@ -54,7 +54,7 @@ FQ.globo=function(el,o={}){
     x.globalAlpha=(.18+.6*m)*(t?.75+.25*Math.sin(t*(.6+f*1.8)+f*40):1);const q=.6+m*1.6;x.fillRect(px,py,q,q)}
    x.globalAlpha=1;
    /* atmosfera: alone dello spot attorno al bordo */
-   const h=x.createRadialGradient(W/2,H/2,R*.96,W/2,H/2,R*1.16);h.addColorStop(0,c.alone+'00');h.addColorStop(.2,c.alone+'2a');h.addColorStop(1,c.alone+'00');
+   const h=x.createRadialGradient(W/2,H/2,R*.96,W/2,H/2,R*1.16);h.addColorStop(0,c.alone+'00');h.addColorStop(.2,c.alone+'15');h.addColorStop(1,c.alone+'00');
    x.fillStyle=h;x.beginPath();x.arc(W/2,H/2,R*1.16,0,7);x.fill()}
   /* oceano con luce da in alto a sinistra */
   const g=x.createRadialGradient(W/2-R*.35,H/2-R*.4,R*.1,W/2,H/2,R);g.addColorStop(0,c.luce);g.addColorStop(1,c.mare);
