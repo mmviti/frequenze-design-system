@@ -1,0 +1,40 @@
+/* Frequenze · base comune v1 · componenti dell'atlante: selettore di vista (.fq-viste) e mappamondo (.fq-globo).
+   Colori dalle variabili della base (--ink, --grey, --hair, --surface, --spot); senza stile valgono quelli dell'atlante. */
+
+/* Selettore di vista: tre (o più) viste alternative dello stesso contenuto */
+.fq-viste{display:inline-flex;align-items:stretch;gap:0;border:1px solid var(--hair,#2b2822);background:var(--paper,#0f0e0c);font:600 12px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.fq-viste button{appearance:none;border:0;background:none;color:var(--grey,#8d8574);font:inherit;letter-spacing:inherit;text-transform:inherit;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;position:relative}
+.fq-viste button+button{border-left:1px solid var(--hair,#2b2822)}
+.fq-viste button::before{content:'';width:7px;height:7px;border-radius:50%;border:1px solid currentColor;flex:none;transition:background .2s,box-shadow .2s}
+.fq-viste button[aria-pressed=true]{color:var(--ink,#efe6d2)}
+.fq-viste button[aria-pressed=true]::before{background:var(--spot,#ffb347);border-color:var(--spot,#ffb347);box-shadow:0 0 8px var(--spot,#ffb347)}
+.fq-viste button:hover{color:var(--ink,#efe6d2)}
+.fq-viste button:focus-visible{outline:1px solid var(--spot,#ffb347);outline-offset:-3px}
+.fq-viste button[disabled]{display:none}
+@media (max-width:640px){.fq-viste button{padding:0 10px;gap:6px}}
+
+/* Mappamondo */
+/* :where = specificità zero, così la pagina può posizionare il contenitore come vuole */
+:where(.fq-globo){position:relative;min-height:280px}
+.fq-globo{overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.fq-globo-sup{position:absolute;inset:0;cursor:grab}
+.fq-globo-sup:active{cursor:grabbing}
+.fq-globo-sup:focus-visible{outline:1px solid var(--spot,#ffb347);outline-offset:-4px}
+.fq-globo canvas{display:block}
+.fq-globo-pin{position:absolute;inset:0;pointer-events:none}
+.fq-globo-p{position:absolute;left:0;top:0;pointer-events:auto;appearance:none;border:0;background:none;padding:0;margin:0;width:0;height:0;cursor:pointer;color:var(--ink,#efe6d2);font:600 12px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.fq-globo-p i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--grey,#8d8574);opacity:.7}
+.fq-globo-p::after{content:'';position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%}
+.fq-globo-p span{position:absolute;left:10px;top:-7px;white-space:nowrap;display:none;padding:2px 4px;background:var(--paper,#0f0e0c)}
+.fq-globo-p.on i{left:-6px;top:-6px;width:12px;height:12px;background:var(--c);opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent),0 0 14px var(--c)}
+.fq-globo-p.on span{display:block}
+.fq-globo-p.on.muto span{display:none}
+.fq-globo-p:hover span,.fq-globo-p:focus-visible span{display:block;z-index:2}
+.fq-globo-p:focus-visible{outline:none}
+.fq-globo-p:focus-visible i{outline:2px solid var(--spot,#ffb347);outline-offset:3px}
+.fq-globo-zoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;border:1px solid var(--hair,#2b2822)}
+.fq-globo-zoom button{appearance:none;width:36px;height:36px;border:0;background:var(--paper,#0f0e0c);color:var(--ink,#efe6d2);font:600 18px/1 'IBM Plex Mono',monospace;cursor:pointer}
+.fq-globo-zoom button+button{border-top:1px solid var(--hair,#2b2822)}
+.fq-globo-zoom button:focus-visible{outline:1px solid var(--spot,#ffb347);outline-offset:-3px}
+@media (prefers-reduced-motion:no-preference){.fq-globo-p.on i{animation:fq-globo-pulsa 2.4s ease-in-out infinite}}
+@keyframes fq-globo-pulsa{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 18%,transparent),0 0 18px var(--c)}}
