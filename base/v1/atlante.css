@@ -118,6 +118,13 @@
 .fq-home-frecce button:focus-visible{outline:2px solid #ffb347;outline-offset:2px}
 .fq-home-more{font:14px 'IBM Plex Mono',monospace;color:#8d8574;margin-top:28px}
 .fq-home-more a{color:#efe6d2}
+/* cima della home, boxata: stessa larghezza delle fasce; su computer l'atlante sta in un riquadro di altezza misurata invece di riempire lo schermo. Sul telefono non cambia nulla. */
+.fq-home-cima{max-width:1340px;margin:0 auto}
+@media (min-width:761px){
+ .fq-home-cima{--px:max(5vw,16px);height:auto;padding-bottom:44px}
+ .fq-home-palco{--px:18px;height:clamp(320px,44vh,480px);margin:12px max(5vw,16px) 10px;border:1px solid #2b2822;border-radius:4px;background:#13120f}
+ .fq-home-palco>.fq-viste{top:12px}
+}
 .fq-home-giu{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font:13px 'IBM Plex Mono',monospace;color:#8d8574;text-decoration:none;position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:3}
 .fq-onde .w{animation:fq-onde-scorri 7s linear infinite}
 .fq-onde .w1{animation-duration:8.5s}.fq-onde .w2{animation-duration:10s}.fq-onde .w3{animation-duration:12s}.fq-onde .w4{animation-duration:14s}
