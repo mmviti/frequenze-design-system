@@ -69,6 +69,17 @@
                 "serie": ["#7fb2ec", "#ff8a5c", "#c4a0e6", "#f2b36b", "#7fd19a", "#5fd3d0"]},
       "serie": [["Jobim", "#1d4e89"], ["João Gilberto", "#b8361a"], ["Vinicius de Moraes", "#7a4fa0"], ["Nara Leão", "#b5621a"], ["Carlos Lyra", "#2f7d4f"], ["Roberto Menescal", "#13858a"]],
       "note": "Copacabana al tramonto: sabbia, mare di notte (classe .scuro) e il rosso-arancio del sole sul Pão de Açúcar, con le onde bianche e nere del calçadão come filo fra i capitoli. Morbido come la bossa nova: niente contrasti duri, grana leggera. #e0b43a (Astrud) solo riempimento con contorno."
+    },
+    {
+      "id": "black-metal", "nome": "Black metal", "storia": "Mille inverni", "luogo": "Norvegia, 1987–1996",
+      "font": {"titolo": "Grenze Gotisch", "testo": "IBM Plex Sans", "locali": "base/v1/font/black-metal.css"},
+      "fallback": {"titolo": "Georgia, serif", "testo": "system-ui, sans-serif"},
+      "colori": {"ground": "#0b0f14", "surface": "#121922", "ink": "#e6eef5", "muted": "#8b9caf", "hairline": "#223040", "spot": "#9cc9e6", "on-spot": "#0b0f14"},
+      "chiaro": {"ground": "#eef3f7", "surface": "#ffffff", "ink": "#0b0f14", "muted": "#4f6173", "hairline": "#c8d4df", "spot": "#2f5d84", "on-spot": "#eef3f7",
+                 "serie": ["#2f6f9a", "#1f3f63", "#6c7f93", "#22777a", "#5a4f93", "#3c4a57"]},
+      "cornice": {"ground": "#070a0e", "ink": "#e6eef5", "grey": "#a9b8c7", "muted": "#5f7286", "line": "#3a4b5e", "hairline": "#2a3a4b", "spot": "#9cc9e6", "on": "#16202b"},
+      "serie": [["Mayhem", "#a8d8f0"], ["Darkthrone", "#4f7fb0"], ["Emperor", "#c9d3dd"], ["Immortal", "#3d9a9a"], ["Enslaved", "#7b6fb0"], ["Ulver", "#6a7a88"]],
+      "note": "Fiordo d'inverno: nero bluastro, bianco neve, ghiaccio e acciaio; capitoli chiari con la classe .chiaro (neve). Niente ambra e niente rosso: anche la cornice (scaletta, footer, tooltip) è fredda grazie al blocco «cornice». Font ospitati nel design system (blocco font.locali), nessuna chiamata a Google. Tono sobrio, nessuna immagine di violenza."
     }
   ]
 }

@@ -1,0 +1,5 @@
+/* Frequenze · stile «Black metal» (Mille inverni). Generato da strumenti/genera.py: non modificare a mano. */
+@import url('../base/v1/font/black-metal.css');
+[data-pelle="black-metal"]{--paper:#0b0f14;--surface:#121922;--ink:#e6eef5;--grey:#8b9caf;--hair:#223040;--spot:#9cc9e6;--on-spot:#0b0f14;--series-1:#a8d8f0;--series-2:#4f7fb0;--series-3:#c9d3dd;--series-4:#3d9a9a;--series-5:#7b6fb0;--series-6:#6a7a88;--fq-title:'Grenze Gotisch',Georgia, serif;--fq-text:'IBM Plex Sans',system-ui, sans-serif}
+[data-pelle="black-metal"]{--cornice:#070a0e;--cornice-ink:#e6eef5;--cornice-grey:#a9b8c7;--cornice-muted:#5f7286;--cornice-line:#3a4b5e;--cornice-hair:#2a3a4b;--cornice-spot:#9cc9e6;--cornice-on:#16202b}
+[data-pelle="black-metal"] .chiaro,[data-pelle="black-metal"].chiaro{--paper:#eef3f7;--surface:#ffffff;--ink:#0b0f14;--grey:#4f6173;--hair:#c8d4df;--spot:#2f5d84;--on-spot:#eef3f7;--series-1:#2f6f9a;--series-2:#1f3f63;--series-3:#6c7f93;--series-4:#22777a;--series-5:#5a4f93;--series-6:#3c4a57}
