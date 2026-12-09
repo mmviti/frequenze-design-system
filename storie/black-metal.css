@@ -90,3 +90,5 @@ body[data-pelle="black-metal"]{margin:0;background:var(--paper);color:var(--ink)
  [data-pelle="black-metal"] .fig .cf{padding:10px 12px}
  [data-pelle="black-metal"] .src{columns:1}
 }
+/* neve (FQ.neve, base/v1/pagine/neve.js): cade sopra i fondi dei capitoli, sotto grafici, passi e cifre */
+[data-pelle="black-metal"] :is(.cf,.step>div,.kpis,.paesaggio,.chh){position:relative;z-index:2}
