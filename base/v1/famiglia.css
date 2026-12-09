@@ -1,0 +1,28 @@
+/* Frequenze · Albero genealogico delle band (FQ.famiglia), aggiunto in v1.
+   Valori presi senza modifiche dall'albero di «Rumore di fondo» (grunge, «La radice comune»):
+   con la pelle grunge l'aspetto è lo stesso. Le altre pelli cambiano colori e font titoli con le variabili. */
+.fq-famiglia{--fq-famiglia-titolo:'Bebas Neue',sans-serif;--fq-famiglia-anni:#9a968d;--fq-famiglia-ombra:var(--ink);--fq-famiglia-carta:var(--paper)}
+.fq-famiglia .ctrl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;align-items:center}
+.fq-famiglia .chip{font-family:'IBM Plex Mono',ui-monospace,monospace;border:1.5px solid currentColor;background:transparent;color:inherit;padding:8px 11px;min-height:42px;font-size:13px;cursor:pointer}
+.fq-famiglia .chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.fq-famiglia-albero{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--surface);box-shadow:6px 7px 0 rgba(0,0,0,.5)}
+.fq-famiglia-albero svg{display:block;width:100%;min-width:820px;height:auto}
+.fq-famiglia-albero .ombra{fill:var(--fq-famiglia-ombra)}
+.fq-famiglia-albero .foglio{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.fq-famiglia-albero .foglio.scelto{stroke:var(--spot);stroke-width:3}
+.fq-famiglia-albero .testa{fill:var(--ink)}
+.fq-famiglia .fq-famiglia-albero text.tit{fill:var(--fq-famiglia-carta);font:400 20px var(--fq-famiglia-titolo);letter-spacing:.03em}
+.fq-famiglia .fq-famiglia-albero text.anni{fill:var(--fq-famiglia-anni);font-size:11px}
+.fq-famiglia .fq-famiglia-albero text.nm{font-size:12.5px;fill:var(--ink);font-weight:400;cursor:pointer}
+.fq-famiglia .fq-famiglia-albero text.nm.piu{font-weight:600}
+.fq-famiglia .fq-famiglia-albero text.nm.acceso{fill:var(--spot);font-weight:600}
+.fq-famiglia-albero .filo{fill:none;stroke:var(--ink);stroke-width:1.2}
+.fq-famiglia-albero .filo.acceso{stroke:var(--spot);stroke-width:3.5}
+.fq-famiglia-scheda{margin-top:14px;background:var(--surface);padding:12px 14px;font-size:15px;min-height:64px;box-shadow:5px 5px 0 var(--fq-famiglia-ombra);border:2px solid var(--ink)}
+.fq-famiglia-scheda h4{margin:0 0 3px;font:400 24px/1 var(--fq-famiglia-titolo);letter-spacing:.02em}
+.fq-famiglia-scheda .kv{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.fq-famiglia-scheda ul{margin:4px 0 0;padding-left:18px}
+.fq-famiglia-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:start;margin-top:6px}
+.fq-famiglia-lbl{display:block;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;margin:16px 0 6px}
+.fq-famiglia-sel{display:block;margin-top:6px;font:15px 'IBM Plex Mono',monospace;min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);max-width:100%}
+@media(max-width:860px){.fq-famiglia-cols{grid-template-columns:1fr}}
