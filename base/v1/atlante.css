@@ -124,6 +124,7 @@
  .fq-home-cima{--px:max(5vw,16px);height:auto;padding-bottom:44px}
  .fq-home-palco{--px:18px;height:clamp(320px,44vh,480px);margin:12px max(5vw,16px) 10px;border:1px solid #2b2822;border-radius:4px;background:#13120f}
  .fq-home-palco>.fq-viste{top:12px}
+ .fq-home-palco{--fq-globo-aria:36px}
 }
 .fq-home-giu{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font:13px 'IBM Plex Mono',monospace;color:#8d8574;text-decoration:none;position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:3}
 .fq-onde .w{animation:fq-onde-scorri 7s linear infinite}
