@@ -129,7 +129,7 @@ body>.fq-foot{margin-left:var(--toc)}
   <h4>Movimento</h4>
   <a class="i" href="#movimento">Ingressi</a>
   <h4>Uso</h4>
-  <a class="i" href="#uso">Nuova storia</a><a class="i" href="#versioni">Versioni</a>
+  <a class="i" href="#uso">Nuova storia</a><a class="i" href="#servizi">Servizi delle storie</a><a class="i" href="#versioni">Versioni</a>
  </nav>
  <div class="piede">Base v1 · <a href="https://github.com/mmviti/frequenze-design-system">GitHub</a><br><a href="https://mmviti.github.io/frequenze/">← Atlante</a></div>
 </aside>
@@ -665,11 +665,39 @@ FQ.neve({densita: .6, velocita: .8, colore: '#e6eef5', deriva: 18, z: 1}); // tu
 &lt;/body&gt;</pre>
  <p class="dida">Il body deve avere sia <code>class="fq"</code> (attiva i componenti) sia <code>data-pelle</code> (attiva i colori).</p>
 </section>
+<section class="s" id="servizi">
+ <h2><span class="n">27b</span>Servizi delle storie</h2>
+ <p class="intro">Quattro servizi che ogni storia riscriveva per conto suo: caricare i dati, far entrare i grafici, l'audio e il capitolo Fonti. Sono presi da «Desafinado» e «Mille inverni» con gli stessi valori. Stanno in un file a parte che le storie già online non caricano: per loro non cambia niente finché non vengono migrate.</p>
+ <span class="path">base/v1/servizi.js · base/v1/servizi.css</span>
+ <pre>&lt;link rel="stylesheet" href="<b>https://design.frequenze.net/base/v1/servizi.css</b>"&gt;
+&lt;script src="https://design.frequenze.net/base/v1/frequenze.js" defer&gt;&lt;/script&gt;
+&lt;script src="<b>https://design.frequenze.net/base/v1/servizi.js</b>" defer&gt;&lt;/script&gt;</pre>
+ <table class="tab"><tr><th>Servizio</th><th>Cosa fa</th><th>Valori predefiniti</th></tr>
+ <tr><td class="camp">FQ.dati(genere, {url, messaggio})</td><td>Scarica le tabelle comuni del genere da frequenze-dati e restituisce <code>{tabelle, altre}</code>. Se fallisce scrive il messaggio in ogni <code>.scr</code> e restituisce <code>null</code>. <code>data-dati</code> sul body sostituisce l'indirizzo, per le anteprime.</td><td><code>…/frequenze-dati/v1/&lt;genere&gt;/tabelle.json</code> · «I dati non si sono caricati: ricarica la pagina.»</td></tr>
+ <tr><td class="camp">FQ.entrata(selettore, {soglia, margine})</td><td>Aggiunge <code>.vista</code> una volta sola quando l'elemento entra in vista. L'aspetto è nel CSS: <code>.fq-entra</code> sale di 12 px e compare, <code>.fq-entra.neve</code> sfuma dalla nebbia. Con <code>prefers-reduced-motion</code> tutto è subito visibile.</td><td><code>.fq-entra, .entra</code> · soglia 0 · margine <code>0px 0px -10% 0px</code></td></tr>
+ <tr><td class="camp">FQ.audio({dove, passo, intervallo, volume, filtro, nota})</td><td>Mette il pulsante «♪ Audio: spento» in fondo alla scaletta. Parte solo dopo un clic e si spegne quando la scheda è nascosta. <code>passo(ac, uscita, i)</code> suona il motivo della storia a ogni battito; <code>FQ.audio.suona(ac, uscita, frequenza, inizio, durata, volume, forma)</code> suona una nota che si spegne.</td><td><code>#nav</code> · ogni 115 ms · volume 0,06 · passa-basso 1800 Hz · onda triangolare</td></tr>
+ <tr><td class="camp">FQ.fonti(dati, {disc, todo, src, daRighe, extra})</td><td>Riempie le tre liste del capitolo Fonti: discordanze, ancora da raccogliere, elenco delle fonti con editore. Con <code>daRighe: true</code> raccoglie anche il campo <code>discordanza</code> di ogni riga, come «Mille inverni».</td><td><code>#disc</code> · <code>#todo</code> · <code>#src</code></td></tr></table>
+ <details><summary>Codice</summary><pre>document.addEventListener('DOMContentLoaded', async () =&gt; {
+  const dati = await FQ.dati('bossa-nova'); if (!dati) return;
+  FQ.scaletta(); FQ.entrata();
+  // audio di «Desafinado»: basso sul pollice e accordi sincopati, circa 130 bpm
+  const CH = [[130.81,164.81,196,246.94], …], BS = [[65.41,98], …], pat = [1,0,0,1,0,0,1,0,0,0,1,0,0,1,0,0];
+  FQ.audio({nota: '~130 bpm', passo: (ac, out, i) =&gt; {
+    const t = ac.currentTime, bar = Math.floor(i/16) % 4, s = i % 16;
+    if (s === 0 || s === 8) FQ.audio.suona(ac, out, BS[bar][s ? 1 : 0], t, .5, .9);
+    if (pat[s]) CH[bar].forEach((f, k) =&gt; FQ.audio.suona(ac, out, f, t + k*.008, .22, .35));
+  }});
+  /* … i grafici della storia … */
+  FQ.fonti(dati);
+});
+&lt;figure class="cf fq-entra"&gt;…&lt;/figure&gt;
+&lt;section id="fonti"&gt;&lt;ul id="disc"&gt;&lt;/ul&gt;&lt;ul id="todo"&gt;&lt;/ul&gt;&lt;ol class="src" id="src"&gt;&lt;/ol&gt;&lt;/section&gt;</pre></details>
+</section>
 <section class="s" id="versioni">
  <h2><span class="n">28</span>Versioni</h2>
  <p class="intro">La base sta in una cartella con il numero di versione. Una modifica che cambia l'aspetto delle storie esistenti va in <code>base/v2/</code>, così chi usa <code>v1</code> non si accorge di niente. Correzioni piccole e compatibili restano in <code>v1</code>.</p>
  <table class="tab"><tr><th>Versione</th><th>Data</th><th>Cosa contiene</th></tr>
- <tr><td class="camp">v1</td><td>dicembre 2026</td><td>Footer, scaletta, testo e tavola, timbro, numeri grandi, citazione, albero delle formazioni (<code>FQ.albero</code>), linea del tempo (<code>FQ.linea</code>), testo e grafico (<code>.tg</code>), riproduci (<code>.riproduci</code>), segni dei grafici Plot (<code>FQ.segni</code>), cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono. Uguale a <code>/comune/</code> del sito.</td></tr></table>
+ <tr><td class="camp">v1</td><td>dicembre 2026</td><td>Footer, scaletta, testo e tavola, timbro, numeri grandi, citazione, albero delle formazioni (<code>FQ.albero</code>), linea del tempo (<code>FQ.linea</code>), testo e grafico (<code>.tg</code>), riproduci (<code>.riproduci</code>), segni dei grafici Plot (<code>FQ.segni</code>), cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono. Uguale a <code>/comune/</code> del sito. Aggiunti dopo, in file a parte: servizi delle storie (<code>servizi.js</code>, <code>servizi.css</code>: <code>FQ.dati</code>, <code>FQ.entrata</code>, <code>FQ.audio</code>, <code>FQ.fonti</code>).</td></tr></table>
 </section>
 </div>
 </main>
