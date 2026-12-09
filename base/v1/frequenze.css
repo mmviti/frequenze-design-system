@@ -7,6 +7,9 @@
 /* ---------- footer comune (tutte le pagine) ---------- */
 .fq-foot{background:#0f0e0c;color:#efe6d2;font:14px/1.6 'IBM Plex Mono',ui-monospace,monospace;padding:28px 5vw 34px;border-top:3px solid #ffb347;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;position:relative;z-index:5;margin-left:var(--nav,0)}
 .fq-foot b{font-weight:600;letter-spacing:.08em;margin-right:auto}
+.fq-foot .leg{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px}
+.fq-foot .leg a{color:#c8c1b2;border-color:#4a453d}
+.fq-foot.fixed .leg{flex-basis:auto;font-size:inherit}
 .fq-foot a{color:#efe6d2;text-decoration:none;border-bottom:1px solid #8d8574;padding:6px 0}
 .fq-foot a:hover,.fq-foot a:focus-visible{color:#ffb347;border-color:#ffb347}
 .fq-foot.fixed{position:fixed;left:0;right:0;bottom:0;height:46px;padding:0 28px;border-top-width:2px;font-size:13px;margin-left:0;z-index:30}

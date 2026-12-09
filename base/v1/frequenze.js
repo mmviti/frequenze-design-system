@@ -24,8 +24,15 @@
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)FQ.$$(navSel+' a.t').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))};
  function footer(){if(document.querySelector('.fq-foot'))return;const r=document.body.dataset.fqRoot??'';
   const f=document.createElement('footer');f.className='fq-foot'+(document.body.dataset.fqFoot==='fixed'?' fixed':'');f.setAttribute('aria-label','Frequenze');
-  f.innerHTML=`<b>FREQUENZE</b><a href="${r||'./'}">Atlante</a><a href="${r}fonti/">Fonti</a><a href="${r}risorse/">Risorse</a><a href="${r}il-progetto/">Il progetto</a><a href="${r}chi-sono/">Chi sono</a><a href="https://mmviti.github.io/frequenze-design-system/">Design system</a>`;document.body.appendChild(f)}
+  f.innerHTML=`<b>FREQUENZE</b><a href="${r||'./'}">Atlante</a><a href="${r}fonti/">Fonti</a><a href="${r}risorse/">Risorse</a><a href="${r}il-progetto/">Il progetto</a><a href="${r}chi-sono/">Chi sono</a><a href="https://mmviti.github.io/frequenze-design-system/">Design system</a><span class="leg"><a href="${r}privacy/">Privacy</a><a href="${r}note-legali/">Note legali</a><a href="${r}crediti/">Crediti</a></span>`;document.body.appendChild(f)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',footer);else footer();
+ /* Statistiche (aggiunte in v1): Cloudflare Web Analytics, senza cookie e senza identificativi del visitatore.
+    Il beacon si carica solo sul dominio del sito (non in locale, non su github.io, non nel design system)
+    e solo se FQ_CF_TOKEN non è vuoto. Il token è pubblico per natura: Cloudflare lo mostra nello snippet. */
+ const FQ_CF_TOKEN='',FQ_HOST=/^(www\.)?frequenze\.net$/;
+ if(FQ_CF_TOKEN&&FQ_HOST.test(location.hostname)&&!document.querySelector('script[src*="cloudflareinsights"]')){
+  const b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';
+  b.setAttribute('data-cf-beacon',JSON.stringify({token:FQ_CF_TOKEN}));document.head.appendChild(b)}
  /* Albero delle formazioni (aggiunto in v1): band in alto, musicisti in basso, un filo per ogni band in cui hanno suonato.
     FQ.albero(svg,{band:[{nome,serie}],musicisti:[{nome,band:[indici]}]}). Tocca un musicista o una band per isolarne i legami.
     Chi ha suonato in più band è un pallino pieno. Colori: series-N della band. */
