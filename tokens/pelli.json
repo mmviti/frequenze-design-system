@@ -72,8 +72,8 @@
     },
     {
       "id": "black-metal", "nome": "Black metal", "storia": "Mille inverni", "luogo": "Norvegia, 1987–1996",
-      "font": {"titolo": "Grenze Gotisch", "testo": "IBM Plex Sans", "locali": "base/v1/font/black-metal.css"},
-      "fallback": {"titolo": "Georgia, serif", "testo": "system-ui, sans-serif"},
+      "font": {"titolo": "Grenze Gotisch", "testo": "Source Serif 4", "locali": "base/v1/font/black-metal.css"},
+      "fallback": {"titolo": "Georgia, serif", "testo": "Georgia, serif"},
       "colori": {"ground": "#0b0f14", "surface": "#121922", "ink": "#e6eef5", "muted": "#8b9caf", "hairline": "#223040", "spot": "#9cc9e6", "on-spot": "#0b0f14"},
       "chiaro": {"ground": "#eef3f7", "surface": "#ffffff", "ink": "#0b0f14", "muted": "#4f6173", "hairline": "#c8d4df", "spot": "#2f5d84", "on-spot": "#eef3f7",
                  "serie": ["#2f6f9a", "#1f3f63", "#6c7f93", "#22777a", "#5a4f93", "#3c4a57"]},
