@@ -76,16 +76,16 @@ FQ.globo=function(el,o={}){
  const sup=document.createElement('div');sup.className='fq-globo-sup';sup.tabIndex=0;sup.setAttribute('role','application');
  sup.setAttribute('aria-label',o.etichetta||'Mappamondo: trascina o usa le frecce per girarlo, + e − per lo zoom');
  sup.appendChild(cv);el.append(sup,lay,zm);
- let lon0=(o.centro||[-40,30])[0],lat0=(o.centro||[-40,30])[1],z=1,vx=0,vy=0,tw=null,fermo=0,raf=0,W=0,H=0,R=0,dpr=1,st=[],bt={};
+ let lon0=(o.centro||[-40,30])[0],lat0=(o.centro||[-40,30])[1],z=1,vx=0,vy=0,tw=null,fermo=0,raf=0,W=0,H=0,R=0,aria=0,dpr=1,st=[],bt={};
  const T=terre(),rad=Math.PI/180;
  const prj=(l,f)=>{const L=l-lon0*rad,cl=Math.cos(f),a=cl*Math.cos(L),y=cl*Math.sin(L),zz=Math.sin(f),c0=Math.cos(lat0*rad),s0=Math.sin(lat0*rad);
   return [a*c0+zz*s0,W/2+R*y,H/2-R*(-a*s0+zz*c0)]};
  const col=()=>{const s=getComputedStyle(el),g=(v,d)=>s.getPropertyValue(v).trim()||d;
   const hx=v=>/^#[0-9a-f]{6}$/i.test(v)?v:'#ffb347',mare=g('--surface','#171512');
   return {terra:g('--grey','#8d8574'),mare,luce:g('--fq-globo-luce',mare==='#171512'?'#25221d':mare),filo:g('--hair','#2b2822'),spot:g('--spot','#ffb347'),stella:g('--ink','#efe6d2'),alone:hx(g('--spot','#ffb347')),scuro:parseInt(hx(mare).slice(1,3),16)<90}};
- function misura(){const r=el.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';vai0()}
+ function misura(){const r=el.getBoundingClientRect();W=r.width;H=r.height;aria=parseFloat(getComputedStyle(el).getPropertyValue('--fq-globo-aria'))||o.aria||0;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';vai0()}
  function disegna(){
-  R=Math.min(W*.4,H*.5)*z;const c=col();x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+  R=Math.max(40,Math.min(W*.4,H*.5-aria))*z;const c=col();x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
   if(o.cielo!==false&&c.scuro){/* stelle: colore del testo, scorrono con la longitudine, scintillano solo se il movimento è permesso */
    const t=RID.matches?0:performance.now()/1000,sx=-lon0/360*W*.35,sy=lat0/180*H*.35;x.fillStyle=c.stella;
    for(const [u,v,m,f] of STELLE){const px=((u*W+sx)%W+W)%W,py=((v*H+sy)%H+H)%H,dx=px-W/2,dy=py-H/2;if(dx*dx+dy*dy<R*R*1.02)continue;
