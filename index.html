@@ -568,7 +568,7 @@ FQ.onde(document.querySelector('.fq-home-novita .art'));  // mare che scorre e s
  <h2><span class="n">23</span>Pagine di servizio</h2>
  <p class="intro">Le pagine dell'atlante che non sono storie hanno un foglio di stile ciascuno, da caricare al posto di qualsiasi <code>&lt;style&gt;</code> nella pagina. <code>testo.css</code> serve Chi sono e Il progetto: barra in alto con il menu (<code>.top .menu</code>), titolo, colonna laterale con link e Ko-fi, passi numerati (<code>.steps</code>) e diagramma di Venn (<code>.venn</code>, con <code>.forte</code> per la parola in evidenza). <code>archivio.css</code> serve Fonti e Risorse: un <code>&lt;details&gt;</code> per genere col suo colore in <code>--c</code>, campioni di colore (<code>.sw</code>, colore in <code>--v</code>), campioni di carattere (<code>.ty</code>, con una classe <code>f-…</code> per font) e liste di fonti (<code>.src</code>).</p>
  <span class="path">base/v1/pagine/testo.css · base/v1/pagine/archivio.css</span>
- <details><summary>Codice</summary><pre>&lt;link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/archivio.css"&gt;
+ <details><summary>Codice</summary><pre>&lt;link rel="stylesheet" href="https://design.frequenze.net/base/v1/pagine/archivio.css"&gt;
 &lt;details style="--c:#e5007e"&gt;&lt;summary&gt;&lt;i class="dot"&gt;&lt;/i&gt;&lt;b&gt;Punk&lt;/b&gt;&lt;/summary&gt;…&lt;/details&gt;
 &lt;div class="ty"&gt;&lt;div class="f-anton"&gt;Fuori registro&lt;span&gt;Anton · titoli&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</pre></details>
 </section>
@@ -576,8 +576,8 @@ FQ.onde(document.querySelector('.fq-home-novita .art'));  // mare che scorre e s
  <h2><span class="n">23b</span>Sintonia (pagina 404)</h2>
  <p class="intro">La pagina «Frequenza non trovata». Statica a schermo intero che cala man mano che ci si avvicina a una stazione; scala FM con le città dove sono nati i generi, come sulle radio di una volta; lancetta, manopola da girare, indicatore di segnale e pulsante «Cerca» che scorre fino alla stazione successiva. Agganciata una stazione (entro 0,2 MHz), compare la scheda con timbro, titolo della storia e link «Sintonizzati» (anche con Invio). L'audio è un fruscio sintetico, spento finché non lo si accende: niente musica. Con <code>prefers-reduced-motion</code> la statica resta ferma e «Cerca» salta senza animazione. Colori dell'atlante; ogni stazione porta il suo colore in <code>c</code>.</p>
  <span class="path">.fq-sin · FQ.sintonia(el, {stazioni, da, a, inizio, rumore, radice}) · base/v1/pagine/sintonia.css + sintonia.js</span>
- <details><summary>Codice</summary><pre>&lt;link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/sintonia.css"&gt;
-&lt;script src="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/sintonia.js" defer&gt;&lt;/script&gt;
+ <details><summary>Codice</summary><pre>&lt;link rel="stylesheet" href="https://design.frequenze.net/base/v1/pagine/sintonia.css"&gt;
+&lt;script src="https://design.frequenze.net/base/v1/pagine/sintonia.js" defer&gt;&lt;/script&gt;
 &lt;body class="fq-sin"&gt;
 &lt;canvas class="fq-sin-rumore" aria-hidden="true"&gt;&lt;/canvas&gt;&lt;div class="fq-sin-vel"&gt;&lt;/div&gt;
 &lt;div class="fq-sin-top"&gt;&lt;a class="back" href="/frequenze/"&gt;← Atlante&lt;/a&gt;&lt;a class="logo" href="/frequenze/"&gt;Frequenze&lt;/a&gt;&lt;/div&gt;
@@ -601,8 +601,8 @@ FQ.sintonia(document.getElementById('radio'), {
  <p class="intro">Tre cerchi che si incrociano, con un nome in ogni cerchio e una parola nell'incrocio dei tre: le tre passioni da cui nasce Frequenze. Ogni nome sta nella parte libera del suo cerchio, lontano dagli altri due, e la parola al centro sta dentro l'incrocio: dopo il caricamento dei font il componente misura le scritte e le rimpicciolisce finché non stanno dentro, anche sul telefono. Quando entrano nello schermo i cerchi arrivano da fuori e si incrociano, compaiono i nomi e poi dal centro partono onde ambra, come la F che trasmette; dopo, i cerchi respirano piano. Al passaggio del mouse un cerchio si accende. Con <code>prefers-reduced-motion</code> il disegno è fermo e completo. Prende il posto di <code>.venn</code> in <code>testo.css</code>, che resta per le pagine che lo usano.</p>
  <span class="path">.fq-cerchi · FQ.cerchi(el, {voci:[{nome, colore}×3], centro, etichetta}) · base/v1/pagine/cerchi.css + cerchi.js</span>
  <div class="palco" style="background:#0f0e0c;padding:24px"><div class="fq-cerchi" id="cerchi-demo"></div></div>
- <details><summary>Codice</summary><pre>&lt;link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/cerchi.css"&gt;
-&lt;script src="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/cerchi.js" defer&gt;&lt;/script&gt;
+ <details><summary>Codice</summary><pre>&lt;link rel="stylesheet" href="https://design.frequenze.net/base/v1/pagine/cerchi.css"&gt;
+&lt;script src="https://design.frequenze.net/base/v1/pagine/cerchi.js" defer&gt;&lt;/script&gt;
 &lt;div class="fq-cerchi" id="cerchi"&gt;&lt;/div&gt;
 FQ.cerchi(document.getElementById('cerchi'), {
   voci: [{nome:'Data viz', colore:'#ffb347'}, {nome:'Musica', colore:'#d9603f'}, {nome:'Condivisione', colore:'#9fb7d9'}],
@@ -614,8 +614,8 @@ FQ.cerchi(document.getElementById('cerchi'), {
  <p class="intro">Neve che cade lenta sullo sfondo, su una tela fissa che non riceve clic: tre piani di profondità, i fiocchi vicini più grandi, sfocati e rari, un'oscillazione laterale appena percettibile. Cade sopra i fondi dei capitoli e sotto scaletta, grafici e passi. Si ferma quando la scheda è nascosta e non parte con <code>prefers-reduced-motion</code>.</p>
  <span class="path">FQ.neve({densita, velocita, colore, deriva, z}) · base/v1/pagine/neve.js</span>
  <div class="palco" style="background:#0b0f14;color:#e6eef5"><button class="rip" type="button" id="neve-prova" onclick="if(window._neve){_neve.ferma();_neve=null;this.textContent='❄ Fai nevicare su questa pagina'}else{_neve=FQ.neve({z:30});this.textContent='■ Ferma la neve'}">❄ Fai nevicare su questa pagina</button></div>
- <details><summary>Codice</summary><pre>&lt;script src="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.js" defer&gt;&lt;/script&gt;
-&lt;script src="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/neve.js" defer&gt;&lt;/script&gt;
+ <details><summary>Codice</summary><pre>&lt;script src="https://design.frequenze.net/base/v1/frequenze.js" defer&gt;&lt;/script&gt;
+&lt;script src="https://design.frequenze.net/base/v1/pagine/neve.js" defer&gt;&lt;/script&gt;
 document.addEventListener('DOMContentLoaded', () =&gt; FQ.neve());          // valori predefiniti
 FQ.neve({densita: .6, velocita: .8, colore: '#e6eef5', deriva: 18, z: 1}); // tutti i parametri
 // Gli elementi che devono stare sopra la neve hanno position:relative e z-index ≥ 2.</pre></details>
@@ -652,9 +652,9 @@ FQ.neve({densita: .6, velocita: .8, colore: '#e6eef5', deriva: 18, z: 1}); // tu
  <h2><span class="n">27</span>Nuova storia</h2>
  <p class="intro">Le nuove storie caricano la base e il loro stile da questo repository. Anche le storie già online caricano da qui la base e il proprio foglio di stile completo, in <code>storie/&lt;genere&gt;.css</code>, spostato dalle pagine senza modifiche: chi cambia quei file cambia la storia online.</p>
  <pre>&lt;head&gt;
-  &lt;link rel="stylesheet" href="<b>https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css</b>"&gt;
-  &lt;link rel="stylesheet" href="<b>https://mmviti.github.io/frequenze-design-system/pelli/thrash.css</b>"&gt;
-  &lt;script src="<b>https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.js</b>" defer&gt;&lt;/script&gt;
+  &lt;link rel="stylesheet" href="<b>https://design.frequenze.net/base/v1/frequenze.css</b>"&gt;
+  &lt;link rel="stylesheet" href="<b>https://design.frequenze.net/pelli/thrash.css</b>"&gt;
+  &lt;script src="<b>https://design.frequenze.net/base/v1/frequenze.js</b>" defer&gt;&lt;/script&gt;
 &lt;/head&gt;
 &lt;body class="fq" <b>data-pelle="thrash"</b> data-fq-root="../"&gt;
   &lt;div class="mbar"&gt;&lt;button id="mnu" aria-expanded="false" aria-controls="nav"&gt;☰ Scaletta&lt;/button&gt;&lt;span&gt;Titolo&lt;/span&gt;&lt;/div&gt;

@@ -24,7 +24,7 @@
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)FQ.$$(navSel+' a.t').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))};
  function footer(){if(document.querySelector('.fq-foot'))return;const r=document.body.dataset.fqRoot??'';
   const f=document.createElement('footer');f.className='fq-foot'+(document.body.dataset.fqFoot==='fixed'?' fixed':'');f.setAttribute('aria-label','Frequenze');
-  f.innerHTML=`<b>FREQUENZE</b><a href="${r||'./'}">Atlante</a><a href="${r}fonti/">Fonti</a><a href="${r}risorse/">Risorse</a><a href="${r}il-progetto/">Il progetto</a><a href="${r}chi-sono/">Chi sono</a><a href="https://mmviti.github.io/frequenze-design-system/">Design system</a><span class="leg"><a href="${r}privacy/">Privacy</a><a href="${r}note-legali/">Note legali</a><a href="${r}crediti/">Crediti</a></span>`;document.body.appendChild(f)}
+  f.innerHTML=`<b>FREQUENZE</b><a href="${r||'./'}">Atlante</a><a href="${r}fonti/">Fonti</a><a href="${r}risorse/">Risorse</a><a href="${r}il-progetto/">Il progetto</a><a href="${r}chi-sono/">Chi sono</a><a href="https://design.frequenze.net/">Design system</a><span class="leg"><a href="${r}privacy/">Privacy</a><a href="${r}note-legali/">Note legali</a><a href="${r}crediti/">Crediti</a></span>`;document.body.appendChild(f)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',footer);else footer();
  /* Statistiche (aggiunte in v1): Cloudflare Web Analytics, senza cookie e senza identificativi del visitatore.
     Il beacon si carica solo sul dominio del sito (non in locale, non su github.io, non nel design system)

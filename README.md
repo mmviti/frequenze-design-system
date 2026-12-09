@@ -1,6 +1,8 @@
 # Frequenze · design
 
-La base comune di [Frequenze](https://mmviti.github.io/frequenze/), l'atlante dei generi musicali raccontati con i dati: token, componenti e stili dei generi. Documentazione navigabile: **https://mmviti.github.io/frequenze-design-system/**
+La base comune di [Frequenze](https://mmviti.github.io/frequenze/), l'atlante dei generi musicali raccontati con i dati: token, componenti e stili dei generi. Documentazione navigabile: **https://design.frequenze.net/**
+
+Il dominio è impostato dal file `CNAME`. I vecchi indirizzi `mmviti.github.io/frequenze-design-system/…` continuano a funzionare: GitHub Pages li reindirizza (301) allo stesso percorso su `design.frequenze.net`.
 
 | Cartella | Cosa contiene |
 | --- | --- |
@@ -17,9 +19,9 @@ La base comune di [Frequenze](https://mmviti.github.io/frequenze/), l'atlante de
 ## Nuova storia
 
 ```html
-<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css">
-<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/pelli/thrash.css">
-<script src="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.js" defer></script>
+<link rel="stylesheet" href="https://design.frequenze.net/base/v1/frequenze.css">
+<link rel="stylesheet" href="https://design.frequenze.net/pelli/thrash.css">
+<script src="https://design.frequenze.net/base/v1/frequenze.js" defer></script>
 …
 <body class="fq" data-pelle="thrash" data-fq-root="../">
 ```

@@ -1,6 +1,6 @@
 /* Frequenze · base comune v1 · componenti dell'atlante e della home: FQ.viste, FQ.asse, FQ.globo, FQ.copertina, FQ.scaffale, FQ.onde.
    Nessuna libreria: il mappamondo è una proiezione ortografica disegnata su canvas, con le terre a punti come la mappa.
-   Documentazione: https://mmviti.github.io/frequenze-design-system/#viste e #globo */
+   Documentazione: https://design.frequenze.net/#viste e #globo */
 (function(){
 const FQ=window.FQ=window.FQ||{};
 const RID=matchMedia('(prefers-reduced-motion: reduce)');
