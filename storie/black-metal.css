@@ -92,3 +92,6 @@ body[data-pelle="black-metal"]{margin:0;background:var(--paper);color:var(--ink)
 }
 /* neve (FQ.neve, base/v1/pagine/neve.js): cade sopra i fondi dei capitoli, sotto grafici, passi e cifre */
 [data-pelle="black-metal"] :is(.cf,.step>div,.kpis,.paesaggio,.chh){position:relative;z-index:2}
+
+/* Albero genealogico delle band (base/v1/famiglia.css): titoli nel font del genere, anni e ombre leggibili sul fondo scuro */
+[data-pelle="black-metal"] .fq-famiglia{--fq-famiglia-titolo:var(--fq-title);--fq-famiglia-anni:var(--hair);--fq-famiglia-ombra:var(--cornice);--fq-famiglia-carta:var(--cornice)}

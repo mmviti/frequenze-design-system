@@ -7,11 +7,12 @@
 <meta name="claude:search" content="Documentazione del design system di Frequenze, un atlante di generi musicali raccontati con i dati. Si sfogliano token di colore, tipografia e spazi, componenti vivi come cornice dei grafici, chip, tooltip e scaletta, e gli stili dei generi da provare con un selettore. Pagina lunga con indice laterale scuro e carta crema, in stile guida di stile editoriale.">
 <meta name="description" content="La base comune di Frequenze: token, componenti e stili dei generi musicali raccontati con i dati.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800&family=IBM+Plex+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Big+Shoulders+Display:wght@500;800&family=IBM+Plex+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap">
 <link rel="stylesheet" href="base/v1/frequenze.css">
 <link rel="stylesheet" href="pelli/atlante.css"><link rel="stylesheet" href="pelli/grunge.css"><link rel="stylesheet" href="pelli/punk.css">
 <link rel="stylesheet" href="pelli/nu-metal.css"><link rel="stylesheet" href="pelli/ska-reggae.css"><link rel="stylesheet" href="pelli/thrash.css"><link rel="stylesheet" href="pelli/rock-and-roll.css"><link rel="stylesheet" href="pelli/bossa-nova.css"><link rel="stylesheet" href="pelli/black-metal.css">
 <script src="base/v1/frequenze.js" defer></script>
+<link rel="stylesheet" href="base/v1/famiglia.css"><script src="base/v1/famiglia.js" defer></script>
 <link rel="stylesheet" href="base/v1/atlante.css"><script src="base/v1/atlante.js" defer></script>
 <link rel="stylesheet" href="base/v1/pagine/cerchi.css"><script src="base/v1/pagine/cerchi.js" defer></script><script src="base/v1/pagine/neve.js" defer></script>
 <style>
@@ -123,7 +124,7 @@ body>.fq-foot{margin-left:var(--toc)}
   <h4>Fondamenta</h4>
   <a class="i" href="#logo">Logo</a><a class="i" href="#principi">Principi</a><a class="i" href="#colori">Colori</a><a class="i" href="#tipografia">Tipografia</a><a class="i" href="#spazi">Spazi e forma</a>
   <h4>Componenti</h4>
-  <a class="i" href="#scaletta">Scaletta</a><a class="i" href="#testo-tavola">Testo e tavola</a><a class="i" href="#timbro">Timbro di traccia</a><a class="i" href="#numeri">Numeri grandi</a><a class="i" href="#citazione">Citazione</a><a class="i" href="#albero">Albero delle formazioni</a><a class="i" href="#linea">Linea del tempo</a><a class="i" href="#testo-grafico">Testo e grafico</a><a class="i" href="#riproduci">Riproduci</a><a class="i" href="#segni">Segni dei grafici</a><a class="i" href="#retino-etichette">Retino ed etichette</a><a class="i" href="#cornice">Cornice dei grafici</a><a class="i" href="#chip">Chip</a><a class="i" href="#tooltip">Tooltip</a><a class="i" href="#scheda">Scheda</a><a class="i" href="#scrolly">Scrollytelling</a><a class="i" href="#footer">Footer</a><a class="i" href="#viste">Selettore di vista</a><a class="i" href="#asse">Asse dei decenni</a><a class="i" href="#globo">Mappamondo</a><a class="i" href="#copertina">Copertina di genere</a><a class="i" href="#scaffale">Scaffale</a><a class="i" href="#home">Sezioni della home</a>
+  <a class="i" href="#scaletta">Scaletta</a><a class="i" href="#testo-tavola">Testo e tavola</a><a class="i" href="#timbro">Timbro di traccia</a><a class="i" href="#numeri">Numeri grandi</a><a class="i" href="#citazione">Citazione</a><a class="i" href="#albero">Albero delle formazioni</a><a class="i" href="#famiglia">Albero genealogico delle band</a><a class="i" href="#linea">Linea del tempo</a><a class="i" href="#testo-grafico">Testo e grafico</a><a class="i" href="#riproduci">Riproduci</a><a class="i" href="#segni">Segni dei grafici</a><a class="i" href="#retino-etichette">Retino ed etichette</a><a class="i" href="#cornice">Cornice dei grafici</a><a class="i" href="#chip">Chip</a><a class="i" href="#tooltip">Tooltip</a><a class="i" href="#scheda">Scheda</a><a class="i" href="#scrolly">Scrollytelling</a><a class="i" href="#footer">Footer</a><a class="i" href="#viste">Selettore di vista</a><a class="i" href="#asse">Asse dei decenni</a><a class="i" href="#globo">Mappamondo</a><a class="i" href="#copertina">Copertina di genere</a><a class="i" href="#scaffale">Scaffale</a><a class="i" href="#home">Sezioni della home</a>
   <h4>Stili</h4>
   <a class="i" href="#pagine">Pagine di servizio</a><a class="i" href="#sintonia">Sintonia (404)</a><a class="i" href="#cerchi">Cerchi</a><a class="i" href="#neve">Neve</a><a class="i" href="#stili">I generi</a><a class="i" href="#nuovo-stile">Uno stile nuovo</a>
   <h4>Movimento</h4>
@@ -313,6 +314,28 @@ body>.fq-foot{margin-left:var(--toc)}
   band:[{nome:'Green River',serie:3},{nome:'Mudhoney',serie:5}],
   musicisti:[{nome:'Mark Arm',band:[0,1]},{nome:'Matt Lukin',band:[1]}]
 });</pre></details>
+</section>
+
+<section class="s" id="famiglia">
+ <h2><span class="n">10b</span>Albero genealogico delle band</h2>
+ <p class="intro">L'albero standard delle storie, preso senza modifiche dal capitolo «La radice comune» di Rumore di fondo (grunge). Una scheda per band, in colonne per anno di nascita; un filo lega le band per cui è passato lo stesso musicista. Gli anni fanno sbiadire le band non ancora nate; il menu e i chip aprono la scheda di un musicista e ne accendono il percorso. ● = ha suonato in più band dell'albero · * turnista, ospite o session man.</p>
+ <span class="path">base/v1/famiglia.css · base/v1/famiglia.js · FQ.famiglia(contenitore, {band, schede}) · FQ.famiglia.daTabelle(tabelle)</span>
+ <div class="palco fq" data-pelle="grunge" style="background:var(--paper);color:var(--ink)"><div id="famiglia-g"></div></div>
+ <details><summary>Codice</summary><pre>&lt;link rel="stylesheet" href="https://design.frequenze.net/base/v1/famiglia.css"&gt;
+&lt;script src="https://design.frequenze.net/base/v1/famiglia.js" defer&gt;&lt;/script&gt;
+&lt;div id="famiglia"&gt;&lt;/div&gt;
+
+// dallo schema comune di frequenze-dati (gruppi, persone, membri): colonne e righe calcolate
+FQ.famiglia('#famiglia', FQ.famiglia.daTabelle(dati.tabelle), {colonne:3});
+
+// oppure a mano, con posizioni fisse come nel grunge (colonna 0–2, y in px; * = ospite)
+FQ.famiglia('#famiglia',{
+  band:[{nome:'Green River',anni:'1984–1988',inizio:1984,colonna:0,y:150,
+         membri:['Mark Arm','Steve Turner','Jeff Ament','Stone Gossard','Alex Vincent','Bruce Fairweather']},
+        {nome:'Mudhoney',anni:'1988–',inizio:1988,serie:5,colonna:1,y:240,membri:['Mark Arm','Steve Turner','Dan Peters']}],
+  schede:{'Mark Arm':['Green River','Mudhoney']}   // facoltative: righe della scheda
+});</pre>
+ <p class="intro">Variabili: <code>--ink</code>, <code>--paper</code>, <code>--surface</code>, <code>--spot</code>, <code>--series-N</code> della pelle; <code>--fq-famiglia-titolo</code> (font dei titoli, Bebas Neue), <code>--fq-famiglia-anni</code>, <code>--fq-famiglia-ombra</code>. Opzioni: <code>colonne</code>, <code>anni</code> (i chip degli anni), <code>aria</code>, <code>testi</code>.</p></details>
 </section>
 
 <section class="s" id="linea">
@@ -669,7 +692,7 @@ FQ.neve({densita: .6, velocita: .8, colore: '#e6eef5', deriva: 18, z: 1}); // tu
  <h2><span class="n">28</span>Versioni</h2>
  <p class="intro">La base sta in una cartella con il numero di versione. Una modifica che cambia l'aspetto delle storie esistenti va in <code>base/v2/</code>, così chi usa <code>v1</code> non si accorge di niente. Correzioni piccole e compatibili restano in <code>v1</code>.</p>
  <table class="tab"><tr><th>Versione</th><th>Data</th><th>Cosa contiene</th></tr>
- <tr><td class="camp">v1</td><td>dicembre 2026</td><td>Footer, scaletta, testo e tavola, timbro, numeri grandi, citazione, albero delle formazioni (<code>FQ.albero</code>), linea del tempo (<code>FQ.linea</code>), testo e grafico (<code>.tg</code>), riproduci (<code>.riproduci</code>), segni dei grafici Plot (<code>FQ.segni</code>), cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono. Uguale a <code>/comune/</code> del sito.</td></tr></table>
+ <tr><td class="camp">v1</td><td>dicembre 2026</td><td>Footer, scaletta, testo e tavola, timbro, numeri grandi, citazione, albero delle formazioni (<code>FQ.albero</code>), albero genealogico delle band (<code>FQ.famiglia</code>, file <code>famiglia.*</code>), linea del tempo (<code>FQ.linea</code>), testo e grafico (<code>.tg</code>), riproduci (<code>.riproduci</code>), segni dei grafici Plot (<code>FQ.segni</code>), cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono. Uguale a <code>/comune/</code> del sito.</td></tr></table>
 </section>
 </div>
 </main>
@@ -756,6 +779,20 @@ FQ.albero($('#albero-g'),{band:[{nome:'Green River',serie:3},{nome:'Mudhoney',se
 (()=>{const g=$('#seg-g');if(!g)return;const d=[['Rocket 88',1951,1],['That\'s All Right',1954,3],['Blue Suede Shoes',1956,2],['Great Balls of Fire',1957,5],['Oh, Pretty Woman',1964,4]];
  const gr=FQ.el('g',{class:'punti'},g);d.forEach(([t,a,s],i)=>FQ.el('circle',{cx:100+i*200,cy:80,r:18,fill:'var(--series-'+s+')',stroke:'var(--ink)','stroke-width':1.5},gr));
  FQ.segni(g,'punti',d,{html:x=>`<b>${x[0]}</b> · ${x[1]}`,tocco:x=>$('#seg-card').textContent=`${x[0]}, ${x[1]}`,entra:x=>gr.querySelectorAll('circle').forEach((c,i)=>c.style.opacity=!x||d[i]===x?1:.25)})})();
+// albero genealogico: i dati del grunge, come in Rumore di fondo
+(()=>{const g=$('#famiglia-g');if(!g||!FQ.famiglia)return;
+ const BD=[['Melvins','1983',1983,0,20,0,['Buzz Osborne','Matt Lukin','Mike Dillard','Dale Crover']],
+  ['Green River','1984–1988',1984,0,150,0,['Mark Arm','Steve Turner','Jeff Ament','Stone Gossard','Alex Vincent','Bruce Fairweather']],
+  ['Soundgarden','1984–1997',1984,0,315,3,['Chris Cornell','Kim Thayil','Hiro Yamamoto','Scott Sundquist','Matt Cameron','Jason Everman','Ben Shepherd']],
+  ['Nirvana','1987–1994',1987,1,20,1,['Kurt Cobain','Krist Novoselic','Aaron Burckhard','Dale Crover','Dave Foster','Chad Channing','Jason Everman','Dan Peters*','Dave Grohl','Pat Smear*']],
+  ['Mudhoney','1988–',1988,1,240,5,['Mark Arm','Steve Turner','Dan Peters','Matt Lukin','Guy Maddison']],
+  ['Mother Love Bone','1987–1990',1987,1,378,6,['Andrew Wood','Stone Gossard','Jeff Ament','Bruce Fairweather','Regan Hagar','Greg Gilmore']],
+  ['Alice in Chains','1987–',1987,1,532,4,['Layne Staley','Jerry Cantrell','Sean Kinney','Mike Starr','Mike Inez','William DuVall']],
+  ['Temple of the Dog','1990–1991',1990,2,180,0,['Chris Cornell','Stone Gossard','Jeff Ament','Mike McCready','Matt Cameron','Eddie Vedder*']],
+  ['Pearl Jam','1990–',1990,2,340,2,['Eddie Vedder','Stone Gossard','Jeff Ament','Mike McCready','Dave Krusen','Matt Chamberlain','Dave Abbruzzese','Jack Irons','Matt Cameron']],
+  ['Mad Season','1994–1999',1994,2,572,0,['Layne Staley','Mike McCready','Barrett Martin','John Baker Saunders','Skerik*','Mark Lanegan']]];
+ const schede={"Buzz Osborne":["Melvins"],"Matt Lukin":["Melvins · basso, 1983–1987","Mudhoney · 1988–2001"],"Mike Dillard":["Melvins · batteria, 1983–1984"],"Dale Crover":["Melvins · batteria, 1984–","Nirvana · demo 1988, tour 1990"],"Mark Arm":["Green River","Mudhoney"],"Steve Turner":["Green River · 1984–1985","Mudhoney"],"Jeff Ament":["Green River","Mother Love Bone","Temple of the Dog","Pearl Jam"],"Stone Gossard":["Green River","Mother Love Bone","Temple of the Dog","Pearl Jam"],"Alex Vincent":["Green River"],"Bruce Fairweather":["Green River · 1985–1988","Mother Love Bone"],"Chris Cornell":["Soundgarden","Temple of the Dog"],"Kim Thayil":["Soundgarden"],"Hiro Yamamoto":["Soundgarden · 1984–1989"],"Scott Sundquist":["Soundgarden · 1985–1986"],"Matt Cameron":["Soundgarden · 1986–","Temple of the Dog","Pearl Jam · 1998–2025"],"Jason Everman":["Soundgarden · 1989–1990","Nirvana · 1989"],"Ben Shepherd":["Soundgarden · 1990–"],"Kurt Cobain":["Nirvana"],"Krist Novoselic":["Nirvana"],"Aaron Burckhard":["Nirvana · 1987"],"Dave Foster":["Nirvana · 1988"],"Chad Channing":["Nirvana · 1988–1990"],"Dan Peters":["Nirvana · singolo Sliver, 1990; turnista","Mudhoney"],"Dave Grohl":["Nirvana · 1990–1994"],"Pat Smear":["Nirvana · tour 1993–1994; turnista"],"Guy Maddison":["Mudhoney · 2001–"],"Andrew Wood":["Mother Love Bone"],"Regan Hagar":["Mother Love Bone · 1987–1988"],"Greg Gilmore":["Mother Love Bone · 1988–1990"],"Layne Staley":["Alice in Chains · 1987–2002","Mad Season"],"Jerry Cantrell":["Alice in Chains"],"Sean Kinney":["Alice in Chains"],"Mike Starr":["Alice in Chains · 1987–1993"],"Mike Inez":["Alice in Chains · 1993–"],"William DuVall":["Alice in Chains · 2006–"],"Mike McCready":["Temple of the Dog","Pearl Jam","Mad Season"],"Eddie Vedder":["Temple of the Dog · ospite","Pearl Jam"],"Dave Krusen":["Pearl Jam · 1990–1991"],"Matt Chamberlain":["Pearl Jam · 1991, pochi concerti"],"Dave Abbruzzese":["Pearl Jam · 1991–1994"],"Jack Irons":["Pearl Jam · 1994–1998"],"Barrett Martin":["Mad Season (Screaming Trees)"],"John Baker Saunders":["Mad Season"],"Skerik":["Mad Season · 1994–1995; turnista"],"Mark Lanegan":["Mad Season · 1997–1999"]};
+ FQ.famiglia(g,{band:BD.map(([nome,anni,inizio,colonna,y,serie,membri])=>({nome,anni,inizio,colonna,y,serie,membri})),schede},{anni:[1983,1984,1987,1988,1990,1994],aria:'Albero genealogico di dieci band grunge con tutte le formazioni'})})();
 usa(cur);
 // indice attivo
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.toc a.i').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
