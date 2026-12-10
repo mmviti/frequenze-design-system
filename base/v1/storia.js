@@ -15,6 +15,7 @@
    S.eventi(svg, card, {corsie,da,a,filtri,titolo})  i fatti datati della tabella eventi, una corsia per tipo
    S.perdite(svg, card, {da,a,filtri,categorie})     le morti della tabella morti per anno ed età
    S.multipli(box, {da,a,banda})       piccoli multipli finali: uscite per anno di ogni band
+   S.classifiche(svg, card, {da,a,classifiche,gruppi,formati,controlli,titolo})  picchi in classifica per data, scala logaritmica, una linea per band
    Segni comuni: ● album, ■ EP, ○ demo, live o singolo; ✕ morte di un musicista, ◆ persona della scena. */
 (()=>{const FQ=window.FQ=window.FQ||{};
  const mesi=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
@@ -108,6 +109,23 @@
      tocca(g,`<b>${m.nome}</b> · ${dataIt(m.data)}${m.eta?' · '+m.eta+' anni':''}<br>${m.causa||'causa non raccolta'}${m.gruppo?' · '+GN[m.gruppo]:''}${m.nota?'<br>'+m.nota:''}`,card)})};
    if(o.controlli){[['tutti','Tutti'],['musicista','Musicisti'],['scena','Persone della scena']].forEach(([k,l],i)=>S.chip(o.controlli,l,i===0,()=>{filtro=k;draw()}));
     const lg=document.createElement('p');lg.className='lg';lg.innerHTML=Object.entries(o.legenda||{}).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('');o.controlli.after(lg)}draw()};
+
+  /* picchi in classifica: x = data di uscita, y = posizione (scala logaritmica, 1 in alto); una linea per band, una classifica alla volta (chip).
+     classifiche {se_album:'Svezia',…}; i dischi senza picco raccolto stanno nella riga in basso, vuoti */
+  S.classifiche=(svg,card,o)=>{const W=900,H=380,x0=70,y0=30,y1=300,da=o.da,a=o.a,x=v=>x0+(v-da)/(a+1-da)*(W-x0-30),mx=o.massimo||200,y=p=>y0+Math.log(p)/Math.log(mx)*(y1-y0),fuori=H-40;
+   const K=T.classifiche||[],ids=Object.keys(o.classifiche),fm=o.formati||['album'],gs=o.gruppi||G.map(g=>g.id);let cl=ids[0];
+   const draw=()=>{svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';const ax=el('g',{class:'ax'},svg),gr=el('g',{class:'grid'},svg);
+    for(let v=da;v<=a;v+=o.passo||2){el('line',{x1:x(v),x2:x(v),y1:y0,y2:y1},gr);tx(ax,x(v),H-12,v,{'text-anchor':'middle'})}
+    [1,3,10,30,100,mx].filter(p=>p<=mx).forEach(p=>{el('line',{x1:x0,x2:W-30,y1:y(p),y2:y(p)},gr);tx(ax,x0-8,y(p)+4,p===1?'n. 1':p,{'text-anchor':'end'})});
+    el('line',{x1:x0,x2:W-30,y1:fuori,y2:fuori,stroke:'var(--grey)','stroke-dasharray':'4 4'},svg);tx(ax,x0-8,fuori-3,'senza',{'text-anchor':'end'});tx(ax,x0-8,fuori+11,'picco',{'text-anchor':'end'});
+    const pk=Object.fromEntries(K.filter(k=>k.classifica===cl&&k.picco!=null&&k.picco!=='').map(k=>[k.uscita,+k.picco]));let n=0;
+    gs.forEach(g=>{const us=uscite.filter(u=>u.gruppo===g&&(fm.includes(u.formato)||pk[u.id])&&u.y>=da&&u.y<a+1).sort((p,q)=>p.y-q.y),c=col(g),dentro=us.filter(u=>pk[u.id]);
+     if(dentro.length>1)el('path',{d:dentro.map((u,i)=>(i?'L':'M')+x(u.y)+' '+y(pk[u.id])).join(''),fill:'none',stroke:c,'stroke-width':2.5,opacity:.8},svg);
+     us.forEach(u=>{const P=pk[u.id],X=x(u.y),Y=P?y(P):fuori+((n++%3)-1)*10,gg=el('g',{class:'hit',tabindex:0},svg);
+      el('circle',{cx:X,cy:Y,r:P?7:5,fill:P?c:'var(--surface)',stroke:P?'var(--ink)':c,'stroke-width':P?1:2},gg);if(P&&P<=5)tx(svg,X,Y-12,P===1?'n. 1':P,{'text-anchor':'middle','font-weight':700,class:'halo','font-size':12});
+      tocca(gg,S.scheda(u)+`<br>${o.classifiche[cl]}: ${P?P+'° posto':'nessun picco raccolto'}`,card)})});
+    if(o.titolo)o.titolo(o.classifiche[cl],pk,cl)};
+   if(o.controlli)ids.forEach((k,i)=>S.chip(o.controlli,o.classifiche[k],i===0,()=>{cl=k;draw()}));draw()};
 
   /* piccoli multipli: uscite per anno di ogni band */
   S.multipli=(box,o)=>{G.forEach(g=>{const f=document.createElement('figure');f.className='cf entra';const us=uscite.filter(u=>u.gruppo===g.id);

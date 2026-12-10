@@ -1,0 +1,66 @@
+/* Frequenze · stile della storia del death metal melodico di Göteborg (Due chitarre a nord, 1989–2006).
+   Si carica dopo base/v1/frequenze.css, pelli/goteborg.css e base/v1/storia.css (la matrice comune), con
+   <body class="fq storia" data-pelle="goteborg">. Qui c'è solo il carattere del genere: la struttura è della matrice.
+   VOICE: precisa e fredda, senza epica da vichinghi. Fatti con date, luoghi e fonti; le perdite senza enfasi.
+   IDEA: la copertina e il libretto di un CD metal di metà anni Novanta: nero bluastro, acciaio cromato, fuoco sotto,
+   luce fredda del nord sopra, il marchio a punte in apertura. Il segno del genere sono le due chitarre gemelle:
+   due lame parallele prima di ogni traccia e negli elenchi, due linee spezzate in armonia come filo dei capitoli.
+   TYPE: titoli New Rocker (lettere a punte) con riflesso cromato sul nero, testo Chakra Petch (bastoni tagliati a spigolo), dati IBM Plex Mono.
+   MARCHIO: storie/goteborg/goteborg.svg, wordmark originale (non è il logo di una band o di un'etichetta). */
+[data-pelle="goteborg"]{color-scheme:dark;--gbg-cromo:linear-gradient(180deg,#f4f8fb 0%,#b4c6d3 44%,#2b3a46 50%,#cfdbe3 60%,#7d909e 100%);--gbg-fuoco:linear-gradient(90deg,#b3200f,#ff6a1a 45%,#ffd36b)}
+[data-pelle="goteborg"] .chiaro{color-scheme:light}
+/* protagonisti: uguali in tutti i grafici, seguono la serie (sul chiaro la serie si scurisce) */
+[data-pelle="goteborg"],[data-pelle="goteborg"] .chiaro{
+ --at-the-gates:var(--series-1);--in-flames:var(--series-2);--dark-tranquillity:var(--series-3);--the-haunted:var(--series-4);--ceremonial-oath:var(--series-5);--other:#6c7d88;
+ /* la matrice: due linee spezzate in armonia come bordo, grana a righe da libretto stampato, titoli in minuscolo a punte */
+ --storia-filo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='22'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='miter'%3E%3Cpath d='M0 8L10 2L22 10L32 3L44 9L54 2L64 8'/%3E%3Cpath d='M0 18L10 12L22 20L32 13L44 19L54 12L64 18' opacity='.55'/%3E%3C/g%3E%3C/svg%3E");
+ --storia-filo-h:22px;--storia-titolo-maiuscolo:none;
+ --storia-grana:repeating-linear-gradient(0deg,rgba(230,235,238,.02) 0 1px,transparent 1px 4px);
+ --storia-intro:radial-gradient(ellipse 70% 40% at 50% 104%,rgba(255,106,26,.38) 0%,rgba(179,32,15,.18) 45%,transparent 75%),radial-gradient(ellipse 80% 45% at 70% -5%,rgba(95,180,230,.2) 0%,transparent 70%),#0a0d10}
+[data-pelle="goteborg"] .chiaro{--other:#8a99a2}
+html:has(body[data-pelle="goteborg"]){background:#0a0d10}
+[data-pelle="goteborg"] :is(h1,h2,h3){letter-spacing:.01em}
+/* riflesso cromato sui titoli del nero (sul chiaro restano inchiostro, con il bordo di fuoco) */
+[data-pelle="goteborg"] :is(.intro h1,.ch:not(.chiaro) .chh h2,.ch:not(.chiaro)>h2){background:var(--gbg-cromo);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(255,106,26,.55);filter:drop-shadow(0 2px 0 #000) drop-shadow(0 0 14px rgba(255,106,26,.25))}
+[data-pelle="goteborg"] .chiaro .chh h2{color:var(--ink);text-shadow:2px 2px 0 color-mix(in srgb,var(--spot) 45%,transparent)}
+/* scaletta */
+[data-pelle="goteborg"] .nav b{font:400 25px/1.05 var(--fq-title);background:var(--gbg-cromo);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-pelle="goteborg"] .nav a.t.on{box-shadow:inset 3px 0 0 var(--spot),inset 6px 0 0 var(--cornice,#06080a),inset 8px 0 0 var(--spot)}
+/* apertura: il marchio a punte sopra il titolo */
+[data-pelle="goteborg"] .marchio{display:block;width:min(100%,620px);height:auto;margin:0 0 4px -6%}
+[data-pelle="goteborg"] .intro h1{font-size:clamp(50px,7.4vw,112px);line-height:1;margin:0 0 20px}
+[data-pelle="goteborg"] .intro h1 em{font-style:normal}
+[data-pelle="goteborg"] .illustrazione{border:1px solid #2c3842;box-shadow:0 0 0 6px #06080a,0 0 0 7px #3a4853,0 30px 60px -20px rgba(255,106,26,.35)}
+[data-pelle="goteborg"] .kpi{border-top:0;padding-top:12px;background:var(--gbg-fuoco) 0 0/100% 2px no-repeat,var(--gbg-fuoco) 0 5px/55% 2px no-repeat}
+[data-pelle="goteborg"] .kpi b{font-family:var(--fq-title);font-weight:400;color:var(--spot);text-shadow:0 0 18px rgba(255,106,26,.35)}
+/* capitoli: due lame parallele davanti alla traccia */
+[data-pelle="goteborg"] .ch::before{opacity:.9}
+[data-pelle="goteborg"] .tk::before,[data-pelle="goteborg"] .liste li::before{content:'';display:inline-block;width:30px;height:9px;margin:0 10px 2px 0;vertical-align:middle;
+ background:linear-gradient(var(--spot),var(--spot)) 0 0/100% 3px no-repeat,linear-gradient(var(--spot),var(--spot)) 0 6px/100% 3px no-repeat;clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%,10% 50%)}
+[data-pelle="goteborg"] .chh h2{font-size:clamp(40px,5.4vw,78px)}
+/* cornice dei grafici: piastra d'acciaio con gli angoli tagliati e il filo di fuoco in alto */
+[data-pelle="goteborg"] .cf{border:1px solid var(--hair);border-top:0;background:var(--gbg-fuoco) 0 0/100% 3px no-repeat,var(--surface);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%,0 14px)}
+[data-pelle="goteborg"] .card{border-left:5px double var(--spot)}
+[data-pelle="goteborg"] .chip{border-width:1px;letter-spacing:.04em;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);padding-inline:14px}
+[data-pelle="goteborg"] .step>div{border:1px solid var(--hair)}
+[data-pelle="goteborg"] .step.on>div{border-color:var(--spot);box-shadow:inset 4px 0 0 var(--spot),inset 7px 0 0 var(--surface),inset 9px 0 0 var(--spot),0 0 24px -8px rgba(255,106,26,.5)}
+/* elenchi: le due lame al posto del pallino */
+[data-pelle="goteborg"] .liste{list-style:none;padding-left:0}
+[data-pelle="goteborg"] .liste li{padding-left:2.4em;position:relative}
+[data-pelle="goteborg"] .liste li::before{position:absolute;left:0;top:.55em;width:22px}
+/* entrata: due tempi sfasati, come la seconda chitarra che entra una battuta dopo; una volta sola */
+@media (prefers-reduced-motion:no-preference){
+ [data-pelle="goteborg"] .entra{opacity:0;transform:translateX(-14px);transition:opacity .6s ease-out,transform .6s cubic-bezier(.2,.7,.2,1)}
+ [data-pelle="goteborg"] .entra.vista{opacity:1;transform:none}
+ [data-pelle="goteborg"] .entra.vista .scr{animation:gbg-seconda .6s .16s both cubic-bezier(.2,.7,.2,1)}
+ @keyframes gbg-seconda{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+}
+@media (max-width:900px){
+ [data-pelle="goteborg"] .marchio{margin-left:-4%}
+ [data-pelle="goteborg"] .cf{clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%,0 10px)}
+}
+/* Albero genealogico delle band (base/v1/famiglia.css): titoli a punte, ombre leggibili sul nero */
+[data-pelle="goteborg"] .fq-famiglia{--fq-famiglia-titolo:var(--fq-title);--fq-famiglia-anni:var(--hair);--fq-famiglia-ombra:var(--cornice);--fq-famiglia-carta:var(--cornice)}
+/* testo: Chakra Petch è più largo di un serif, un filo più di interlinea e il corsivo dell'apertura un po' più piccolo */
+[data-pelle="goteborg"]{line-height:1.62}
+[data-pelle="goteborg"] .intro .sub{font-size:clamp(18px,1.8vw,23px)}
