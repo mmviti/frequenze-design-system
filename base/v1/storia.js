@@ -16,6 +16,7 @@
    S.perdite(svg, card, {da,a,filtri,categorie})     le morti della tabella morti per anno ed età
    S.multipli(box, {da,a,banda})       piccoli multipli finali: uscite per anno di ogni band
    S.classifiche(svg, card, {da,a,classifiche,gruppi,formati,controlli,titolo})  picchi in classifica per data, scala logaritmica, una linea per band
+   Con base/v1/animazioni.js acceso (FQ.animazioni) la mappa passa da uno zoom all'altro in modo morbido; senza, cambia di colpo come prima.
    Segni comuni: ● album, ■ EP, ○ demo, live o singolo; ✕ morte di un musicista, ◆ persona della scena. */
 (()=>{const FQ=window.FQ=window.FQ||{};
  const mesi=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
@@ -74,7 +75,7 @@
    const pts={};T.luoghi.filter(l=>l.lat!=null&&l.lat!==''&&!(o.escludi||[]).includes(l.id)).forEach(l=>{const [a,b]=px(l),k=el('g',{class:'hit'},g);
     pts[l.id]={c:el('circle',{cx:a,cy:b,r:5,fill:'var(--other)',stroke:'var(--surface)'},k),t:tx(k,a,b,l.nome,{class:'halo'})};hov(k,`<b>${l.nome}</b> · ${l.citta}${l.anni?' · '+l.anni:''}${l.coordinate==='approssimate'?'<br>posizione approssimata':''}`)});
    o.passi.forEach((s,i)=>{const d=document.createElement('div');d.className='step';d.innerHTML=`<div><small>${String(i+1).padStart(2,'0')} · ${s.t}</small><p>${s.p}</p></div>`;box.appendChild(d)});
-   const vai=i=>{const s=o.passi[i],v=vb[s.zoom]||vb.tutto,k=v[2]/W;svg.setAttribute('viewBox',v.join(' '));if(o.titolo)o.titolo.textContent=s.t;
+   let primo=true;const vai=i=>{const s=o.passi[i],v=vb[s.zoom]||vb.tutto,k=v[2]/W;if(FQ.anima&&!primo)FQ.anima.viewBox(svg,v);else svg.setAttribute('viewBox',v.join(' '));primo=false;if(o.titolo)o.titolo.textContent=s.t;
     cit.forEach(t=>{t.style.fontSize=13*k+'px';t.setAttribute('opacity',!t.dataset.zoom||t.dataset.zoom===s.zoom?1:0)});const vis=[];
     Object.entries(pts).sort((p,q)=>(q[0]===s.id)-(p[0]===s.id)).forEach(([id,p])=>{const on=id===s.id,cx=+p.c.getAttribute('cx'),cy=+p.c.getAttribute('cy'),dentro=cx>=v[0]&&cx<=v[0]+v[2]&&cy>=v[1]&&cy<=v[1]+v[3];
      const ok=dentro&&vis.every(([a,b])=>Math.hypot(a-cx,b-cy)>(s.zoom==='tutto'?50:34)*k);if(ok)vis.push([cx,cy]);p.t.setAttribute('opacity',ok?1:0);

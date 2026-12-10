@@ -134,7 +134,7 @@ body>.fq-foot{margin-left:var(--toc)}
   <h4>Movimento</h4>
   <a class="i" href="#movimento">Ingressi</a>
   <h4>Uso</h4>
-  <a class="i" href="#uso">Nuova storia</a><a class="i" href="#servizi">Servizi delle storie</a><a class="i" href="#matrice">Matrice delle storie</a><a class="i" href="#marchio-nyhc">Marchio NYHC</a><a class="i" href="#pelle-goteborg">Pelle e marchio Göteborg</a><a class="i" href="#versioni">Versioni</a>
+  <a class="i" href="#uso">Nuova storia</a><a class="i" href="#servizi">Servizi delle storie</a><a class="i" href="#matrice">Matrice delle storie</a><a class="i" href="#marchio-nyhc">Marchio NYHC</a><a class="i" href="#pelle-goteborg">Pelle e marchio Göteborg</a><a class="i" href="#animazioni">Animazioni (GSAP)</a><a class="i" href="#versioni">Versioni</a>
  </nav>
  <div class="piede">Base v1 · <a href="https://github.com/mmviti/frequenze-design-system">GitHub</a><br><a href="https://mmviti.github.io/frequenze/">← Atlante</a></div>
 </aside>
@@ -791,11 +791,31 @@ FQ.neve({densita: .6, velocita: .8, colore: '#e6eef5', deriva: 18, z: 1}); // tu
  <tr><td>Ceremonial Oath</td><td class="camp">--ceremonial-oath</td><td>--series-5 · viola</td></tr></table>
  <p class="intro"><b>Tipografia.</b> Titoli New Rocker e testo Chakra Petch, spigoloso ma leggibile sul testo lungo (entrambi ospitati qui, licenza OFL); dati IBM Plex Mono.</p>
 </section>
+<section class="s" id="animazioni">
+ <h2><span class="n">27f</span>Animazioni (GSAP)</h2>
+ <p class="intro">Le storie sulla matrice possono muoversi di più: i grafici si disegnano mentre scorri, le testate dei capitoli entrano in sequenza, i numeri grandi contano e il bordo dei capitoli può battere a tempo. È un modulo facoltativo, costruito su <a href="https://gsap.com/">GSAP</a> e ScrollTrigger copiati qui (non da CDN): una storia lo accende con una riga, le storie già online non lo caricano e non cambiano. Le animazioni servono a leggere i dati (l'ordine nel tempo, le linee che collegano), non a decorare. Prima storia che lo usa: «Cemento e croci».</p>
+ <span class="path">base/v1/animazioni.js · base/v1/vendor/gsap/ (GSAP 3.15.1 e ScrollTrigger, licenza in LICENZA.md) · regola .fq-anima in storia.css</span>
+ <pre>&lt;script src="https://design.frequenze.net/base/v1/storia.js" defer&gt;&lt;/script&gt;
+&lt;script src="<b>https://design.frequenze.net/base/v1/animazioni.js</b>" defer&gt;&lt;/script&gt;
+…
+  S.multipli($('#multi'), {da: 1980, a: 1992});
+  FQ.fonti(dati, {daRighe: true});
+  <b>FQ.animazioni({battito: 180});</b>   // ultima riga, dopo i grafici</pre>
+ <table class="tab"><tr><th>Opzione</th><th>Cosa fa</th><th>Predefinito</th></tr>
+ <tr><td class="camp">apertura</td><td>Il marchio arriva come un timbro, il titolo si srotola, testo e numeri salgono, l'illustrazione si appoggia.</td><td>true</td></tr>
+ <tr><td class="camp">capitoli</td><td>Testata di ogni capitolo (<code>.chh</code>): la traccia scorre da sinistra, il titolo si scopre come una striscia di nastro, <code>.kick</code>, <code>.lede</code> e <code>.tono</code> salgono sfalsati.</td><td>true</td></tr>
+ <tr><td class="camp">grafici</td><td>Ogni <code>svg</code> dentro <code>.cf</code> (non la mappa in scrollytelling): griglia e assi compaiono, le barre crescono da sinistra, linee e fili si disegnano, i segni (<code>g.hit</code>) entrano da sinistra a destra cioè in ordine di tempo, poi le etichette. Al massimo circa un secondo per grafico.</td><td>true</td></tr>
+ <tr><td class="camp">numeri</td><td>I numeri grandi (<code>.kpi b</code>) contano da zero al valore già scritto.</td><td>true</td></tr>
+ <tr><td class="camp">battito</td><td>In bpm: il bordo che apre ogni capitolo (<code>--storia-filo</code>) batte quattro colpi a tempo quando il capitolo entra. La forza si regola nella pelle con <code>--storia-battito-forza</code> (0,7).</td><td>0 (spento)</td></tr>
+ <tr><td class="camp">margine</td><td>Quanto deve salire l'elemento nella finestra perché l'animazione parta.</td><td>'85%'</td></tr>
+ <tr><td class="camp">FQ.anima.viewBox(svg, v)</td><td>Passaggio morbido da uno zoom all'altro; lo usa <code>S.mappa</code> quando il modulo è acceso.</td><td></td></tr></table>
+ <p class="intro"><b>Regole.</b> Ogni animazione parte una volta sola, quando l'elemento entra in vista; niente pin, niente scrub, niente scroll intercettato: sul telefono lo scorrimento resta quello del browser. Con <code>prefers-reduced-motion: reduce</code> il modulo non scarica nemmeno GSAP e la pagina resta ferma e tutta leggibile. Se GSAP non si carica, la pagina resta com'è senza animazioni. Peso: circa 46 kB compressi, scaricati solo dalle storie che chiamano <code>FQ.animazioni</code>. Durante l'animazione i grafici restano cliccabili; dopo un cambio di filtro (chip) il grafico si ridisegna fermo.</p>
+</section>
 <section class="s" id="versioni">
  <h2><span class="n">28</span>Versioni</h2>
  <p class="intro">La base sta in una cartella con il numero di versione. Una modifica che cambia l'aspetto delle storie esistenti va in <code>base/v2/</code>, così chi usa <code>v1</code> non si accorge di niente. Correzioni piccole e compatibili restano in <code>v1</code>.</p>
  <table class="tab"><tr><th>Versione</th><th>Data</th><th>Cosa contiene</th></tr>
- <tr><td class="camp">v1</td><td>dicembre 2026</td><td>Footer, scaletta, testo e tavola, timbro, numeri grandi, citazione, albero delle formazioni (<code>FQ.albero</code>), albero genealogico delle band (<code>FQ.famiglia</code>, file <code>famiglia.*</code>), linea del tempo (<code>FQ.linea</code>), testo e grafico (<code>.tg</code>), riproduci (<code>.riproduci</code>), segni dei grafici Plot (<code>FQ.segni</code>), cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono. Uguale a <code>/comune/</code> del sito. Aggiunti dopo, in file a parte: servizi delle storie (<code>servizi.js</code>, <code>servizi.css</code>: <code>FQ.dati</code>, <code>FQ.entrata</code>, <code>FQ.audio</code>, <code>FQ.fonti</code>).</td></tr></table>
+ <tr><td class="camp">v1</td><td>dicembre 2026</td><td>Footer, scaletta, testo e tavola, timbro, numeri grandi, citazione, albero delle formazioni (<code>FQ.albero</code>), albero genealogico delle band (<code>FQ.famiglia</code>, file <code>famiglia.*</code>), linea del tempo (<code>FQ.linea</code>), testo e grafico (<code>.tg</code>), riproduci (<code>.riproduci</code>), segni dei grafici Plot (<code>FQ.segni</code>), cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, telefono. Uguale a <code>/comune/</code> del sito. Aggiunti dopo, in file a parte: servizi delle storie (<code>servizi.js</code>, <code>servizi.css</code>: <code>FQ.dati</code>, <code>FQ.entrata</code>, <code>FQ.audio</code>, <code>FQ.fonti</code>). Animazioni facoltative delle storie (<code>animazioni.js</code> con GSAP e ScrollTrigger in <code>vendor/gsap/</code>: <code>FQ.animazioni</code>).</td></tr></table>
 </section>
 </div>
 </main>
