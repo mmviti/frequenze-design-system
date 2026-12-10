@@ -16,7 +16,9 @@
      nav       [{t:'Palinsesto', href:'#palinsesto'}, …]   voci della testata
      logo      indirizzo del logo (predefinito logo/frequenze-logo-trasparente.svg del design system)
      testi     {claim (html), sub, legenda, metodo:[[titolo,testo]×4], scrivi (html)}
-     tema      'freddo' | 'caldo'  tema iniziale se il visitatore non ne ha scelto uno (predefinito freddo)
+     tema      'freddo' | 'caldo'  tema se la pagina non carica tema.js (che lo legge dalla scelta salvata)
+     radice    radice dei link della testata (predefinito '')
+   La testata e l'interruttore di tema vengono da tema.js (FQ.testata, FQ.tema): caricalo senza defer nel <head>.
    ritorna {decennio(d), vista(v), tema(t)} */
 (function(){
 const FQ=window.FQ=window.FQ||{};
@@ -43,7 +45,7 @@ FQ.glifo=function(g,o={}){const R=50,c=60,col=o.tratto||g.colore,P=(r,t)=>[c+r*M
  return s+`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${R/12}" fill="${o.inchiostro||'currentColor'}"/></svg>`};
 
 FQ.home=function(el,o={}){
- const T=Object.assign({},TESTI,o.testi||{}),D=[1950,1960,1970,1980,1990,2000,2010,2020],root=document.documentElement;
+ const T=Object.assign({},TESTI,o.testi||{}),root=document.documentElement;
  const cv=n=>getComputedStyle(root).getPropertyValue(n).trim();
  const PP=o.punti||{},OFF=o.etichette||{},LL=o.lonlat||{};
  let k=0;const tutti=(o.generi||[]).map(x=>({id:x.id,nome:x.name,citta:x.city,at:x.at,a:x.y[0],b:x.y[1],caldo:x.c||'#ffb347',freddo:x.freddo||FREDDO[x.id]||RAMPA[k++%RAMPA.length],st:x.st,titolo:x.title,url:x.url,txt:x.txt}));
@@ -52,12 +54,13 @@ FQ.home=function(el,o={}){
  L.sort((p,q)=>p.a-q.a);
  const W=tutti.filter(g=>g.st!=='live').sort((p,q)=>p.a-q.a);W.forEach(g=>g.ats=[g.at]);
  const inD=(g,d)=>g.a<d+10&&g.b>=d;
- let cur=D.includes(o.decennio)?o.decennio:1990,vista='mappa',GL=null,tema='freddo',shown=-1,dom=null;
+ /* solo i decenni con almeno una storia online: gli altri compaiono quando arrivano le storie */
+ const D=[1950,1960,1970,1980,1990,2000,2010,2020].filter(d=>L.some(g=>inD(g,d))),Y0=D[0],NY=D[D.length-1]+10-Y0;
+ let cur=1990,vista='mappa',GL=null,tema='freddo',shown=-1,dom=null;
  const logo=o.logo||BASE+'logo/frequenze-logo-trasparente.svg';
  const nav=(o.nav||[]).map(n=>`<a href="${esc(n.href)}">${esc(n.t)}</a>`).join('');
  el.classList.add('fqh');
- el.innerHTML=`<header><a href="./" aria-label="Frequenze, home"><img class="logo" src="${esc(logo)}" alt="Frequenze" width="250" height="58"></a>
-<nav aria-label="Sezioni"><button class="tema" type="button" aria-pressed="false" aria-label="Tema caldo">Freddo<i></i>Caldo</button>${nav}</nav></header>
+ el.innerHTML=`<header class="fq-testata">${FQ.testata?FQ.testata(o.radice||''):`<a class="fq-testata-logo" href="./"><img src="${esc(logo)}" alt="Frequenze" width="250" height="58"></a><nav aria-label="Sezioni">${nav}</nav>`}</header>
 <main>
 <section class="hero" data-vista="mappa" aria-label="Atlante">
  <div class="stage">
@@ -72,7 +75,7 @@ FQ.home=function(el,o={}){
   <p class="m">${esc(T.legenda)}</p>
  </div>
 </section>
-<section class="band" style="padding-top:0;padding-bottom:0"><div class="in"><div class="dial"><div class="fig"><svg class="sp" role="img" aria-label="Spettro: per ogni anno dal 1950 al 2029, i generi con una storia online. Tocca per scegliere il decennio"></svg></div><div class="knob" role="group" aria-label="Decennio"></div></div></div></section>
+<section class="band" style="padding-top:0;padding-bottom:0"><div class="in"><div class="dial"><div class="fig"><svg class="sp" role="img" aria-label="Spettro: per ogni anno, i generi con una storia online. Tocca per scegliere il decennio"></svg></div><div class="knob" role="group" aria-label="Decennio"></div></div></div></section>
 <section class="band dec" aria-live="polite"><div class="in"><div><p class="m dm"></p><p class="num" aria-hidden="true"></p></div><div class="dh"><div class="dhv"></div></div></div><div class="in gw2"><div class="gl"></div><p class="m gw"></p></div></section>
 <section class="band" aria-labelledby="fqh-onda"><div class="in"><p class="m">In onda · ${L.length} storie</p><h2 id="fqh-onda">Le stazioni che trasmettono</h2><div class="onda"></div>
  <p class="m" style="margin-top:14px">Il glifo: otto anelli sono i decenni dal 1950 (dal centro verso fuori), l’arco colora gli anni della storia, il punto è l’anno di nascita.</p></div></section>
@@ -81,14 +84,14 @@ FQ.home=function(el,o={}){
  <p class="m" style="margin-top:14px">${T.scrivi}</p></div></section>
 <section class="band metodo" aria-labelledby="fqh-met"><div class="in"><p class="m">Il metodo</p><h2 id="fqh-met">Come nasce una storia</h2><div class="met">${T.metodo.map(m=>`<div><b>${esc(m[0])}</b><p>${m[1]}</p></div>`).join('')}</div></div></section>
 </main>`;
- const q=s=>el.querySelector(s),hero=q('.hero'),copy=q('.copy'),mp=q('.mp'),tl=q('.tl'),gb=q('.gb'),sp=q('.sp'),knob=q('.knob'),dec=q('.dec'),dhv=q('.dhv'),gl=q('.gl'),btT=q('.tema');
+ const q=s=>el.querySelector(s),hero=q('.hero'),copy=q('.copy'),mp=q('.mp'),tl=q('.tl'),gb=q('.gb'),sp=q('.sp'),knob=q('.knob'),dec=q('.dec'),dhv=q('.dhv'),gl=q('.gl');
  const col=g=>tema==='caldo'?g.caldo:g.freddo;
 
- function spettro(){const Wd=sp.clientWidth,H=sp.clientHeight;if(!Wd)return;const bw=Wd/80,u=H/4.4;let s='';
-  for(let y=1950;y<2030;y++){const x=(y-1950)*bw,on=L.filter(g=>y>=g.a&&y<=g.b),sel=y>=cur&&y<cur+10;let h=0;
+ function spettro(){const Wd=sp.clientWidth,H=sp.clientHeight;if(!Wd)return;const bw=Wd/NY,u=H/4.4;let s='';
+  for(let y=Y0;y<Y0+NY;y++){const x=(y-Y0)*bw,on=L.filter(g=>y>=g.a&&y<=g.b),sel=y>=cur&&y<cur+10;let h=0;s+=`<g class="col" style="animation-delay:${(-(y*0.37)%2.4).toFixed(2)}s">`;
    if(sel)s+=`<rect x="${x}" y="0" width="${bw+.5}" height="${H}" fill="${cv('--ink')}" opacity=".05"/>`;
    if(!on.length)s+=`<rect x="${x+1}" y="${H-3}" width="${Math.max(1,bw-2)}" height="3" fill="${cv('--h')}"/>`;
-   on.forEach(g=>{s+=`<rect class="sb" x="${x+1}" y="${H-h-u+2}" width="${Math.max(1,bw-2)}" height="${u-2}" fill="${col(g)}" opacity="${sel?1:.38}"><title>${y} · ${esc(g.nome)}</title></rect>`;h+=u})}
+   on.forEach(g=>{s+=`<rect class="sb" x="${x+1}" y="${H-h-u+2}" width="${Math.max(1,bw-2)}" height="${u-2}" fill="${col(g)}" opacity="${sel?1:.5}"><title>${y} · ${esc(g.nome)}</title></rect>`;h+=u});s+='</g>'}
   sp.innerHTML=s}
  function mappa(){const by={};const add=(g,live)=>g.ats.forEach(a=>{if(PP[a])(by[a]=by[a]||[]).push([g,live])});
   L.filter(g=>inD(g,cur)).forEach(g=>add(g,1));W.filter(g=>inD(g,cur)).forEach(g=>add(g,0));
@@ -139,30 +142,29 @@ FQ.home=function(el,o={}){
  function onda(){const u=L.find(g=>g.id===o.ultima)||L[L.length-1],r=[u,...L.filter(g=>g!==u)];
   q('.onda').innerHTML=r.map((g,i)=>`<a class="s${i?'':' big'}" href="${esc(g.url)}" style="--c:${col(g)}"><span class="m">${i?'':'Ultima storia · '}${esc(g.nome)} · ${esc(g.citta)} · ${g.a}–${g.b}</span>${FQ.glifo({a:g.a,b:g.b,colore:col(g)},i?{inchiostro:cv('--ink'),filo:cv('--h')}:{inchiostro:'#fff',filo:'#0003',tratto:cv('--on')})}<i>«${esc(g.titolo)}»</i></a>`).join('')+
    (W.length?`<a class="s pal" href="#palinsesto" style="--c:${cv('--amb')}"><span class="m">Palinsesto</span><b>${W.length} storie in arrivo</b><i>Vai al palinsesto →</i></a>`:'')}
- function scegliTema(t,anima){tema=t==='caldo'?'caldo':'freddo';root.dataset.fqTema=tema;btT.setAttribute('aria-pressed',tema==='caldo');
-  try{localStorage.setItem('fq-tema',tema)}catch(e){}
+ function scegliTema(t,anima){tema=t==='caldo'?'caldo':'freddo';root.dataset.fqTema=tema;
   banda();onda();if(anima&&window.gsap)gsap.fromTo(el.querySelectorAll('.g,.s'),{opacity:.3},{opacity:1,duration:.6,stagger:.02})}
 
- knob.innerHTML=D.map(d=>`<button type="button" data-d="${d}" aria-pressed="false">’${String(d).slice(2)}<small>${L.filter(g=>inD(g,d)).length} in onda</small></button>`).join('');
- const vai=d=>{cur=d;banda()};
+ knob.style.gridTemplateColumns=`repeat(${D.length},minmax(0,1fr))`;knob.innerHTML=D.map(d=>`<button type="button" data-d="${d}" aria-pressed="false">’${String(d).slice(2)}<small>${L.filter(g=>inD(g,d)).length} in onda</small></button>`).join('');
+ if(!D.includes(o.decennio||cur))cur=D[D.length-1];else cur=o.decennio||cur;
+ const vai=d=>{if(D.includes(d)){cur=d;banda()}};
  knob.addEventListener('click',e=>{const b=e.target.closest('button');if(b)vai(+b.dataset.d)});
  knob.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();vai(D[Math.max(0,Math.min(D.length-1,D.indexOf(cur)+d))]);knob.querySelector(`[data-d="${cur}"]`).focus()});
- sp.addEventListener('click',e=>{const r=sp.getBoundingClientRect();vai(Math.floor((1950+Math.floor((e.clientX-r.left)/r.width*80))/10)*10)});
+ sp.addEventListener('click',e=>{const r=sp.getBoundingClientRect();vai(Math.max(Y0,Math.min(D[D.length-1],Math.floor((Y0+Math.floor((e.clientX-r.left)/r.width*NY))/10)*10)))});
  q('.vie').addEventListener('click',e=>{const b=e.target.closest('button');if(b)disponi(b.dataset.v)});
  gl.addEventListener('mouseover',e=>{const c=e.target.closest('.g[data-i]');if(c)mostra(+c.dataset.i)});
  gl.addEventListener('focusin',e=>{const c=e.target.closest('.g[data-i]');if(c)mostra(+c.dataset.i)});
  gl.addEventListener('click',e=>{const c=e.target.closest('.g[data-i]');if(c&&matchMedia('(hover: none)').matches&&shown!==+c.dataset.i){e.preventDefault();mostra(+c.dataset.i);q('.dh').scrollIntoView({behavior:RID.matches?'auto':'smooth',block:'center'})}});
  dec.addEventListener('mouseleave',()=>mostra(-1));
- btT.addEventListener('click',()=>scegliTema(tema==='caldo'?'freddo':'caldo',1));
- const testa=q('header');addEventListener('scroll',()=>testa.classList.toggle('su',scrollY>40),{passive:true});
+ if(FQ.testata)FQ.testata.attiva(q('.fq-testata'));
+ document.addEventListener('fq-tema',e=>scegliTema(e.detail,1));
  addEventListener('resize',adatta);
  new ResizeObserver(spettro).observe(sp.parentNode);
  document.fonts&&document.fonts.ready.then(allinea);
 
- let t0=o.tema||'freddo';try{t0=localStorage.getItem('fq-tema')||t0}catch(e){}
- scegliTema(t0);adatta();
+ scegliTema(root.dataset.fqTema||o.tema||'freddo');adatta();
  if(!RID.matches){const s=document.createElement('script');s.src=BASE+'vendor/gsap/gsap.min.js';
-  s.onload=()=>{gsap.from(sp.querySelectorAll('.sb'),{scaleY:0,transformOrigin:'50% 100%',duration:.7,ease:'power3.out',stagger:.006});gsap.from(copy,{y:30,opacity:0,duration:.8,ease:'power3.out',clearProps:'transform,opacity'})};
+  s.onload=()=>{gsap.from(sp.querySelectorAll('.col'),{opacity:0,duration:.7,ease:'power3.out',stagger:.008});gsap.from(copy,{y:30,opacity:0,duration:.8,ease:'power3.out',clearProps:'transform,opacity'})};
   if(!window.gsap)document.head.appendChild(s)}
  return {decennio:vai,vista:v=>disponi(v),tema:t=>scegliTema(t,1)}};
 FQ.home.freddo=FREDDO;
