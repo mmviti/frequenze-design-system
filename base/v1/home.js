@@ -77,7 +77,7 @@ FQ.home=function(el,o={}){
  </div>
 </section>
 <section class="band" style="padding-top:0;padding-bottom:0"><div class="in"><div class="dial"><div class="fig"><svg class="sp" role="img" aria-label="Spettro: per ogni anno, i generi con una storia online. Tocca per scegliere il decennio"></svg></div><div class="knob" role="group" aria-label="Decennio"></div></div></div></section>
-<section class="band dec" aria-live="polite"><div class="in"><div><p class="m dm"></p><p class="num" aria-hidden="true"></p></div><div class="dh"><div class="dhv"></div></div></div><div class="in gw2"><div class="gl"></div><p class="m gw"></p></div></section>
+<section class="band dec righe" aria-live="polite"><div class="in"><div><p class="m dm"></p><p class="num" aria-hidden="true"></p></div><div class="dh"><div class="dhv"></div></div></div><div class="in gw2"><div class="gl"></div><p class="m gw"></p></div></section>
 <section class="band" aria-labelledby="fqh-onda"><div class="in"><p class="m">In onda · ${L.length} storie</p><h2 id="fqh-onda">Le stazioni che trasmettono</h2><div class="onda"></div>
  <p class="m" style="margin-top:14px">Il glifo: otto anelli sono i decenni dal 1950 (dal centro verso fuori), l’arco colora gli anni della storia, il punto è l’anno di nascita.</p></div></section>
 <section class="band" id="palinsesto" style="padding-top:0" aria-labelledby="fqh-pal"><div class="in"><p class="m">Palinsesto</p><h2 id="fqh-pal">In arrivo</h2>
@@ -179,6 +179,7 @@ FQ.home=function(el,o={}){
  if(FQ.testata)FQ.testata.attiva(q('.fq-testata'));
  document.addEventListener('fq-tema',e=>scegliTema(e.detail,1));
  addEventListener('resize',adatta);
+ if('IntersectionObserver' in window)new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle('ferma',!x.isIntersecting))).observe(dec);
  new ResizeObserver(spettro).observe(sp.parentNode);
  document.fonts&&document.fonts.ready.then(allinea);
 
