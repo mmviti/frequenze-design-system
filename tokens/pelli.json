@@ -80,6 +80,16 @@
       "cornice": {"ground": "#070a0e", "ink": "#e6eef5", "grey": "#a9b8c7", "muted": "#5f7286", "line": "#3a4b5e", "hairline": "#2a3a4b", "spot": "#9cc9e6", "on": "#16202b"},
       "serie": [["Mayhem", "#a8d8f0"], ["Burzum", "#4f7fb0"], ["Darkthrone", "#c9d3dd"], ["Emperor", "#3d9a9a"], ["Immortal", "#7b6fb0"], ["Enslaved", "#6a7a88"], ["Satyricon", "#b9a7d6"], ["Gorgoroth", "#8fb5a6"], ["Thorns", "#d9a6b3"]],
       "note": "Fiordo d'inverno: nero bluastro, bianco neve, ghiaccio e acciaio; capitoli chiari con la classe .chiaro (neve). Niente ambra e niente rosso: anche la cornice (scaletta, footer, tooltip) è fredda grazie al blocco «cornice». Font ospitati nel design system (blocco font.locali), nessuna chiamata a Google. Tono sobrio, nessuna immagine di violenza."
+    },
+    {
+      "id": "nyhc", "nome": "NYHC", "storia": "Cemento e croci", "luogo": "New York, 1981–1992",
+      "font": {"titolo": "Anton", "testo": "Source Serif 4", "locali": "base/v1/font/nyhc.css"},
+      "fallback": {"titolo": "Impact, 'Arial Narrow', sans-serif", "testo": "Georgia, serif"},
+      "colori": {"ground": "#0d0d0d", "surface": "#171717", "ink": "#f2efe6", "muted": "#a8a397", "hairline": "#2f2f2f", "spot": "#ff3b2f", "on-spot": "#0d0d0d"},
+      "chiaro": {"ground": "#eeece5", "surface": "#fbfaf6", "ink": "#111111", "muted": "#55524b", "hairline": "#cdc9be", "spot": "#c8102e", "on-spot": "#fbfaf6", "serie": ["#c8102e", "#9a7300", "#2b7a37", "#1f5fae", "#111111", "#b35400", "#6b6b6b", "#7f3a9c", "#0f7a66"]},
+      "cornice": {"ground": "#000000", "ink": "#f2efe6", "grey": "#bdb8ad", "muted": "#7a766d", "line": "#3a3a3a", "hairline": "#262626", "spot": "#ff3b2f", "on": "#1c1c1c"},
+      "serie": [["Agnostic Front", "#ff3b2f"], ["Cro-Mags", "#f2c230"], ["Murphy's Law", "#47b35a"], ["Sick of It All", "#4c8fe0"], ["Youth of Today", "#f2efe6"], ["Gorilla Biscuits", "#ff8a1f"], ["Judge", "#a3a3a3"], ["Warzone", "#c77ae6"], ["Bad Brains", "#2fbfa0"]],
+      "note": "Volantino fotocopiato: nero pieno, bianco carta da fotocopia e un solo rosso. Le X del straight edge segnano capitoli, elenchi e bordi; il marchio NYHC è un wordmark originale a blocchi (storie/nyhc/nyhc.svg), non il logo di una band o di un'etichetta. Capitoli chiari con la classe .chiaro. Font ospitati nel design system, nessuna chiamata a Google. Tono sobrio: violenza e processi con date e fonti."
     }
   ]
 }

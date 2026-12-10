@@ -1,0 +1,63 @@
+/* Frequenze · stile della storia del New York hardcore (NYHC, 1981–1992).
+   Si carica dopo base/v1/frequenze.css, pelli/nyhc.css e base/v1/storia.css (la matrice comune), con
+   <body class="fq storia" data-pelle="nyhc">. Qui c'è solo il carattere del genere: la struttura è della matrice.
+   VOICE: diretta, asciutta, senza nostalgia da duri. Fatti con date, luoghi e fonti; la violenza ai concerti e i processi senza enfasi.
+   IDEA: il volantino fotocopiato di un matinée della domenica: nero pieno, carta da fotocopia, un solo rosso,
+   nastro adesivo sui titoli, ombre dure sfalsate e le X del straight edge come segno di punteggiatura.
+   TYPE: titoli Anton in maiuscolo, testo Source Serif 4, dati IBM Plex Mono (filo comune di Frequenze).
+   MARCHIO: storie/nyhc/nyhc.svg, wordmark originale a blocchi (non è il logo di una band o di un'etichetta). */
+[data-pelle="nyhc"]{color-scheme:dark}
+[data-pelle="nyhc"] .chiaro{color-scheme:light}
+/* protagonisti: uguali in tutti i grafici, seguono la serie (sul chiaro la serie si scurisce) */
+[data-pelle="nyhc"],[data-pelle="nyhc"] .chiaro{
+ --agnostic-front:var(--series-1);--cro-mags:var(--series-2);--murphys-law:var(--series-3);--sick-of-it-all:var(--series-4);--youth-of-today:var(--series-5);
+ --gorilla-biscuits:var(--series-6);--judge:var(--series-7);--warzone:var(--series-8);--bad-brains:var(--series-9);--other:#77736a;
+ /* la matrice: bordo di X, grana da fotocopia, titoli in maiuscolo */
+ --storia-filo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='18'%3E%3Cpath d='M6 2l4-2 7 7 7-7 4 2-7 7 7 7-4 2-7-7-7 7-4-2 7-7z'/%3E%3C/svg%3E");
+ --storia-filo-h:18px;--storia-titolo-maiuscolo:uppercase;
+ --storia-grana:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .94 0 0 0 0 .9 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+ --storia-intro:var(--storia-grana),radial-gradient(ellipse at 80% 20%,#2a0d0b 0%,transparent 55%),#0d0d0d}
+[data-pelle="nyhc"] .chiaro{--other:#8a867c}
+html:has(body[data-pelle="nyhc"]){background:#0d0d0d}
+[data-pelle="nyhc"] :is(h1,h2,h3){letter-spacing:.01em}
+/* scaletta: nome della storia come un'etichetta di nastro */
+[data-pelle="nyhc"] .nav b{font:400 26px/1 var(--fq-title);text-transform:uppercase;background:var(--spot);color:#0d0d0d;padding:4px 8px 2px;align-self:flex-start;transform:rotate(-2deg)}
+[data-pelle="nyhc"] .nav a.t.on{box-shadow:inset 4px 0 0 var(--spot)}
+/* apertura: il marchio sopra il titolo */
+[data-pelle="nyhc"] .marchio{display:block;width:min(100%,520px);height:auto;margin:0 0 6px -1%}
+[data-pelle="nyhc"] .intro h1{font-size:clamp(56px,8.4vw,128px);margin:0 0 18px;line-height:1.16}
+[data-pelle="nyhc"] .intro h1 span{background:#f2efe6;color:#0d0d0d;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+[data-pelle="nyhc"] .illustrazione{border:3px solid #f2efe6;box-shadow:10px 10px 0 var(--spot);transform:rotate(1.2deg)}
+[data-pelle="nyhc"] .kpi{border-top:4px solid var(--spot)}
+[data-pelle="nyhc"] .kpi b{font-family:var(--fq-title);font-weight:400}
+/* capitoli: la fila di X apre ogni capitolo; il titolo è un pezzo di nastro incollato */
+[data-pelle="nyhc"] .ch.chiaro{background:var(--paper)}
+[data-pelle="nyhc"] .ch::before{opacity:.9}
+[data-pelle="nyhc"] .tk::before{content:'✕ ';color:var(--spot)}
+[data-pelle="nyhc"] .chh h2{display:inline;font-size:clamp(40px,5.6vw,80px);line-height:1.08;background:var(--ink);color:var(--paper);padding:.02em .16em 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+[data-pelle="nyhc"] .chh h2::after{content:'';display:block;margin-bottom:18px}
+[data-pelle="nyhc"] .chh .tk{margin-bottom:14px}
+[data-pelle="nyhc"] .kick{margin-top:22px}
+/* cornice dei grafici: foglio con bordo pieno e ombra dura sfalsata */
+[data-pelle="nyhc"] .cf{border:3px solid var(--ink);border-top-width:3px;box-shadow:7px 7px 0 var(--spot)}
+[data-pelle="nyhc"] .cf h3{text-transform:uppercase}
+[data-pelle="nyhc"] .card{border-left-width:4px}
+[data-pelle="nyhc"] .chip{border-width:2px;text-transform:uppercase;letter-spacing:.04em}
+[data-pelle="nyhc"] .step>div{border:3px solid var(--ink)}
+[data-pelle="nyhc"] .step.on>div{border-color:var(--spot);box-shadow:6px 6px 0 var(--spot)}
+/* elenchi: una X al posto del pallino */
+[data-pelle="nyhc"] .liste{list-style:none;padding-left:0}
+[data-pelle="nyhc"] .liste li{padding-left:1.6em;position:relative}
+[data-pelle="nyhc"] .liste li::before{content:'✕';position:absolute;left:0;color:var(--spot);font-weight:600}
+[data-pelle="nyhc"] .multipli .cf{box-shadow:5px 5px 0 var(--spot)}
+/* entrata: il foglio si appoggia come un volantino incollato, una volta sola */
+@media (prefers-reduced-motion:no-preference){
+ [data-pelle="nyhc"] .entra{opacity:0;transform:translateY(10px) rotate(-.6deg);transition:opacity .35s steps(4),transform .35s steps(4)}
+ [data-pelle="nyhc"] .entra.vista{opacity:1;transform:none}
+}
+@media (max-width:900px){
+ [data-pelle="nyhc"] .illustrazione{transform:none}
+ [data-pelle="nyhc"] .cf{box-shadow:4px 4px 0 var(--spot)}
+}
+/* Albero genealogico delle band (base/v1/famiglia.css): titoli in Anton, ombre leggibili sul nero */
+[data-pelle="nyhc"] .fq-famiglia{--fq-famiglia-titolo:var(--fq-title);--fq-famiglia-anni:var(--hair);--fq-famiglia-ombra:var(--cornice);--fq-famiglia-carta:var(--cornice)}
