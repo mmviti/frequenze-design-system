@@ -26,7 +26,7 @@ const qui=document.currentScript&&document.currentScript.src,BASE=qui?qui.replac
 const RID=matchMedia('(prefers-reduced-motion: reduce)');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* colori dei generi nel tema freddo (azzurri, teal, cobalto, viola) */
-const FREDDO={rnr:'#9cd8f0',bossa:'#6fe3c1',ska:'#3fc1d9',merseybeat:'#b6f0d8',punkny:'#c3b5ff',punkuk:'#c3b5ff',thrash:'#3d6fe0',nyhc:'#5aa9ff',grunge:'#2aa198',blackmetal:'#e4f4ff',goteborg:'#8c9cff',numetal:'#9a7bff'};
+const FREDDO={rnr:'#9cd8f0',bossa:'#6fe3c1',ska:'#3fc1d9',merseybeat:'#b6f0d8',punkny:'#c3b5ff',punkuk:'#c3b5ff',thrash:'#3d6fe0',nyhc:'#5aa9ff',grunge:'#2aa198',blackmetal:'#e4f4ff',goteborg:'#8c9cff',psych:'#d38cff',numetal:'#9a7bff'};
 const RAMPA=['#7fdcff','#4fb3bf','#6c8cff','#b39dff','#5fd3a8','#a8c8ff'];
 const TESTI={claim:'Ogni genere nasce in un posto e in un momento <em>precisi</em>',
  sub:'Frequenze è un atlante dei generi musicali: storie a scorrimento fatte di dati verificati. Gira la manopola e sintonizzati su un decennio.',

@@ -1,0 +1,84 @@
+/* Frequenze · stile della storia del rock psichedelico di San Francisco (Luce liquida, 1965–1971).
+   Si carica dopo base/v1/frequenze.css, pelli/psichedelia-sf.css e base/v1/storia.css (la matrice comune), con
+   <body class="fq storia" data-pelle="psichedelia-sf">. Qui c'è solo il carattere del genere: la struttura è della matrice.
+   VOICE: calda e precisa. Sale, dischi, date e fonti; droghe, violenza e morti senza celebrazione e senza moralismo.
+   IDEA: una sala da ballo del 1967 con il light show acceso. Fondo viola notte, sopra i colori complementari che «vibrano»
+   dei manifesti (rosa shocking contro verde acido, arancio contro turchese); i capitoli chiari sono la carta del manifesto.
+   Il segno del genere è l'onda: un'onda arcobaleno apre ogni capitolo, un cerchio a onde precede le tracce e gli elenchi,
+   i titoli hanno l'ombra sfasata in due colori come una stampa fuori registro.
+   TYPE: titoli Shrikhand (gonfi e morbidi), testo Fraunces, dati IBM Plex Mono.
+   ILLUSTRAZIONI: storie/psichedelia-sf/illustrazioni.js (FQ.psiche): tavole SVG disegnate per Frequenze, animate solo
+   con transform, ferme fuori dallo schermo (.ferma) e con «riduci movimento». */
+[data-pelle="psichedelia-sf"]{color-scheme:dark;
+ --ps-arcobaleno:linear-gradient(90deg,#ff5a3c,#ff9b38 16%,#ffd23f 32%,#a6e84a 48%,#33e1c9 64%,#b48cff 80%,#ff5fb4)}
+[data-pelle="psichedelia-sf"] .chiaro{color-scheme:light}
+/* protagonisti: uguali in tutti i grafici, seguono la serie (sul chiaro la serie si scurisce) */
+[data-pelle="psichedelia-sf"],[data-pelle="psichedelia-sf"] .chiaro{
+ --gd:var(--series-1);--ja:var(--series-2);--bbhc:var(--series-3);--qms:var(--series-4);--cjf:var(--series-5);--mg:var(--series-6);--santana:var(--series-7);--joplin:var(--series-8);--charlatans:var(--series-9);--greatsociety:var(--series-10);--contesto:#8f7fa6;--other:#8f7fa6;
+ /* la matrice: un'onda arcobaleno come bordo dei capitoli, grana da carta serigrafata, titoli in minuscolo */
+ --storia-filo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='20'%3E%3Cpath d='M0 10C15 0 15 0 30 10S45 20 60 10V20H0Z' fill='%23000'/%3E%3C/svg%3E");
+ --storia-filo-h:20px;--storia-filo-c:var(--ps-arcobaleno);--storia-titolo-maiuscolo:none;
+ --storia-grana:radial-gradient(circle at 50% 50%,rgba(255,255,255,.025) 0 1px,transparent 1.5px) 0 0/7px 7px;
+ --storia-intro:radial-gradient(ellipse 55% 40% at 12% 20%,rgba(255,95,180,.32),transparent 70%),radial-gradient(ellipse 50% 45% at 88% 85%,rgba(166,232,74,.2),transparent 70%),radial-gradient(ellipse 60% 50% at 70% 10%,rgba(122,60,255,.35),transparent 70%),#170a2b}
+[data-pelle="psichedelia-sf"] .chiaro{--other:#8b7a6a;--contesto:#8b7a6a}
+html:has(body[data-pelle="psichedelia-sf"]){background:#170a2b}
+/* titoli: ombra sfasata in due colori, come una serigrafia fuori registro */
+[data-pelle="psichedelia-sf"] :is(h1,h2){letter-spacing:.005em}
+[data-pelle="psichedelia-sf"] :is(.intro h1,.ch:not(.chiaro) .chh h2,.ch:not(.chiaro)>h2){color:#fbeedd;text-shadow:3px 3px 0 #ff5fb4,6px 6px 0 #33e1c9}
+[data-pelle="psichedelia-sf"] .chiaro :is(.chh h2,>h2){color:var(--ink);text-shadow:3px 3px 0 #ffd23f,6px 6px 0 color-mix(in srgb,var(--spot) 55%,transparent)}
+[data-pelle="psichedelia-sf"] .intro h1{font-size:clamp(58px,8.6vw,132px);line-height:.98;margin:0 0 22px}
+[data-pelle="psichedelia-sf"] .intro h1 em{font-style:normal;color:#ffd23f}
+[data-pelle="psichedelia-sf"] .intro .sub{font-style:normal}
+[data-pelle="psichedelia-sf"] .chh h2{font-size:clamp(38px,5vw,70px)}
+/* scaletta */
+[data-pelle="psichedelia-sf"] .nav b{font:400 24px/1.05 var(--fq-title);color:#ffd23f;text-shadow:2px 2px 0 #ff5fb4}
+[data-pelle="psichedelia-sf"] .nav a.t.on{box-shadow:inset 4px 0 0 var(--spot)}
+/* il cerchio a onde davanti alle tracce e negli elenchi */
+[data-pelle="psichedelia-sf"] :is(.tk,.liste li)::before{content:'';display:inline-block;width:14px;height:14px;margin:0 9px 2px 0;vertical-align:middle;border-radius:50%;
+ background:radial-gradient(circle,var(--paper) 0 2px,#ffd23f 2.5px 4px,var(--spot) 4.5px 5.5px,#33e1c9 6px)}
+[data-pelle="psichedelia-sf"] .liste{list-style:none;padding-left:0}
+[data-pelle="psichedelia-sf"] .liste li{padding-left:1.7em;position:relative}
+[data-pelle="psichedelia-sf"] .liste li::before{position:absolute;left:0;top:.2em}
+/* cifre dell'apertura: arcobaleno sotto, numeri gonfi */
+[data-pelle="psichedelia-sf"] .kpi{border-top:0;padding-top:12px;background:var(--ps-arcobaleno) 0 0/100% 4px no-repeat}
+[data-pelle="psichedelia-sf"] .kpi b{font-family:var(--fq-title);font-weight:400;color:#ffd23f;text-shadow:2px 2px 0 #ff5fb4}
+/* cornici dei grafici: angoli morbidi e filo arcobaleno in alto */
+[data-pelle="psichedelia-sf"] .cf{border:1px solid var(--hair);border-top:0;border-radius:0 0 18px 18px;background:var(--ps-arcobaleno) 0 0/100% 4px no-repeat,var(--surface)}
+[data-pelle="psichedelia-sf"] .card{border-left:4px solid var(--spot);border-radius:0 12px 12px 0}
+[data-pelle="psichedelia-sf"] .chip{border-radius:999px;padding-inline:14px}
+[data-pelle="psichedelia-sf"] .step>div{border:1px solid var(--hair);border-radius:14px}
+[data-pelle="psichedelia-sf"] .step.on>div{border-color:var(--spot);box-shadow:0 0 0 1px var(--spot),0 0 30px -8px var(--spot)}
+/* illustrazioni (FQ.psiche): l'apertura con il cerchio dell'olio intorno, le tavole dei capitoli a destra del racconto */
+[data-pelle="psichedelia-sf"] .illustrazione{border:0;border-radius:200px 200px 24px 24px;box-shadow:0 0 0 6px #170a2b,0 0 0 10px #ff5fb4,0 0 0 14px #ffd23f,0 30px 70px -20px rgba(255,95,180,.5)}
+[data-pelle="psichedelia-sf"] .illustrazione figcaption{color:#fbeedd;text-shadow:0 1px 2px #170a2b}
+[data-pelle="psichedelia-sf"] .ch>.psiche{aspect-ratio:auto;height:180px;max-width:none;margin:0 0 28px;border-radius:90px 90px 16px 16px;box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--spot)}
+@media (min-width:1180px){
+ [data-pelle="psichedelia-sf"] .ch>.psiche{position:absolute;right:5vw;top:clamp(60px,9vw,120px);width:min(26vw,340px);height:auto;aspect-ratio:1;margin:0;border-radius:50%}
+ [data-pelle="psichedelia-sf"] .ch:has(>.psiche) .chh{max-width:min(820px,calc(100% - min(26vw,340px) - 4vw));min-height:calc(min(26vw,340px) - 20px)}
+}
+/* le animazioni delle tavole: solo transform, lente; ferme fuori schermo e con «riduci movimento» */
+[data-pelle="psichedelia-sf"] .psiche :is(.ps-ruota,.ps-pulsa,.ps-goccia,.ps-scorri){transform-box:fill-box;transform-origin:50% 50%}
+@media (prefers-reduced-motion:no-preference){
+ [data-pelle="psichedelia-sf"] .psiche .ps-ruota{animation:ps-ruota var(--ps-t,60s) linear infinite}
+ [data-pelle="psichedelia-sf"] .psiche .ps-contro{animation-direction:reverse}
+ [data-pelle="psichedelia-sf"] .psiche .ps-pulsa{animation:ps-pulsa 6s ease-in-out infinite alternate}
+ [data-pelle="psichedelia-sf"] .psiche .ps-goccia{animation:ps-goccia 14s ease-in-out infinite alternate}
+ [data-pelle="psichedelia-sf"] .psiche .ps-lenta{animation-duration:22s}
+ [data-pelle="psichedelia-sf"] .psiche .ps-scorri{animation:ps-scorri 9s linear infinite}
+ [data-pelle="psichedelia-sf"] .psiche.ferma *{animation-play-state:paused!important}
+}
+@keyframes ps-ruota{to{transform:rotate(1turn)}}
+@keyframes ps-pulsa{to{transform:scale(1.05)}}
+@keyframes ps-goccia{to{transform:translate(14px,-18px) scale(1.12)}}
+@keyframes ps-scorri{to{transform:translateX(var(--ps-dx,-80px))}}
+/* entrata: il grafico arriva ondeggiando, una volta sola */
+@media (prefers-reduced-motion:no-preference){
+ [data-pelle="psichedelia-sf"] .entra{opacity:0;transform:translateY(16px) rotate(-.6deg);transition:opacity .7s ease-out,transform .8s cubic-bezier(.3,1.4,.5,1)}
+ [data-pelle="psichedelia-sf"] .entra.vista{opacity:1;transform:none}
+}
+/* Albero genealogico delle band (base/v1/famiglia.css): nomi delle band in Fraunces (Shrikhand è troppo largo per le schede), ombre leggibili sul viola */
+[data-pelle="psichedelia-sf"] .fq-famiglia{--fq-famiglia-titolo:var(--fq-text);--fq-famiglia-anni:var(--hair);--fq-famiglia-ombra:var(--cornice);--fq-famiglia-carta:var(--cornice)}
+@media (max-width:900px){
+ [data-pelle="psichedelia-sf"] .illustrazione{border-radius:160px 160px 20px 20px}
+ [data-pelle="psichedelia-sf"] .ch>.psiche{height:150px}
+}
