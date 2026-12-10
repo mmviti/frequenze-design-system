@@ -801,6 +801,8 @@ FQ.neve({densita: .6, velocita: .8, colore: '#e6eef5', deriva: 18, z: 1}); // tu
   S.multipli($('#multi'), {da: 1980, a: 1992});
   FQ.fonti(dati, {daRighe: true});
   <b>FQ.animazioni({battito: 180});</b>   // ultima riga, dopo i grafici</pre>
+ <p class="intro"><b>Storie con lo script nella pagina.</b> Le storie nate prima della matrice disegnano i grafici con uno script in linea. Per loro basta una riga nel <code>&lt;head&gt;</code>, senza toccare lo script: il modulo parte da solo dopo <code>DOMContentLoaded</code>, a grafici già disegnati. Il battito del bordo vale solo per le storie sulla matrice (<code>body.storia</code>).</p>
+ <pre>&lt;script src="https://design.frequenze.net/base/v1/animazioni.js" <b>data-auto</b> defer&gt;&lt;/script&gt;</pre>
  <table class="tab"><tr><th>Opzione</th><th>Cosa fa</th><th>Predefinito</th></tr>
  <tr><td class="camp">apertura</td><td>Il marchio arriva come un timbro, il titolo si srotola, testo e numeri salgono, l'illustrazione si appoggia.</td><td>true</td></tr>
  <tr><td class="camp">capitoli</td><td>Testata di ogni capitolo (<code>.chh</code>): la traccia scorre da sinistra, il titolo si scopre come una striscia di nastro, <code>.kick</code>, <code>.lede</code> e <code>.tono</code> salgono sfalsati.</td><td>true</td></tr>
