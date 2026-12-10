@@ -82,5 +82,8 @@ body.storia{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var
  .storia .src{columns:1}
 }
 .storia :is(.cf,.step>div,.kpis,.illustrazione,.chh){position:relative;z-index:2}
-/* animazioni (base/v1/animazioni.js, facoltative): il bordo del capitolo batte a tempo. Senza .fq-anima non cambia niente */
-.fq-anima .storia .ch::before{transform:scaleY(calc(1 + var(--fq-battito,0)*var(--storia-battito-forza,.7)));transform-origin:50% 0}
+/* animazioni (base/v1/animazioni.js, facoltative): il bordo del capitolo batte a tempo. Senza .fq-anima non cambia niente.
+   --fq-battito è registrata come non ereditata: cambia a ogni fotogramma e, se scendesse a tutto il capitolo, il browser
+   ricalcolerebbe lo stile di ogni elemento dentro (scroll 2-3 volte più pesante). La riceve solo il bordo, con inherit. */
+@property --fq-battito{syntax:'<number>';inherits:false;initial-value:0}
+.fq-anima .storia .ch::before{--fq-battito:inherit;transform:scaleY(calc(1 + var(--fq-battito,0)*var(--storia-battito-forza,.7)));transform-origin:50% 0}
