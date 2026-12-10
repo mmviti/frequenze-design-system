@@ -82,7 +82,7 @@
       "note": "Fiordo d'inverno: nero bluastro, bianco neve, ghiaccio e acciaio; capitoli chiari con la classe .chiaro (neve). Niente ambra e niente rosso: anche la cornice (scaletta, footer, tooltip) è fredda grazie al blocco «cornice». Font ospitati nel design system (blocco font.locali), nessuna chiamata a Google. Tono sobrio, nessuna immagine di violenza."
     },
     {
-      "id": "nyhc", "nome": "NYHC", "storia": "Domenica pomeriggio", "luogo": "New York, 1981–1992",
+      "id": "nyhc", "nome": "NYHC", "storia": "Cemento e croci", "luogo": "New York, 1981–1992",
       "font": {"titolo": "Anton", "testo": "Source Serif 4", "locali": "base/v1/font/nyhc.css"},
       "fallback": {"titolo": "Impact, 'Arial Narrow', sans-serif", "testo": "Georgia, serif"},
       "colori": {"ground": "#0d0d0d", "surface": "#171717", "ink": "#f2efe6", "muted": "#a8a397", "hairline": "#2f2f2f", "spot": "#ff3b2f", "on-spot": "#0d0d0d"},
