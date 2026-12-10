@@ -53,6 +53,12 @@
 .fqh .mp .land{fill:none;stroke:var(--land);stroke-opacity:.3;stroke-width:3;stroke-linecap:round}
 .fqh .mp text{font:600 10px 'IBM Plex Mono',monospace;fill:var(--ink)}
 .fqh .mp .pin{cursor:pointer}
+.fqh .mp{touch-action:pan-y}.fqh .mp.zoomato{touch-action:none;cursor:grab}.fqh .mp.zoomato:active{cursor:grabbing}
+.fqh .zoom{position:absolute;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);z-index:3;display:flex;flex-direction:column;border:1px solid var(--h);background:color-mix(in srgb,var(--n) 80%,transparent);transition:opacity .5s}
+.fqh .zoom button{width:36px;height:36px;border:0;background:none;color:var(--ink);font:500 18px/1 'IBM Plex Mono',monospace;cursor:pointer}
+.fqh .zoom button+button{border-top:1px solid var(--h)}.fqh .zoom button:hover:not(:disabled){color:var(--amb)}.fqh .zoom button:disabled{opacity:.3;cursor:default}
+.fqh .zoom button:focus-visible{outline:2px solid var(--amb);outline-offset:-2px}
+.fqh .hero:not([data-vista=mappa]) .zoom{opacity:0;pointer-events:none;visibility:hidden}
 .fqh .mp .pin:focus-visible circle{stroke-width:3}
 
 /* spettro e manopola */
