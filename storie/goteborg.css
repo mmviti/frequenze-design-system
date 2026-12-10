@@ -5,7 +5,7 @@
    IDEA: la copertina e il libretto di un CD metal di metà anni Novanta: nero bluastro, acciaio cromato, fuoco sotto,
    luce fredda del nord sopra, il marchio a punte in apertura. Il segno del genere sono le due chitarre gemelle:
    due lame parallele prima di ogni traccia e negli elenchi, due linee spezzate in armonia come filo dei capitoli.
-   TYPE: titoli New Rocker (lettere a punte) con riflesso cromato sul nero, testo Source Serif 4, dati IBM Plex Mono.
+   TYPE: titoli New Rocker (lettere a punte) con riflesso cromato sul nero, testo Chakra Petch (bastoni tagliati a spigolo), dati IBM Plex Mono.
    MARCHIO: storie/goteborg/goteborg.svg, wordmark originale (non è il logo di una band o di un'etichetta). */
 [data-pelle="goteborg"]{color-scheme:dark;--gbg-cromo:linear-gradient(180deg,#f4f8fb 0%,#b4c6d3 44%,#2b3a46 50%,#cfdbe3 60%,#7d909e 100%);--gbg-fuoco:linear-gradient(90deg,#b3200f,#ff6a1a 45%,#ffd36b)}
 [data-pelle="goteborg"] .chiaro{color-scheme:light}
@@ -61,3 +61,6 @@ html:has(body[data-pelle="goteborg"]){background:#0a0d10}
 }
 /* Albero genealogico delle band (base/v1/famiglia.css): titoli a punte, ombre leggibili sul nero */
 [data-pelle="goteborg"] .fq-famiglia{--fq-famiglia-titolo:var(--fq-title);--fq-famiglia-anni:var(--hair);--fq-famiglia-ombra:var(--cornice);--fq-famiglia-carta:var(--cornice)}
+/* testo: Chakra Petch è più largo di un serif, un filo più di interlinea e il corsivo dell'apertura un po' più piccolo */
+[data-pelle="goteborg"]{line-height:1.62}
+[data-pelle="goteborg"] .intro .sub{font-size:clamp(18px,1.8vw,23px)}
