@@ -78,5 +78,5 @@
  FQ.etichette=(W=900)=>{const boxes=[];return function(p,x,y,s,attrs={},r=8){const w=s.length*6.6+4,h=13;const C=[[x+r,y+4,'start'],[x-r,y+4,'end'],[x,y-r-2,'middle'],[x,y+r+11,'middle']];let best=null,bs=1e9;
   C.forEach(([cx,cy,an])=>{const x0=an==='start'?cx:an==='end'?cx-w:cx-w/2,b={x0,y0:cy-10,x1:x0+w,y1:cy-10+h};let sc=0;boxes.forEach(o=>{const ox=Math.max(0,Math.min(b.x1,o.x1)-Math.max(b.x0,o.x0)),oy=Math.max(0,Math.min(b.y1,o.y1)-Math.max(b.y0,o.y0));sc+=ox*oy});if(b.x0<0||b.x1>W)sc+=5000;if(sc<bs){bs=sc;best={cx,cy,an,b}}});
   boxes.push(best.b);return FQ.tx(p,best.cx,best.cy,s,Object.assign({'text-anchor':best.an,class:'halo'},attrs))}};
- window.FQ=FQ;
+ window.FQ=Object.assign(window.FQ||{},FQ);
 })();

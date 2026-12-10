@@ -10,13 +10,14 @@
    Niente pin e niente scrub: ogni animazione parte una volta sola quando l'elemento entra in vista, e lo scroll
    resta del browser (anche sul telefono).
 
-   FQ.animazioni({capitoli, grafici, numeri, apertura, battito, margine}) → Promise<boolean>
+   FQ.animazioni({capitoli, grafici, numeri, apertura, battito, ritmo, margine}) → Promise<boolean>
      capitoli  true   la testata di ogni capitolo (.chh): la traccia scorre, il titolo si srotola come nastro, il testo sale
      grafici   true   ogni svg in .cf: assi e griglia compaiono, i segni (g.hit) entrano da sinistra a destra,
                       linee e fili (path con tratto) si disegnano, le barre (rect larghe) crescono da sinistra, poi le etichette
      numeri    true   i numeri grandi (.kpi b) contano da zero
      apertura  true   marchio, titolo e illustrazione dell'apertura (.intro) entrano in sequenza
      battito   0      bpm: se > 0 il bordo che apre ogni capitolo (--storia-filo) batte quattro colpi a tempo quando entra
+     ritmo     .8     velocità di tutti gli ingressi (1 = la velocità originale; .8 = il 25% più lenti, predefinito dal 10/12/2026). Il battito resta a tempo.
      margine   '85%'  dove deve arrivare l'elemento nella finestra perché parta (start di ScrollTrigger: "top 85%")
    Avvio senza codice nella pagina: <script src="…/animazioni.js" data-auto defer></script> (data-battito="180" facoltativo)
    parte da solo dopo DOMContentLoaded, quando la pagina ha già disegnato i grafici. Serve alle storie con lo script in linea.
@@ -32,14 +33,14 @@
   try{if(!window.gsap)await carica(base+'vendor/gsap/gsap.min.js');if(!window.ScrollTrigger)await carica(base+'vendor/gsap/ScrollTrigger.min.js')}catch(e){return false}
   const {gsap,ScrollTrigger}=window;gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
   document.documentElement.classList.add('fq-anima');
-  const start='clamp(top '+(o.margine||'85%')+')',tutte=[],una=(trigger,tl)=>{tutte.push(tl);ScrollTrigger.create({trigger,start,once:true,onEnter:()=>tl.play()})};
+  const ritmo=o.ritmo||.8,start='clamp(top '+(o.margine||'85%')+')',tutte=[],una=(trigger,tl,tempo)=>{tl.timeScale(tempo||ritmo);tutte.push(tl);ScrollTrigger.create({trigger,start,once:true,onEnter:()=>tl.play()})};
   /* solo elementi visibili: chi ha già un ingresso suo (opacità 0 in attesa del suo CSS) resta alla pagina; alla fine gli stili in linea si tolgono */
   const $$=(s,r=document)=>[...r.querySelectorAll(s)].filter(n=>getComputedStyle(n).opacity!=='0'),via='opacity,transform,clipPath';
-  FQ.anima={viewBox:(svg,v)=>gsap.to(svg,{attr:{viewBox:v.join(' ')},duration:.8,ease:'power2.inOut',overwrite:true})};
+  FQ.anima={viewBox:(svg,v)=>gsap.to(svg,{attr:{viewBox:v.join(' ')},duration:.8/ritmo,ease:'power2.inOut',overwrite:true})};
 
   /* apertura */
   const intro=document.querySelector('.intro');
-  if(intro&&o.apertura!==false){const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  if(intro&&o.apertura!==false){const tl=gsap.timeline({defaults:{ease:'power3.out'}}).timeScale(ritmo);
    const m=intro.querySelector('.marchio'),h=intro.querySelector('h1 span, h1'),il=intro.querySelector('.illustrazione');
    if(m)tl.from(m,{scale:1.25,rotate:-6,opacity:0,duration:.45,ease:'back.out(2.2)',clearProps:via});
    if(h&&getComputedStyle(h).opacity!=='0')tl.from(h,{clipPath:'inset(0 100% 0 0)',duration:.55,clearProps:via},'-=.1');
@@ -56,7 +57,7 @@
    tl.from($$('.kick, .lede, .tono',c),{y:16,opacity:0,duration:.4,stagger:.08,clearProps:via},'-=.2');if(tl.duration())una(c,tl)});
 
   /* il bordo del capitolo batte a tempo (variabile --fq-battito, letta da storia.css solo con .fq-anima) */
-  if(o.battito>0)$$('.storia .ch').forEach(s=>{const tl=gsap.timeline({paused:true}).fromTo(s,{'--fq-battito':1},{'--fq-battito':0,duration:60/o.battito,ease:'power2.out',repeat:3});una(s,tl)});
+  if(o.battito>0)$$('.storia .ch').forEach(s=>{const tl=gsap.timeline({paused:true}).fromTo(s,{'--fq-battito':1},{'--fq-battito':0,duration:60/o.battito,ease:'power2.out',repeat:3});una(s,tl,1)});
 
   /* grafici */
   if(o.grafici!==false)$$('.cf svg').forEach(svg=>{if(svg.closest('.scrolly')||svg.id==='scMap'||svg.querySelector('.an'))return;
