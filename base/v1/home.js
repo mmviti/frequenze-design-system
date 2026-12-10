@@ -88,10 +88,10 @@ FQ.home=function(el,o={}){
  const col=g=>tema==='caldo'?g.caldo:g.freddo;
 
  function spettro(){const Wd=sp.clientWidth,H=sp.clientHeight;if(!Wd)return;const bw=Wd/NY,u=H/4.4;let s='';
-  for(let y=Y0;y<Y0+NY;y++){const x=(y-Y0)*bw,on=L.filter(g=>y>=g.a&&y<=g.b),sel=y>=cur&&y<cur+10;let h=0;s+=`<g class="col" style="animation-delay:${(-(y*0.37)%2.4).toFixed(2)}s">`;
+  for(let y=Y0;y<Y0+NY;y++){const x=(y-Y0)*bw,on=L.filter(g=>y>=g.a&&y<=g.b),sel=y>=cur&&y<cur+10;let h=0;s+=`<g class="col">`;
    if(sel)s+=`<rect x="${x}" y="0" width="${bw+.5}" height="${H}" fill="${cv('--ink')}" opacity=".05"/>`;
    if(!on.length)s+=`<rect x="${x+1}" y="${H-3}" width="${Math.max(1,bw-2)}" height="3" fill="${cv('--h')}"/>`;
-   on.forEach(g=>{s+=`<rect class="sb" x="${x+1}" y="${H-h-u+2}" width="${Math.max(1,bw-2)}" height="${u-2}" fill="${col(g)}" opacity="${sel?1:.5}"><title>${y} · ${esc(g.nome)}</title></rect>`;h+=u});s+='</g>'}
+   on.forEach(g=>{s+=`<rect class="sb" x="${x+1}" y="${H-h-u+2}" width="${Math.max(1,bw-2)}" height="${u-2}" fill="${col(g)}" opacity="${sel?.75:.375}"><title>${y} · ${esc(g.nome)}</title></rect>`;h+=u});s+='</g>'}
   sp.innerHTML=s}
  function mappa(){const by={};const add=(g,live)=>g.ats.forEach(a=>{if(PP[a])(by[a]=by[a]||[]).push([g,live])});
   L.filter(g=>inD(g,cur)).forEach(g=>add(g,1));W.filter(g=>inD(g,cur)).forEach(g=>add(g,0));
