@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" role="img" aria-labelledby="t">
+<title id="t">NYHC</title>
+<!-- Frequenze · marchio NYHC della storia del New York hardcore. Wordmark originale a blocchi disegnato per Frequenze
+     (licenza del design system), ispirato ai volantini fotocopiati della scena: non è il logo di una band o di un'etichetta.
+     Lettere crema con ombra rossa sfalsata e contorno nero, due X del straight edge ai lati, bordi sporcati come una fotocopia. -->
+<defs>
+ <filter id="xerox" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" result="m"/>
+  <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -16 11.4" result="buchi"/>
+  <feComposite in="d" in2="buchi" operator="in"/>
+ </filter>
+ <g id="l">
+  <path id="N" d="M0 140V0H34L66 78V0H100V140H66L34 62V140Z"/>
+  <path id="Y" d="M0 0H36L50 42L64 0H100L67 80V140H33V80Z"/>
+  <path id="H" d="M0 0H34V52H66V0H100V140H66V88H34V140H0Z"/>
+  <path id="C" d="M0 0H100V38H36V102H100V140H0Z"/>
+ </g>
+ <path id="X" d="M0 12L12 0L40 28L68 0L80 12L52 40L80 68L68 80L40 52L12 80L0 68L28 40Z"/>
+</defs>
+<g filter="url(#xerox)">
+ <g transform="translate(320 105) skewX(-9) translate(-212 -70)">
+  <g fill="#ff3b2f" transform="translate(12 12)"><use href="#N"/><use href="#Y" x="108"/><use href="#H" x="216"/><use href="#C" x="324"/></g>
+  <g fill="#f2efe6" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="miter" paint-order="stroke"><use href="#N"/><use href="#Y" x="108"/><use href="#H" x="216"/><use href="#C" x="324"/></g>
+  <rect x="0" y="152" width="432" height="10" fill="#f2efe6" stroke="#0d0d0d" stroke-width="4" paint-order="stroke"/>
+ </g>
+ <use href="#X" x="14" y="62" fill="#ff3b2f" stroke="#0d0d0d" stroke-width="5" paint-order="stroke"/>
+ <use href="#X" x="546" y="62" fill="#ff3b2f" stroke="#0d0d0d" stroke-width="5" paint-order="stroke"/>
+</g>
+</svg>
