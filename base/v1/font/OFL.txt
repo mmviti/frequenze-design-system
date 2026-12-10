@@ -4,7 +4,7 @@ Copyright 2020 The Grenze Project Authors (https://github.com/Omnibus-Type/Grenz
 Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
 Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont)
-Copyright 2016 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)
+Copyright (c) 2011 Pablo Impallari (www.impallari.com), with Reserved Font Name New Rocker
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

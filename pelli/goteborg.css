@@ -1,5 +1,5 @@
 /* Frequenze · stile «Göteborg» (Due chitarre a nord). Generato da strumenti/genera.py: non modificare a mano. */
 @import url('../base/v1/font/goteborg.css');
-[data-pelle="goteborg"]{--paper:#0c1418;--surface:#132027;--ink:#e7ecea;--grey:#93a6ab;--hair:#22343c;--spot:#f08a3c;--on-spot:#0c1418;--series-1:#e8603c;--series-2:#f2b84b;--series-3:#6fb7d6;--series-4:#b8c4c6;--series-5:#9d93d6;--fq-title:'Saira Condensed','Arial Narrow', 'Roboto Condensed', sans-serif;--fq-text:'Source Serif 4',Georgia, serif}
-[data-pelle="goteborg"]{--cornice:#081014;--cornice-ink:#e7ecea;--cornice-grey:#a9b9bd;--cornice-muted:#61757b;--cornice-line:#2f444d;--cornice-hair:#1f3038;--cornice-spot:#f08a3c;--cornice-on:#15232a}
-[data-pelle="goteborg"] .chiaro,[data-pelle="goteborg"].chiaro{--paper:#e8ecea;--surface:#f7f9f8;--ink:#10191d;--grey:#4d5c61;--hair:#c4cfd0;--spot:#b4521e;--on-spot:#f7f9f8;--series-1:#b0401f;--series-2:#8a5a00;--series-3:#1f6f93;--series-4:#4f5d62;--series-5:#5c4f9e}
+[data-pelle="goteborg"]{--paper:#0a0d10;--surface:#12181d;--ink:#e6ebee;--grey:#8fa1ad;--hair:#26313a;--spot:#ff6a1a;--on-spot:#0a0d10;--series-1:#ff4d3d;--series-2:#ffb03a;--series-3:#5fb4e6;--series-4:#c3ced6;--series-5:#a596e6;--fq-title:'New Rocker',Georgia, serif;--fq-text:'Source Serif 4',Georgia, serif}
+[data-pelle="goteborg"]{--cornice:#06080a;--cornice-ink:#e6ebee;--cornice-grey:#a7b6c0;--cornice-muted:#5f707b;--cornice-line:#2c3842;--cornice-hair:#1c252c;--cornice-spot:#ff6a1a;--cornice-on:#141b20}
+[data-pelle="goteborg"] .chiaro,[data-pelle="goteborg"].chiaro{--paper:#e3e8eb;--surface:#f5f7f8;--ink:#0d1216;--grey:#4b5a64;--hair:#c2ccd2;--spot:#c2410c;--on-spot:#f5f7f8;--series-1:#b0301f;--series-2:#8a5a00;--series-3:#1f6f93;--series-4:#4f5d62;--series-5:#5c4f9e}
