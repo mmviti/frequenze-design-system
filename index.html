@@ -6,6 +6,10 @@
 <title>Frequenze · design</title>
 <meta name="claude:search" content="Documentazione del design system di Frequenze, un atlante di generi musicali raccontati con i dati. Si sfogliano token di colore, tipografia e spazi, componenti vivi come cornice dei grafici, chip, tooltip e scaletta, e gli stili dei generi da provare con un selettore. Pagina lunga con indice laterale scuro e carta crema, in stile guida di stile editoriale.">
 <meta name="description" content="La base comune di Frequenze: token, componenti e stili dei generi musicali raccontati con i dati.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="base/v1/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="base/v1/logo/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="base/v1/logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Big+Shoulders+Display:wght@500;800&family=IBM+Plex+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap">
 <link rel="stylesheet" href="base/v1/frequenze.css">
@@ -166,8 +170,14 @@ body>.fq-foot{margin-left:var(--toc)}
   <tr><td><b>Dimensione minima</b></td><td>Marchio 24 px di altezza, scritta completa 28 px; sotto si usa la favicon.</td></tr>
   <tr><td><b>Non si tocca</b></td><td>Non ruotare, non stirare, non cambiare colori, non aggiungere ombre o aloni. I generi non hanno un logo proprio: la loro identità sta nello stile.</td></tr>
   <tr><td><b>Favicon in ogni pagina</b></td><td>Le storie senza un'icona propria collegano quella comune.</td></tr>
+  <tr><td><b>Favicon per Google</b></td><td>Google non mostra l'icona nei risultati se trova solo l'SVG. Alla radice del sito serve <code>/favicon.ico</code> (16, 32 e 48 px) e la home collega anche un PNG quadrato multiplo di 48 px (<code>favicon-48.png</code>, <code>favicon-96.png</code>, <code>favicon-192.png</code>). <code>apple-touch-icon.png</code> (180 px) serve a iPhone e iPad. Sono tutti ricavati da <code>favicon.svg</code>: se cambia il disegno, si rigenerano.</td></tr>
  </table>
- <details><summary>Codice</summary><pre>&lt;link rel="icon" href="../comune/logo/favicon.svg" type="image/svg+xml"&gt;
+ <details><summary>Codice</summary><pre>&lt;!-- in ogni pagina --&gt;
+&lt;link rel="icon" href="../comune/logo/favicon.svg" type="image/svg+xml"&gt;
+&lt;!-- in più nella home, con favicon.ico alla radice del sito --&gt;
+&lt;link rel="icon" href="/favicon.ico" sizes="48x48"&gt;
+&lt;link rel="icon" href="comune/logo/favicon-96.png" type="image/png" sizes="96x96"&gt;
+&lt;link rel="apple-touch-icon" href="comune/logo/apple-touch-icon.png"&gt;
 &lt;h1&gt;&lt;img class="logo" src="comune/logo/frequenze-logo-negativo.svg" alt="Frequenze"&gt;&lt;/h1&gt;</pre></details>
  <p class="dida">File in <code>base/v1/logo/</code> (nel sito: <code>/comune/logo/</code>).</p>
 </section>
