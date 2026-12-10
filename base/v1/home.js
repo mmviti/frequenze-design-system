@@ -65,6 +65,7 @@ FQ.home=function(el,o={}){
 <section class="hero" data-vista="mappa" aria-label="Atlante">
  <div class="stage">
   <svg class="lay mp" viewBox="0 40 1000 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mappa del mondo con le città dove nascono i generi del decennio"><path class="land" d="${FQ.home.terre||''}"/><g class="pins"></g></svg>
+  <div class="zoom" role="group" aria-label="Zoom della mappa"><button type="button" data-z="1" aria-label="Ingrandisci la mappa">+</button><button type="button" data-z="-1" aria-label="Riduci la mappa">−</button><button type="button" data-z="0" aria-label="Torna alla mappa intera">↺</button></div>
   <svg class="lay tl" role="img" aria-label="Linea temporale delle storie online"></svg>
   <div class="lay gb"></div>
  </div>
@@ -97,7 +98,7 @@ FQ.home=function(el,o={}){
   L.filter(g=>inD(g,cur)).forEach(g=>add(g,1));W.filter(g=>inD(g,cur)).forEach(g=>add(g,0));
   q('.pins').innerHTML=Object.entries(by).map(([a,l])=>{const[x,y]=PP[a],f=OFF[a]||[10,4,'start'],v=l.find(e=>e[1]),nm=l.map(e=>e[0].nome).join(' · ');
    const segno=v?`<circle r="10" fill="none" stroke="${col(v[0])}" stroke-width="1.2" opacity=".55"/><circle r="5.5" fill="${col(v[0])}"/>`:`<circle r="4.5" fill="none" stroke="${cv('--g')}" stroke-width="1.5"/>`;
-   const g=`<g transform="translate(${x} ${y})"><g class="pk">${segno}</g><text x="${f[0]}" y="${f[1]}" text-anchor="${f[2]}">${esc(nm.length>26?l.length+' generi':nm)}</text></g>`;
+   const g=`<g data-at="${x} ${y}" transform="translate(${x} ${y}) scale(${zk**-.8})"><g class="pk">${segno}</g><text x="${f[0]}" y="${f[1]}" text-anchor="${f[2]}">${esc(nm.length>26?l.length+' generi':nm)}</text></g>`;
    return v?`<a class="pin" href="${esc(v[0].url)}" aria-label="${esc(nm)}: leggi «${esc(v[0].titolo)}»">${g}</a>`:`<g class="pin" role="img" aria-label="${esc(nm)}: in arrivo">${g}</g>`}).join('');
   if(window.gsap)gsap.from(el.querySelectorAll('.pins .pk'),{scale:0,transformOrigin:'50% 50%',duration:.6,ease:'back.out(3)',stagger:.06})}
  function globo(){if(!GL)return;const by={};const add=(g,live)=>g.ats.forEach(a=>{if(LL[a])(by[a]=by[a]||[]).push([g,live])});L.forEach(g=>add(g,1));W.forEach(g=>add(g,0));const on=[];
@@ -113,7 +114,26 @@ FQ.home=function(el,o={}){
  function allinea(){if(vista!=='mappa'||innerWidth<700){copy.style.marginTop='';return}
   copy.style.marginTop='0px';const r=mp.querySelector('.land').getBoundingClientRect(),c=copy.getBoundingClientRect();
   copy.style.marginTop=((r.top+r.bottom)/2-(c.top+c.bottom)/2)+'px'}
- const adatta=()=>{mp.setAttribute('viewBox',innerWidth<700?'120 85 500 330':'-330 40 1350 470');allinea();linea()};
+ const adatta=()=>{vb0=(innerWidth<700?'120 85 500 330':'-330 40 1350 470').split(' ').map(Number);vedi();allinea();linea()};
+ /* zoom della mappa: + − ↺, doppio clic, Ctrl + rotella o pizzico del trackpad, pizzico sul telefono; da ingrandita si trascina.
+    La rotella senza Ctrl resta allo scorrimento della pagina. I segni delle città crescono meno della mappa. */
+ let vb0=[0,40,1000,440],zk=1,zc=null,mosso=0,d0=0;const pp=new Map();
+ function vedi(){const[x,y,w,h]=vb0,W2=w/zk,H2=h/zk;if(!zc||zk===1)zc=[x+w/2,y+h/2];
+  zc=[Math.max(x+W2/2,Math.min(x+w-W2/2,zc[0])),Math.max(y+H2/2,Math.min(y+h-H2/2,zc[1]))];
+  mp.setAttribute('viewBox',`${zc[0]-W2/2} ${zc[1]-H2/2} ${W2} ${H2}`);mp.classList.toggle('zoomato',zk>1);mp.querySelector('.land').style.strokeWidth=3*zk**-.5;
+  mp.querySelectorAll('.pins [data-at]').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.at}) scale(${zk**-.8})`));
+  el.querySelector('.zoom [data-z="1"]').disabled=zk>=8;el.querySelector('.zoom [data-z="-1"]').disabled=el.querySelector('.zoom [data-z="0"]').disabled=zk===1}
+ function zooma(f,px,py){const nk=Math.max(1,Math.min(8,zk*f));if(nk===zk)return;const r=mp.getBoundingClientRect();if(px==null){px=r.left+r.width/2;py=r.top+r.height/2}
+  const m=mp.getScreenCTM().inverse(),p=[m.a*px+m.c*py+m.e,m.b*px+m.d*py+m.f];zc=[p[0]+(zc[0]-p[0])*zk/nk,p[1]+(zc[1]-p[1])*zk/nk];zk=nk;vedi()}
+ el.querySelector('.zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const z=+b.dataset.z;if(z>0&&zk===1){const c=[...mp.querySelectorAll('a.pin [data-at]')].map(g=>g.dataset.at.split(' ').map(Number)),k=mp.getScreenCTM().a*2,r=mp.getBoundingClientRect(),cr=copy.getBoundingClientRect(),sx=innerWidth<700?0:((Math.max(cr.right,r.left)+r.right)/2-(r.left+r.right)/2)/k;if(c.length)zc=[c.reduce((a,v)=>a+v[0],0)/c.length-sx,c.reduce((a,v)=>a+v[1],0)/c.length];zk=2;vedi()}else if(z)zooma(z>0?2:.5);else{zk=1;vedi()}});
+ mp.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zooma(Math.exp(-e.deltaY*.01),e.clientX,e.clientY)},{passive:false});
+ mp.addEventListener('dblclick',e=>{e.preventDefault();zooma(2,e.clientX,e.clientY)});
+ mp.addEventListener('pointerdown',e=>{pp.set(e.pointerId,[e.clientX,e.clientY]);mosso=0;if(pp.size===2){const[a,b]=[...pp.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ mp.addEventListener('pointermove',e=>{const v=pp.get(e.pointerId);if(!v)return;const dx=e.clientX-v[0],dy=e.clientY-v[1];pp.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pp.size===2){const[a,b]=[...pp.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d0)zooma(d/d0,(a[0]+b[0])/2,(a[1]+b[1])/2);d0=d;mosso=99}
+  else if(zk>1){const k=mp.getScreenCTM().a;zc=[zc[0]-dx/k,zc[1]-dy/k];mosso+=Math.abs(dx)+Math.abs(dy);vedi()}});
+ ['pointerup','pointercancel','pointerleave'].forEach(t=>mp.addEventListener(t,e=>{pp.delete(e.pointerId);d0=0}));
+ mp.addEventListener('click',e=>{if(mosso>4){e.preventDefault();e.stopPropagation()}},true);
  /* regia: cambia la disposizione dell'apertura e anima il passaggio (FLIP) */
  function disponi(v,silenzio){if(v===vista)return;const r0=copy.getBoundingClientRect();vista=v;hero.dataset.vista=v;allinea();
   el.querySelectorAll('.vie button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
