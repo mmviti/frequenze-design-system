@@ -1,0 +1,143 @@
+/* Frequenze · base comune v1 · home dell'atlante (FQ.home, home.js)
+   Apertura con la mappa a tutta pagina e il claim in sovrimpressione; con Linea temporale e Mappamondo la pagina
+   si divide a metà (titolo a sinistra, vista a destra) e il passaggio è animato dalla «regia» di home.js.
+   Sotto: spettro dei generi per anno con la manopola dei decenni, banda del decennio colorata dal genere più
+   forte con i glifi e l'anteprima della storia, griglia «in onda», palinsesto, metodo.
+   Tema: <html data-fq-tema="freddo|caldo"> (lo imposta FQ.home e lo ricorda). Il caldo è la palette storica della
+   serie (notte #0f0e0c, crema, ambra, colori dei generi); il freddo è notte blu e ghiaccio.
+   Tutti i selettori sono dentro .fqh, il contenitore che FQ.home riempie. Documentazione: https://design.frequenze.net/home.html */
+
+:root[data-fq-tema]{--n:#0a0f16;--ink:#e4edf5;--g:#8b9bb0;--h:#1d2836;--amb:#7fdcff;--on:#07101a;--on2:#10263a;--s1:#0e1520;--s2:#111a26;--land:#8fb4d8;--gs:#0e1724;--gg:#4f6a88;--empty:#24344a;
+ --cornice:var(--n);--cornice-ink:var(--ink);--cornice-grey:var(--g);--cornice-muted:var(--g);--cornice-line:var(--h);--cornice-hair:var(--h);--cornice-spot:var(--amb);scroll-padding-top:90px;background:var(--n)}
+:root[data-fq-tema=caldo]{--n:#0f0e0c;--ink:#efe6d2;--g:#a59d8c;--h:#2b2822;--amb:#ffb347;--on:#110d0c;--on2:#2a1510;--s1:#16140f;--s2:#1a1815;--land:#b9a88a;--gs:#171512;--gg:#6f6656;--empty:#3a362f}
+:root[data-fq-tema] body{margin:0;background:var(--n);color:var(--ink);transition:background-color .5s,color .5s}
+
+.fqh{color:var(--ink);font:17px/1.55 Fraunces,Georgia,serif;overflow-x:clip}
+.fqh *{box-sizing:border-box;min-width:0}
+.fqh a{color:inherit}
+.fqh .in{max-width:1240px;margin:0 auto}
+.fqh .band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.fqh h1,.fqh h2,.fqh h3{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+.fqh h2{font-size:clamp(34px,4.4vw,56px)}
+.fqh .m{font:400 13px/1.5 'IBM Plex Mono',monospace;color:var(--g)}
+.fqh .dec,.fqh .s,.fqh .g,.fqh .knob button,.fqh .vie button{transition:background-color .5s,color .5s,border-color .5s}
+
+/* testata fissa */
+.fqh header{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--n) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,background-color .5s}
+.fqh header.su{border-color:var(--h)}
+.fqh header .logo{width:clamp(170px,20vw,250px);display:block;transition:width .3s}
+.fqh header.su .logo{width:clamp(130px,13vw,170px)}
+.fqh nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;font:600 13px 'IBM Plex Mono',monospace}
+.fqh nav a{text-decoration:none;padding:12px 0;border-bottom:1px solid transparent}
+.fqh nav a:hover,.fqh nav a:focus-visible{border-color:var(--amb);outline:0}
+.fqh .tema{appearance:none;display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--h);border-radius:99px;color:var(--ink);font:600 12px 'IBM Plex Mono',monospace;padding:0 6px 0 12px;min-height:40px;cursor:pointer}
+.fqh .tema i{position:relative;width:38px;height:22px;border-radius:99px;background:var(--h)}
+.fqh .tema i::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--amb);transition:transform .3s}
+.fqh .tema[aria-pressed=true] i::after{transform:translateX(16px)}
+.fqh .tema:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+
+/* apertura */
+.fqh .hero{position:relative;min-height:min(76vh,700px);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:0 max(5vw,16px)}
+.fqh .hero[data-vista=mappa]{min-height:calc(100vw*470/1350)}
+.fqh .stage{position:absolute;inset:0}
+.fqh .lay{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s}
+.fqh .tl,.fqh .gb{opacity:0;pointer-events:none}
+.fqh .hero[data-vista=linea] .mp,.fqh .hero[data-vista=globo] .mp{opacity:0;pointer-events:none}
+.fqh .hero[data-vista=linea] .tl,.fqh .hero[data-vista=globo] .gb{opacity:1;pointer-events:auto}
+.fqh .gb{left:50%;right:max(5vw,16px);top:clamp(24px,4vw,56px);bottom:clamp(24px,4vw,56px);width:auto;height:auto;--fq-globo-aria:28px;--surface:var(--gs);--grey:var(--gg);--hair:var(--h);--spot:var(--amb);--paper:var(--n)}
+.fqh .stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 38% 60% at 4% 55%,var(--n) 30%,color-mix(in srgb,var(--n) 80%,transparent) 55%,transparent 100%);transition:opacity .5s}
+.fqh .hero[data-vista=globo] .stage::after{opacity:0}
+.fqh .hero[data-vista=linea] .stage::after{background:linear-gradient(90deg,var(--n) 34%,transparent 52%)}
+.fqh .copy{position:relative;z-index:2;max-width:min(440px,32vw);padding:clamp(28px,4vw,56px) 0;pointer-events:none}
+.fqh .hero[data-vista=mappa] .copy{padding:16px 0}
+.fqh .copy .vie,.fqh .copy a{pointer-events:auto}
+.fqh .hero[data-vista=globo],.fqh .hero[data-vista=linea]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fqh .hero[data-vista=globo] .copy,.fqh .hero[data-vista=linea] .copy{max-width:none;padding-right:clamp(16px,3vw,48px)}
+.fqh .tesi{font:900 clamp(32px,3.8vw,56px)/.95 'Big Shoulders Display',sans-serif;margin:0 0 12px;max-width:16ch;text-wrap:balance}
+.fqh .hero[data-vista=mappa] .tesi{font-size:clamp(30px,3vw,44px)}
+.fqh .tesi em{font:italic 400 .55em/1 Fraunces,serif;color:var(--amb)}
+.fqh .sub{max-width:52ch;font-size:19px;margin:0}
+.fqh .hero[data-vista=mappa] .sub{font-size:17px}
+.fqh .vie{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fqh .vie button{appearance:none;background:none;color:var(--ink);font:600 12px 'IBM Plex Mono',monospace;border:1px solid var(--h);border-radius:99px;padding:0 14px;min-height:40px;cursor:pointer}
+.fqh .vie button[aria-pressed=true]{background:var(--amb);color:var(--on);border-color:var(--amb)}
+.fqh .vie button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.fqh .mp{display:block}
+.fqh .mp .land{fill:none;stroke:var(--land);stroke-opacity:.3;stroke-width:3;stroke-linecap:round}
+.fqh .mp text{font:600 10px 'IBM Plex Mono',monospace;fill:var(--ink)}
+.fqh .mp .pin{cursor:pointer}
+.fqh .mp .pin:focus-visible circle{stroke-width:3}
+
+/* spettro e manopola */
+.fqh .fig{position:relative;height:clamp(85px,12vw,140px)}
+.fqh .fig>svg{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.fqh .knob{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid var(--h)}
+.fqh .knob button{appearance:none;background:none;border:0;color:var(--g);font:800 clamp(18px,2.4vw,30px)/1 'Big Shoulders Display',sans-serif;padding:12px 0 14px;min-height:48px;cursor:pointer;position:relative}
+.fqh .knob button[aria-pressed=true]{color:var(--ink)}
+.fqh .knob button[aria-pressed=true]::before{content:'';position:absolute;left:50%;top:-1px;width:44px;height:3px;margin-left:-22px;background:var(--amb)}
+.fqh .knob button:focus-visible{outline:1px solid var(--amb);outline-offset:-4px}
+.fqh .knob small{display:block;font:400 11px 'IBM Plex Mono',monospace;margin-top:4px;color:var(--g)}
+
+/* banda del decennio */
+.fqh .dec{color:var(--on)}
+.fqh .dec .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.fqh .dec .in.gw2{display:block;margin-top:clamp(28px,4vw,48px)}
+.fqh .dec .m{color:var(--on2)}.fqh .dec .gw{color:var(--on);margin-top:14px}
+.fqh .num{font:900 clamp(120px,20vw,280px)/.78 'Big Shoulders Display',sans-serif;letter-spacing:-.02em;margin:0}
+.fqh .dh{align-self:end;min-height:200px;display:flex;align-items:flex-end}
+.fqh .dh .dt{font-size:clamp(19px,2vw,24px);max-width:30ch;margin:0}
+.fqh .dh .tt{font:800 clamp(30px,3.2vw,44px)/1 'Big Shoulders Display',sans-serif;margin:6px 0 10px}
+.fqh .dh .ti{font-size:17px;max-width:46ch;margin:0 0 16px}
+.fqh .cta{display:inline-flex;align-items:center;gap:10px;background:var(--on);color:var(--ink);text-decoration:none;font:600 13px 'IBM Plex Mono',monospace;padding:0 18px;min-height:44px;border-radius:99px}
+.fqh .cta:hover,.fqh .cta:focus-visible{background:var(--ink);color:var(--on);outline:0}
+.fqh .cta span{transition:transform .2s}.fqh .cta:hover span{transform:translateX(4px)}
+.fqh .gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.fqh .g{background:var(--on);color:var(--ink);border-radius:4px;padding:12px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:200px;transition:transform .2s,background-color .5s}
+.fqh .g svg{width:100%;max-width:120px;aspect-ratio:1;align-self:center}
+.fqh .g b{font:800 20px/1.05 'Big Shoulders Display',sans-serif}
+.fqh .g span{font:400 12px/1.4 'IBM Plex Mono',monospace;color:var(--g)}
+.fqh .g:hover,.fqh .g:focus-visible{outline:2px solid var(--on);outline-offset:2px;transform:translateY(-4px)}
+
+/* in onda */
+.fqh .onda{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--h);border:1px solid var(--h);margin-top:26px}
+.fqh .s{background:var(--n);padding:18px;text-decoration:none;display:grid;grid-template-rows:auto 1fr auto;gap:10px;min-height:300px;position:relative}
+.fqh .s svg{width:min(150px,70%);aspect-ratio:1;justify-self:center;align-self:center}
+.fqh .s i{font:italic 400 24px/1.1 Fraunces,serif}
+.fqh .s:hover,.fqh .s:focus-visible{background:var(--s2);outline:0}
+.fqh .s:hover::after,.fqh .s:focus-visible::after{content:'';position:absolute;inset:0;box-shadow:inset 0 -4px 0 var(--c)}
+.fqh .s.big{grid-column:span 2;grid-row:span 2;background:var(--c);color:var(--on)}
+.fqh .s.big i{font-size:clamp(34px,4vw,54px)}.fqh .s.big .m{color:var(--on2)}.fqh .s.big svg{width:min(320px,80%)}
+.fqh .s.pal{grid-column:span 2}
+.fqh .s.pal b{font:900 clamp(40px,5vw,72px)/.9 'Big Shoulders Display',sans-serif;align-self:center}
+
+/* palinsesto */
+.fqh .pt{width:100%;border-collapse:collapse;margin-top:24px;font:400 14px/1.4 'IBM Plex Mono',monospace}
+.fqh .pt th{text-align:left;color:var(--g);font-weight:400;padding:8px 10px 8px 0;border-bottom:1px solid var(--h)}
+.fqh .pt td{padding:12px 10px 12px 0;border-bottom:1px solid var(--h);vertical-align:baseline}
+.fqh .pt td:first-child{white-space:nowrap;font-weight:600}
+.fqh .pt td.gn{font:800 20px/1.1 'Big Shoulders Display',sans-serif}
+.fqh .st{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.fqh .st::before{content:'';width:9px;height:9px;border-radius:50%;border:1px solid var(--g)}
+.fqh .st.wip::before{background:var(--amb);border-color:var(--amb);animation:fqh-bl 1.6s ease-in-out infinite alternate}
+@keyframes fqh-bl{to{opacity:.25}}
+
+/* metodo */
+.fqh .metodo{background:var(--s1)}
+.fqh .met{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:26px}
+.fqh .met b{display:block;font:900 clamp(32px,3.6vw,48px)/1 'Big Shoulders Display',sans-serif;color:var(--amb);margin-bottom:6px}
+.fqh .met p{margin:0;font-size:16px}
+
+@media(max-width:980px){.fqh .onda{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.fqh .dec .in{grid-template-columns:minmax(0,1fr)}.fqh .met{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .fqh header{gap:6px;padding:10px max(5vw,16px)}.fqh header nav{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:18px;scrollbar-width:none}.fqh header nav>*{flex:none}.fqh header.su .logo{width:110px}
+ .fqh .hero,.fqh .hero[data-vista]{display:block;min-height:0;padding-top:0}
+ .fqh .stage{position:relative;height:72vw;margin:0 calc(-1*max(5vw,16px))}.fqh .hero[data-vista=globo] .stage{height:100vw}
+ .fqh .gb{left:0;right:0;top:0;bottom:0}.fqh .stage::after{display:none}
+ .fqh .copy,.fqh .hero[data-vista] .copy{max-width:none;padding:18px 0 28px}
+ .fqh .mp text{display:none}
+ .fqh .dh{min-height:0}
+}
+@media(max-width:600px){.fqh .pt .ct{display:none}}
+@media(max-width:560px){.fqh .s.big{grid-row:auto}}
+@media (prefers-reduced-motion:reduce){.fqh *,:root[data-fq-tema] body{animation:none!important;transition:none!important}}
