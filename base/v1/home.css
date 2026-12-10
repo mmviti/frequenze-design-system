@@ -74,6 +74,12 @@
 
 /* banda del decennio */
 .fqh .dec{color:var(--on)}
+/* banda con righe: righe oblique sottili, tono su tono (il colore della banda --banda schiarito di --righe-forza) che scorrono piano (solo transform, nessuno script); ferme fuori schermo e con «riduci movimento» */
+.fqh .band.righe{position:relative;overflow:hidden;isolation:isolate}
+.fqh .band.righe::before{content:'';position:absolute;top:0;bottom:0;left:-48px;right:0;z-index:-1;pointer-events:none;
+ background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--banda,currentColor),#fff var(--righe-forza,9%)) 0 2px,transparent 2px 16.97px);animation:fqh-righe 2.4s linear infinite;will-change:transform}
+.fqh .band.righe.ferma::before{animation-play-state:paused}
+@keyframes fqh-righe{to{transform:translateX(24px)}}
 .fqh .dec .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
 .fqh .dec .in.gw2{display:block;margin-top:clamp(28px,4vw,48px)}
 .fqh .dec .m{color:var(--on2)}.fqh .dec .gw{color:var(--on);margin-top:14px}
