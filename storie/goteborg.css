@@ -1,0 +1,57 @@
+/* Frequenze · stile della storia del death metal melodico di Göteborg (Due chitarre a nord, 1989–2006).
+   Si carica dopo base/v1/frequenze.css, pelli/goteborg.css e base/v1/storia.css (la matrice comune), con
+   <body class="fq storia" data-pelle="goteborg">. Qui c'è solo il carattere del genere: la struttura è della matrice.
+   VOICE: precisa, fredda, senza epica da vichinghi. Fatti con date, luoghi e fonti; le perdite senza enfasi.
+   IDEA: il porto di Göteborg di notte. Mare verde-blu, nebbia per i capitoli chiari, una sola luce arancio al sodio.
+   Il segno del genere sono le due chitarre gemelle: due linee d'onda parallele, una a una terza dall'altra,
+   aprono ogni capitolo; due tratti paralleli precedono le tracce e sostituiscono il pallino negli elenchi.
+   TYPE: titoli Saira Condensed in maiuscolo e spaziati, testo Source Serif 4, dati IBM Plex Mono (filo comune di Frequenze). */
+[data-pelle="goteborg"]{color-scheme:dark}
+[data-pelle="goteborg"] .chiaro{color-scheme:light}
+/* protagonisti: uguali in tutti i grafici, seguono la serie (sul chiaro la serie si scurisce) */
+[data-pelle="goteborg"],[data-pelle="goteborg"] .chiaro{
+ --at-the-gates:var(--series-1);--in-flames:var(--series-2);--dark-tranquillity:var(--series-3);--the-haunted:var(--series-4);--ceremonial-oath:var(--series-5);--other:#6d8188;
+ /* la matrice: due onde in armonia come bordo, nebbia a righe sottili, titoli in maiuscolo */
+ --storia-filo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M0 7C12 1 24 1 36 7S60 13 72 7 84 1 96 7'/%3E%3Cpath d='M0 15C12 9 24 9 36 15S60 21 72 15 84 9 96 15' opacity='.6'/%3E%3C/g%3E%3C/svg%3E");
+ --storia-filo-h:20px;--storia-titolo-maiuscolo:uppercase;
+ --storia-grana:repeating-linear-gradient(0deg,rgba(231,236,234,.022) 0 1px,transparent 1px 5px);
+ --storia-intro:radial-gradient(ellipse at 78% 92%,rgba(240,138,60,.22) 0%,transparent 42%),linear-gradient(180deg,#0a1216 0%,#0c1418 55%,#10232a 100%)}
+[data-pelle="goteborg"] .chiaro{--other:#8a9a9e}
+html:has(body[data-pelle="goteborg"]){background:#0c1418}
+[data-pelle="goteborg"] :is(h1,h2,h3){letter-spacing:.05em;font-weight:600}
+/* scaletta */
+[data-pelle="goteborg"] .nav b{font:600 22px/1.05 var(--fq-title);text-transform:uppercase;letter-spacing:.08em;color:var(--spot)}
+[data-pelle="goteborg"] .nav a.t.on{box-shadow:inset 3px 0 0 var(--spot),inset 7px 0 0 var(--cornice,#081014),inset 9px 0 0 var(--spot)}
+/* apertura: titolo su due righe spaziate, illustrazione del porto */
+[data-pelle="goteborg"] .intro h1{font-size:clamp(54px,8.6vw,132px);line-height:.98;letter-spacing:.04em;margin:0 0 22px}
+[data-pelle="goteborg"] .intro h1 em{display:block;font-style:normal;color:var(--spot)}
+[data-pelle="goteborg"] .illustrazione{border:0;outline:1px solid var(--hair);outline-offset:8px}
+[data-pelle="goteborg"] .kpi{border-top:0;padding-top:12px;background:linear-gradient(var(--spot),var(--spot)) 0 0/100% 2px no-repeat,linear-gradient(var(--spot),var(--spot)) 0 5px/60% 2px no-repeat}
+[data-pelle="goteborg"] .kpi b{font-family:var(--fq-title);font-weight:600;letter-spacing:.03em}
+/* capitoli: due tratti paralleli davanti alla traccia, titolo con una seconda riga sfasata */
+[data-pelle="goteborg"] .ch::before{opacity:.85}
+[data-pelle="goteborg"] .tk::before{content:'';display:inline-block;width:26px;height:4px;margin:0 10px 3px 0;vertical-align:middle;border-top:2px solid var(--spot);border-bottom:2px solid var(--spot);transform:skewX(-30deg)}
+[data-pelle="goteborg"] .chh h2{font-size:clamp(40px,5.4vw,78px);text-shadow:.06em .06em 0 color-mix(in srgb,var(--spot) 35%,transparent)}
+/* cornice dei grafici: filo doppio in alto, come due corde */
+[data-pelle="goteborg"] .cf{border:1px solid var(--hair);border-top:5px double var(--spot)}
+[data-pelle="goteborg"] .cf h3{text-transform:uppercase;letter-spacing:.05em}
+[data-pelle="goteborg"] .card{border-left:5px double var(--spot)}
+[data-pelle="goteborg"] .chip{border-width:1px;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+[data-pelle="goteborg"] .step>div{border:1px solid var(--hair)}
+[data-pelle="goteborg"] .step.on>div{border-color:var(--spot);box-shadow:inset 5px 0 0 var(--spot),inset 7px 0 0 var(--surface),inset 9px 0 0 var(--spot)}
+/* elenchi: due tratti al posto del pallino */
+[data-pelle="goteborg"] .liste{list-style:none;padding-left:0}
+[data-pelle="goteborg"] .liste li{padding-left:1.8em;position:relative}
+[data-pelle="goteborg"] .liste li::before{content:'';position:absolute;left:0;top:.62em;width:16px;height:4px;border-top:2px solid var(--spot);border-bottom:2px solid var(--spot);transform:skewX(-30deg)}
+/* entrata: due tempi sfasati, come la seconda chitarra che entra una battuta dopo; una volta sola */
+@media (prefers-reduced-motion:no-preference){
+ [data-pelle="goteborg"] .entra{opacity:0;transform:translateX(-14px);transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.7,.2,1)}
+ [data-pelle="goteborg"] .entra.vista{opacity:1;transform:none}
+ [data-pelle="goteborg"] .entra.vista .scr{animation:gbg-seconda .7s .18s both cubic-bezier(.2,.7,.2,1)}
+ @keyframes gbg-seconda{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+}
+@media (max-width:900px){
+ [data-pelle="goteborg"] .illustrazione{outline-offset:4px}
+}
+/* Albero genealogico delle band (base/v1/famiglia.css): titoli spaziati, ombre leggibili sul mare */
+[data-pelle="goteborg"] .fq-famiglia{--fq-famiglia-titolo:var(--fq-title);--fq-famiglia-anni:var(--hair);--fq-famiglia-ombra:var(--cornice);--fq-famiglia-carta:var(--cornice)}
