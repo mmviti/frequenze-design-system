@@ -1,5 +1,8 @@
 /* Frequenze · pagine d'archivio (Fonti, Risorse). Spostato dalle pagine senza modifiche, più le classi che sostituiscono gli attributi style. Il colore del genere arriva da --c (details, .go) e quello del campione da --v (.sw i). */
 :root{--bg:#0f0e0c;--panel:#171512;--cream:#efe6d2;--dim:#8d8574;--amber:#ffb347;--line:#2b2822}
+/* tema freddo dell'atlante (tema.js imposta html[data-fq-tema]); senza attributo resta il caldo */
+:root[data-fq-tema=freddo]{--bg:#0a0f16;--panel:#0e1724;--cream:#e4edf5;--dim:#8b9bb0;--amber:#7fdcff;--line:#1d2836;--cornice:#0a0f16;--cornice-ink:#e4edf5;--cornice-grey:#8b9bb0;--cornice-muted:#8b9bb0;--cornice-line:#1d2836;--cornice-hair:#1d2836;--cornice-spot:#7fdcff;--cornice-on:#111a26}
+:root[data-fq-tema] body{transition:background-color .5s,color .5s}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--cream);font:18px/1.62 'Fraunces',Georgia,serif}
 a{color:var(--cream)}
