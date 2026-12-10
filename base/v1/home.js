@@ -150,7 +150,7 @@ FQ.home=function(el,o={}){
   if(window.gsap)gsap.to(dhv,{opacity:0,y:-8,duration:.15,onComplete:()=>{dhv.innerHTML=h;gsap.fromTo(dhv,{opacity:0,y:12},{opacity:1,y:0,duration:.35,ease:'power3.out'})}});else dhv.innerHTML=h}
  function banda(){const on=L.filter(g=>inD(g,cur)),wt=W.filter(g=>inD(g,cur)),dur=g=>Math.min(g.b,cur+9)-Math.max(g.a,cur);
   dom=on.length?on.reduce((p,g)=>dur(g)>dur(p)?g:p):null;
-  dec.style.background=dom?col(dom):cv('--empty');
+  dec.style.background=dom?col(dom):cv('--empty');dec.style.setProperty('--banda',dec.style.background);
   q('.dm').textContent=`Anni ${cur} · ${on.length} in onda · ${wt.length} in arrivo`;
   q('.num').textContent='’'+String(cur).slice(2);
   shown=-2;mostra(-1);
