@@ -6,8 +6,8 @@
 .fq-cerchi svg{display:block;width:100%;height:auto;overflow:visible}
 .fq-cerchi .c circle{fill-opacity:.14;stroke-width:1.5}
 .fq-cerchi text{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:600;letter-spacing:.06em;fill:#efe6d2;text-anchor:middle;dominant-baseline:central}
-.fq-cerchi .centro{fill:#ffb347}
-.fq-cerchi .onda{fill:none;stroke:#ffb347;stroke-width:1.2;opacity:0}
+.fq-cerchi .centro{fill:var(--amber,#ffb347)}
+.fq-cerchi .onda{fill:none;stroke:var(--amber,#ffb347);stroke-width:1.2;opacity:0}
 @media (prefers-reduced-motion:no-preference){
  .fq-cerchi .c{transform:translate(var(--dx),var(--dy));opacity:0}
  .fq-cerchi .nome,.fq-cerchi .centro{opacity:0}

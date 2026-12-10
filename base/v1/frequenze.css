@@ -109,3 +109,13 @@
 .fq .riproduci[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--spot);box-shadow:inset 0 0 0 2px var(--spot)}
 .fq .riproduci:focus-visible{outline:3px solid var(--spot);outline-offset:2px}
 @media (max-width:900px){.fq .tg,.fq .tg.inv{grid-template-columns:1fr}.fq .tg.inv>.tg-testo{order:0}}
+
+/* ---------- interruttore di tema dell'atlante (tema.js): Freddo / Caldo ---------- */
+.fq-tema-btn{appearance:none;display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line,var(--h,#2b2822));border-radius:99px;color:inherit;font:600 12px 'IBM Plex Mono',ui-monospace,monospace;padding:0 6px 0 12px;min-height:40px;cursor:pointer}
+.fq-tema-btn i{position:relative;width:38px;height:22px;border-radius:99px;background:var(--line,var(--h,#2b2822))}
+.fq-tema-btn i::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--amber,var(--amb,#ffb347));transition:transform .3s}
+.fq-tema-btn[aria-pressed=true] i::after{transform:translateX(16px)}
+.fq-tema-btn:focus-visible{outline:2px solid var(--amber,var(--amb,#ffb347));outline-offset:2px}
+.fq-tema-btn.fisso{position:fixed;top:12px;right:12px;z-index:60;background:var(--bg,#0f0e0c)}
+@media (prefers-reduced-motion:reduce){.fq-tema-btn i::after{transition:none}}
+.top:has(>.fq-tema-btn){flex-wrap:wrap;gap:10px 14px}
