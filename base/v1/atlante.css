@@ -29,6 +29,7 @@
 .fq-globo-p span{position:absolute;left:10px;top:-7px;white-space:nowrap;display:none;padding:2px 4px;background:var(--paper,#0f0e0c)}
 .fq-globo-p.on i{left:-6px;top:-6px;width:12px;height:12px;background:var(--c);opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent),0 0 14px var(--c)}
 .fq-globo-p.on span{display:block}
+.fq-globo-p.on{z-index:1}.fq-globo-p.storia{z-index:2}/* le città con una storia stanno sopra le vicine, così il passaggio e il tocco prendono loro */
 .fq-globo-p.on.muto span{display:none}
 .fq-globo-p:hover span,.fq-globo-p:focus-visible span{display:block;z-index:2}
 .fq-globo-p:focus-visible{outline:none}
