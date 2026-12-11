@@ -3,6 +3,9 @@
    e claim in sovrimpressione, tre viste (Mappa, Linea temporale, Mappamondo) con la regia che anima il cambio di
    disposizione, spettro dei generi per anno con la manopola dei decenni, banda del decennio con glifi e anteprima
    della storia, griglia «in onda», palinsesto delle storie in arrivo, metodo. Stili in home.css (selettori dentro .fqh).
+   Con carta.js e carta.css (FQ.carta) la griglia «in onda» usa le card dei generi e la stessa card si apre al passaggio
+   sulle città della mappa; senza, restano le tessere con il glifo. Le etichette delle città si spostano o si nascondono
+   per non sovrapporsi (FQ.home ricalcola a ogni zoom).
    Richiede atlante.js (FQ.globo) per il mappamondo. GSAP (vendor/gsap/) si scarica da qui solo se il movimento è permesso.
 
    opzioni
@@ -99,8 +102,25 @@ FQ.home=function(el,o={}){
   q('.pins').innerHTML=Object.entries(by).map(([a,l])=>{const[x,y]=PP[a],f=OFF[a]||[10,4,'start'],v=l.find(e=>e[1]),nm=l.map(e=>e[0].nome).join(' · ');
    const segno=v?`<circle r="10" fill="none" stroke="${col(v[0])}" stroke-width="1.2" opacity=".55"/><circle r="5.5" fill="${col(v[0])}"/>`:`<circle r="4.5" fill="none" stroke="${cv('--g')}" stroke-width="1.5"/>`;
    const g=`<g data-at="${x} ${y}" transform="translate(${x} ${y}) scale(${zk**-.8})"><g class="pk">${segno}</g><text x="${f[0]}" y="${f[1]}" text-anchor="${f[2]}">${esc(nm.length>26?l.length+' generi':nm)}</text></g>`;
-   return v?`<a class="pin" href="${esc(v[0].url)}" aria-label="${esc(nm)}: leggi «${esc(v[0].titolo)}»">${g}</a>`:`<g class="pin" role="img" aria-label="${esc(nm)}: in arrivo">${g}</g>`}).join('');
+   return v?`<a class="pin" href="${esc(v[0].url)}" data-i="${L.indexOf(v[0])}" aria-label="${esc(nm)}: leggi «${esc(v[0].titolo)}»">${g}</a>`:`<g class="pin" role="img" aria-label="${esc(nm)}: in arrivo">${g}</g>`}).join('');
+  etichette();
   if(window.gsap)gsap.from(el.querySelectorAll('.pins .pk'),{scale:0,transformOrigin:'50% 50%',duration:.6,ease:'back.out(3)',stagger:.06})}
+ /* etichette delle città senza sovrapposizioni: prima le città in onda, poi le altre; per ognuna si prova la posizione
+    dei dati e poi destra, sinistra, sopra, sotto e le diagonali; se nessuna è libera l'etichetta si nasconde
+    (resta nel nome accessibile del pin e nella card al passaggio) e torna quando lo zoom fa spazio. */
+ function etichette(){const s=zk**-.8,G=[...mp.querySelectorAll('.pins [data-at]')];if(!G.length||!mp.getBoundingClientRect().width)return;
+  const viva=g=>g.parentNode.tagName==='a',P=G.map(g=>g.dataset.at.split(' ').map(Number)),
+   occ=P.map(([x,y],i)=>{const r=(viva(G[i])?6.5:5)*s;return [x-r,y-r,x+r,y+r]}),pad=1.2*s,
+   urto=b=>occ.reduce((t,o)=>t+Math.max(0,Math.min(b[2],o[2]+pad)-Math.max(b[0],o[0]-pad))*Math.max(0,Math.min(b[3],o[3]+pad)-Math.max(b[1],o[1]-pad)),0);
+  const ord=G.map((g,i)=>i).sort((a,b)=>viva(G[b])-viva(G[a]));
+  ord.forEach(i=>{const g=G[i],t=g.querySelector('text');if(!t)return;t.style.display='';const w=t.getComputedTextLength();if(!w)return;
+   const [x,y]=P[i],f0=t.dataset.f?t.dataset.f.split(','):[t.getAttribute('x'),t.getAttribute('y'),t.getAttribute('text-anchor')];t.dataset.f=f0.join(',');
+   const prove=[[+f0[0],+f0[1],f0[2]],[10,4,'start'],[-10,4,'end'],[0,-11,'middle'],[0,17,'middle'],[9,-7,'start'],[-9,-7,'end'],[9,14,'start'],[-9,14,'end'],[0,-22,'middle'],[0,28,'middle']];
+   const box=([dx,dy,an])=>{const x0=an==='end'?dx-w:an==='middle'?dx-w/2:dx;return [x+x0*s,y+(dy-7.5)*s,x+(x0+w)*s,y+(dy+1.5)*s]};
+   let ok=null,meno=1/0;for(const p of prove){const u=urto(box(p));if(u<meno){meno=u;ok=p}if(!u)break}
+   /* le città in onda tengono sempre il nome (al posto meno affollato); quelle in arrivo lo cedono */
+   if(meno>0&&!viva(g)){t.style.display='none';return}
+   t.setAttribute('x',ok[0]);t.setAttribute('y',ok[1]);t.setAttribute('text-anchor',ok[2]);occ.push(box(ok))})}
  function globo(){if(!GL)return;const by={};const add=(g,live)=>g.ats.forEach(a=>{if(LL[a])(by[a]=by[a]||[]).push([g,live])});L.forEach(g=>add(g,1));W.forEach(g=>add(g,0));const on=[];
   GL.stazioni(Object.entries(by).map(([a,l])=>{const act=l.filter(e=>inD(e[0],cur)),best=act.find(e=>e[1])||act[0]||l[0];if(act.length)on.push(LL[a]);
    return {id:a,lon:LL[a][0],lat:LL[a][1],on:act.length>0,nome:best[0].citta.split(' · ')[0],colore:act.length&&best[1]?col(best[0]):cv('--g'),titolo:best[0].citta+': '+(act.length?act.map(e=>e[0].nome).join(', '):'nessun genere in questo decennio')}}));
@@ -121,7 +141,7 @@ FQ.home=function(el,o={}){
  function vedi(){const[x,y,w,h]=vb0,W2=w/zk,H2=h/zk;if(!zc||zk===1)zc=[x+w/2,y+h/2];
   zc=[Math.max(x+W2/2,Math.min(x+w-W2/2,zc[0])),Math.max(y+H2/2,Math.min(y+h-H2/2,zc[1]))];
   mp.setAttribute('viewBox',`${zc[0]-W2/2} ${zc[1]-H2/2} ${W2} ${H2}`);mp.classList.toggle('zoomato',zk>1);mp.querySelector('.land').style.strokeWidth=3*zk**-.5;
-  mp.querySelectorAll('.pins [data-at]').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.at}) scale(${zk**-.8})`));
+  mp.querySelectorAll('.pins [data-at]').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.at}) scale(${zk**-.8})`));etichette();
   el.querySelector('.zoom [data-z="1"]').disabled=zk>=8;el.querySelector('.zoom [data-z="-1"]').disabled=el.querySelector('.zoom [data-z="0"]').disabled=zk===1}
  function zooma(f,px,py){const nk=Math.max(1,Math.min(8,zk*f));if(nk===zk)return;const r=mp.getBoundingClientRect();if(px==null){px=r.left+r.width/2;py=r.top+r.height/2}
   const m=mp.getScreenCTM().inverse(),p=[m.a*px+m.c*py+m.e,m.b*px+m.d*py+m.f];zc=[p[0]+(zc[0]-p[0])*zk/nk,p[1]+(zc[1]-p[1])*zk/nk];zk=nk;vedi()}
@@ -138,7 +158,7 @@ FQ.home=function(el,o={}){
  function disponi(v,silenzio){if(v===vista)return;const r0=copy.getBoundingClientRect();vista=v;hero.dataset.vista=v;allinea();
   el.querySelectorAll('.vie button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   if(v==='globo'&&!GL&&FQ.globo)GL=FQ.globo(gb,{etichetta:'Mappamondo con le città dei generi: trascinalo o usa le frecce per girarlo',centro:[-30,35],scegli:a=>{const g=L.find(x=>x.ats.includes(a)&&inD(x,cur))||L.find(x=>x.ats.includes(a));if(g)location.href=g.url}});
-  globo();linea();
+  globo();linea();if(v==='mappa')etichette();
   if(window.gsap&&!silenzio){const r1=copy.getBoundingClientRect();gsap.fromTo(copy,{x:r0.left-r1.left,y:r0.top-r1.top},{x:0,y:0,duration:.9,ease:'power3.inOut',clearProps:'transform'});
    const lay={mappa:mp,linea:tl,globo:gb}[v];
    if(v==='globo')gsap.fromTo(lay,{opacity:0,x:60},{opacity:1,x:0,duration:1,ease:'power3.out',clearProps:'transform,opacity'});else gsap.fromTo(lay,{scale:1.04,opacity:0},{scale:1,opacity:1,duration:1,ease:'power3.out',clearProps:'transform,opacity'});
@@ -160,6 +180,8 @@ FQ.home=function(el,o={}){
   knob.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===cur));
   if(window.gsap)gsap.from(q('.num'),{yPercent:30,opacity:0,duration:.5,ease:'power3.out'})}
  function onda(){const u=L.find(g=>g.id===o.ultima)||L[L.length-1],r=[u,...L.filter(g=>g!==u)];
+  if(FQ.carta){q('.onda').innerHTML=r.map((g,i)=>FQ.carta(g,{formato:i?'normale':'grande',occhiello:i?'':'Ultima storia'})).join('')+
+   (W.length?`<a class="s pal" href="#palinsesto" style="--c:${cv('--amb')}"><span class="m">Palinsesto</span><b>${W.length} storie in arrivo</b><i>Vai al palinsesto →</i></a>`:'');q('.onda').classList.add('carte');const n=r.length+3;q('.onda').style.cssText=`--pal4:span ${(4-n%4)%4||2};--pal2:span ${n%2?1:2}`;FQ.carta.osserva(q('.onda'));return}
   q('.onda').innerHTML=r.map((g,i)=>`<a class="s${i?'':' big'}" href="${esc(g.url)}" style="--c:${col(g)}"><span class="m">${i?'':'Ultima storia · '}${esc(g.nome)} · ${esc(g.citta)} · ${g.a}–${g.b}</span>${FQ.glifo({a:g.a,b:g.b,colore:col(g)},i?{inchiostro:cv('--ink'),filo:cv('--h')}:{inchiostro:'#fff',filo:'#0003',tratto:cv('--on')})}<i>«${esc(g.titolo)}»</i></a>`).join('')+
    (W.length?`<a class="s pal" href="#palinsesto" style="--c:${cv('--amb')}"><span class="m">Palinsesto</span><b>${W.length} storie in arrivo</b><i>Vai al palinsesto →</i></a>`:'')}
  function scegliTema(t,anima){tema=t==='caldo'?'caldo':'freddo';root.dataset.fqTema=tema;
@@ -181,7 +203,9 @@ FQ.home=function(el,o={}){
  addEventListener('resize',adatta);
  if('IntersectionObserver' in window)new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle('ferma',!x.isIntersecting))).observe(dec);
  new ResizeObserver(spettro).observe(sp.parentNode);
- document.fonts&&document.fonts.ready.then(allinea);
+ document.fonts&&document.fonts.ready.then(()=>{allinea();etichette()});
+ /* la card del genere al passaggio sulle città in onda (al tocco: primo tocco la apre, il secondo apre la storia) */
+ if(FQ.carta)FQ.carta.sopra(hero,{bersagli:'.mp a.pin',genere:t=>hero.dataset.vista==='mappa'?L[+t.dataset.i]||null:null});
 
  scegliTema(root.dataset.fqTema||o.tema||'freddo');adatta();
  if(!RID.matches){const s=document.createElement('script');s.src=BASE+'vendor/gsap/gsap.min.js';

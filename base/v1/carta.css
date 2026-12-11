@@ -1,0 +1,82 @@
+/* Frequenze · base comune v1 · card di genere (FQ.carta, in carta.js)
+   Struttura comune a tutte: riga mono in alto, motivo al centro, titolo nel carattere del genere, CTA a pillola.
+   Ogni pelle cambia solo le variabili: --cf fondo, --ci inchiostro, --cs spot, --con testo sullo spot,
+   --cc e --ce secondi colori del motivo, --cft carattere del titolo, --cfr riserva finché il carattere non serve,
+   --ctt maiuscolo/minuscolo, --ctz scala del titolo, --cts spaziatura. Nessuna animazione continua. */
+
+/* caratteri dei titoli: si scaricano solo quando una card .accesa li usa (nomi propri, per non toccare quelli delle pagine) */
+@font-face{font-family:'FQC Anton';font-display:swap;src:url(font/anton-latin.woff2) format('woff2')}
+@font-face{font-family:'FQC Grenze';font-display:swap;src:url(font/grenze-gotisch-latin.woff2) format('woff2')}
+@font-face{font-family:'FQC New Rocker';font-display:swap;src:url(font/new-rocker-latin.woff2) format('woff2')}
+@font-face{font-family:'FQC Shrikhand';font-display:swap;src:url(font/shrikhand-latin.woff2) format('woff2')}
+@font-face{font-family:'FQC DM Serif';font-display:swap;src:url(font/dm-serif-display-latin.woff2) format('woff2')}
+@font-face{font-family:'FQC Jost';font-weight:600;font-display:swap;src:url(font/jost-600-latin.woff2) format('woff2')}
+@font-face{font-family:'FQC Unbounded';font-weight:800;font-display:swap;src:url(font/unbounded-800-latin.woff2) format('woff2')}
+@font-face{font-family:'FQC Alfa Slab';font-display:swap;src:url(font/alfa-slab-one-latin.woff2) format('woff2')}
+@font-face{font-family:'FQC Metal Mania';font-display:swap;src:url(font/metal-mania-latin.woff2) format('woff2')}
+@font-face{font-family:'FQC Fraunces';font-weight:600;font-display:swap;src:url(font/fraunces-latin.woff2) format('woff2')}
+
+.fq-carta{--cf:#0f0e0c;--ci:#efe6d2;--cs:#ffb347;--con:#1a1408;--cc:color-mix(in srgb,var(--ci) 20%,var(--cf));--ce:var(--cs);
+ --cm:color-mix(in srgb,var(--ci) 68%,var(--cf));--cft:'Big Shoulders Display',Impact,sans-serif;--cfr:Georgia,serif;--ctt:none;--ctz:1;--cts:0;--ctw:400;
+ position:relative;display:grid;grid-template-rows:auto minmax(96px,1fr) auto auto auto;gap:12px;align-content:start;
+ background:var(--cf);color:var(--ci);padding:18px;min-height:320px;overflow:hidden;isolation:isolate;text-align:left;box-sizing:border-box;
+ outline:1px solid color-mix(in srgb,var(--ci) 14%,transparent);outline-offset:-1px}
+.fq-carta *{box-sizing:border-box}
+.fq-carta .fq-carta-meta{font:400 12px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:var(--cm);margin:0;letter-spacing:.02em}
+.fq-carta .fq-carta-meta b{font-weight:600;color:var(--ci)}
+.fq-carta .fq-carta-motivo{margin:0 -18px;min-height:96px;position:relative}
+.fq-carta .fq-carta-motivo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fq-carta .ma{fill:var(--cs)}.fq-carta .mb{fill:var(--ci)}.fq-carta .mc{fill:var(--cc)}.fq-carta .me{fill:var(--ce)}.fq-carta .mf{fill:var(--cf)}
+.fq-carta .st{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.fq-carta .ma.st{stroke:var(--cs)}.fq-carta .mb.st{stroke:var(--ci)}.fq-carta .mc.st{stroke:var(--cc)}
+.fq-carta .st.sottile{stroke-width:1}.fq-carta .st.x{stroke-width:22;stroke-linecap:square}.fq-carta .st.pioggia{stroke-width:1.4}.fq-carta .st.doppia{stroke-width:5}
+.fq-carta .fq-carta-titolo{margin:0;font-family:var(--cfr);font-weight:var(--ctw);text-transform:var(--ctt);letter-spacing:var(--cts);
+ font-size:calc(var(--ctz) * clamp(24px,2.2vw,30px));line-height:1.02;text-wrap:balance;overflow-wrap:break-word}
+.fq-carta.accesa .fq-carta-titolo{font-family:var(--cft),var(--cfr)}
+.fq-carta .fq-carta-testo{margin:0;font:400 15px/1.45 Fraunces,Georgia,serif;color:var(--ci);opacity:.9;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.fq-carta .fq-carta-cta{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;
+ background:var(--cs);color:var(--con);font:600 12px 'IBM Plex Mono',ui-monospace,monospace;text-decoration:none}
+/* tutta la card porta alla storia, la CTA resta il bersaglio visibile */
+.fq-carta .fq-carta-cta::after{content:'';position:absolute;inset:0;z-index:1}
+.fq-carta .fq-carta-cta span[aria-hidden]{transition:transform .2s}
+.fq-carta:hover .fq-carta-cta span[aria-hidden]{transform:translateX(4px)}
+.fq-carta:hover,.fq-carta:focus-within{outline:2px solid var(--cs);outline-offset:-2px}
+.fq-carta .fq-carta-cta:focus-visible{outline:2px solid var(--ci);outline-offset:3px}
+.fq-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* formati */
+.fq-carta.grande{min-height:100%;padding:24px;gap:16px}
+.fq-carta.grande .fq-carta-motivo{margin:0 -24px}
+.fq-carta.grande .fq-carta-titolo{font-size:calc(var(--ctz) * clamp(36px,4.4vw,60px))}
+.fq-carta.grande .fq-carta-testo{font-size:17px;max-width:46ch}
+.fq-carta.compatta{min-height:0;grid-template-rows:auto 92px auto auto auto;gap:10px;padding:16px}
+.fq-carta.compatta .fq-carta-motivo{margin:0 -16px;min-height:0}
+.fq-carta.compatta .fq-carta-titolo{font-size:calc(var(--ctz) * 26px)}
+.fq-carta.compatta .fq-carta-testo{font-size:14px;-webkit-line-clamp:3}
+@media (prefers-reduced-motion:reduce){.fq-carta .fq-carta-cta span[aria-hidden]{transition:none}.fq-carta:hover .fq-carta-cta span[aria-hidden]{transform:none}}
+
+/* anteprima sopra la mappa (FQ.carta.sopra) */
+.fq-carta-pop{position:absolute;z-index:6;width:300px;max-width:calc(100% - 24px);box-shadow:0 18px 50px rgba(0,0,0,.6);
+ opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s,transform .15s,visibility 0s .15s;pointer-events:none}
+.fq-carta-pop.aperta{opacity:1;visibility:visible;transform:none;transition:opacity .15s,transform .15s;pointer-events:auto}
+.fq-carta-pop.basso{top:auto!important;bottom:12px;left:12px;right:12px;width:auto;max-width:none}
+.fq-carta-chiudi{position:absolute;top:6px;right:6px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:var(--cf,#000);color:var(--ci,#fff);font:400 22px/1 system-ui,sans-serif;cursor:pointer}
+.fq-carta-pop .fq-carta-chiudi{background:color-mix(in srgb,#000 55%,transparent);color:#fff}
+@media (prefers-reduced-motion:reduce){.fq-carta-pop,.fq-carta-pop.aperta{transition:none;transform:none}}
+
+/* ---- pelli: una per genere, con le stesse variabili ---- */
+[data-carta="rock-and-roll"]{--cf:#f3ead7;--ci:#1d1712;--cs:#c8401e;--con:#fbf7ee;--cc:#f2b705;--cft:'FQC Alfa Slab';--cfr:Rockwell,Georgia,serif}
+[data-carta="bossa-nova"]{--cf:#f3e6cc;--ci:#1c1a16;--cs:#b8361a;--con:#fffaf0;--cft:'FQC Jost';--cfr:Futura,'Century Gothic',sans-serif;--ctw:600;--ctt:lowercase;--cts:-.01em}
+[data-carta="ska-reggae"]{--cf:#f6edd6;--ci:#17130f;--cs:#d4142f;--con:#fffaf0;--cc:#0a7a45;--cft:'FQC Alfa Slab';--cfr:Rockwell,Georgia,serif;--ctt:uppercase;--ctz:.9}
+[data-carta="merseybeat"]{--cf:#f6f0e3;--ci:#15131a;--cs:#c8452f;--con:#f6f0e3;--cc:#2f5d9e;--ce:#d49a2a;--cft:'FQC Fraunces';--cfr:Georgia,serif;--ctw:600}
+[data-carta="psichedelia-sf"]{--cf:#170a2b;--ci:#fbeedd;--cs:#ff5fb4;--con:#170a2b;--cc:#ff9b38;--ce:#33e1c9;--cft:'FQC Shrikhand';--cfr:'Cooper Black',Georgia,serif}
+[data-carta="psichedelia-sf"] .mf{fill:#b48cff}
+[data-carta="psichedelia-sf"].accesa .fq-carta-titolo{text-shadow:2px 2px 0 #ff9b38,4px 4px 0 #6a3fc0}
+[data-carta="punk"]{--cf:#efe9dc;--ci:#151313;--cs:#e5007e;--con:#151313;--cft:'FQC Anton';--cfr:Impact,'Arial Narrow',sans-serif;--ctt:uppercase;--ctz:1.1;--cts:.01em}
+[data-carta="punk"] .fq-carta-titolo{justify-self:start;background:var(--ci);color:var(--cf);padding:2px 8px 0;transform:rotate(-1.5deg)}
+[data-carta="thrash"]{--cf:#ece6da;--ci:#111010;--cs:#ff2a1a;--con:#111010;--cft:'FQC Metal Mania';--cfr:Impact,sans-serif;--ctz:1.1}
+[data-carta="nyhc"]{--cf:#0d0d0d;--ci:#f2efe6;--cs:#ff3b2f;--con:#0d0d0d;--cc:#2f2f2f;--cft:'FQC Anton';--cfr:Impact,'Arial Narrow',sans-serif;--ctt:uppercase;--ctz:1.1;--cts:.01em}
+[data-carta="grunge"]{--cf:#e9e6df;--ci:#141414;--cs:#b5381f;--con:#e9e6df;--cft:'FQC DM Serif';--cfr:Georgia,serif}
+[data-carta="black-metal"]{--cf:#0b0f14;--ci:#e6eef5;--cs:#9cc9e6;--con:#0b0f14;--cc:#16202b;--cft:'FQC Grenze';--cfr:Georgia,serif;--ctz:1.15}
+[data-carta="goteborg"]{--cf:#0a0d10;--ci:#e6ebee;--cs:#ff6a1a;--con:#0a0d10;--cft:'FQC New Rocker';--cfr:Georgia,serif;--ctz:1.05}
+[data-carta="goteborg"] .fq-carta-titolo{background:linear-gradient(180deg,#fff 0,#c3ced6 45%,#5f707b 52%,#e6ebee 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-carta="nu-metal"]{--cf:#14171b;--ci:#e6e9ed;--cs:#a8ff3e;--con:#0b0d10;--cft:'FQC Unbounded';--cfr:Impact,sans-serif;--ctw:800;--ctt:uppercase;--ctz:.82;--cts:-.01em}
