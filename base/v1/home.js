@@ -1,6 +1,6 @@
 /* Frequenze · base comune v1 · home dell'atlante: FQ.home(el, opzioni)
    Riempie el (di solito <div id="home">) con: testata fissa con interruttore di tema, apertura con mappa a tutta pagina
-   e claim in sovrimpressione, tre viste (Mappa, Linea temporale, Mappamondo) con la regia che anima il cambio di
+   e claim in sovrimpressione, tre viste (Mappa, Linea del tempo, Mappamondo) con la regia che anima il cambio di
    disposizione, spettro dei generi per anno con la manopola dei decenni, banda del decennio con glifi e anteprima
    della storia, griglia «in onda», palinsesto delle storie in arrivo, metodo. Stili in home.css (selettori dentro .fqh).
    Con carta.js e carta.css (FQ.carta) la griglia «in onda» usa le card dei generi e la stessa card si apre al passaggio
@@ -34,9 +34,9 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const FREDDO={rnr:'#9cd8f0',bossa:'#6fe3c1',ska:'#3fc1d9',merseybeat:'#b6f0d8',punkny:'#c3b5ff',punkuk:'#c3b5ff',thrash:'#3d6fe0',nyhc:'#5aa9ff',grunge:'#2aa198',blackmetal:'#e4f4ff',goteborg:'#8c9cff',psych:'#d38cff',numetal:'#9a7bff'};
 const RAMPA=['#7fdcff','#4fb3bf','#6c8cff','#b39dff','#5fd3a8','#a8c8ff'];
 const TESTI={claim:'Ogni genere nasce in un posto e in un momento <em>precisi</em>',
- sub:'Frequenze è un atlante dei generi musicali: storie a scorrimento fatte di dati verificati. Gira la manopola e sintonizzati su un decennio.',
- legenda:'Pieno: storia in onda · anello: in arrivo. Tocca una città per aprire la sua storia.',
- metodo:[['Sintonizza','Un decennio sulla manopola accende le città dove nasceva un genere.'],['Scegli','Una stazione in onda, dalla mappa, dalla banda o dalla griglia.'],['Leggi','Capitoli come i brani di un disco, un grafico per ogni idea.'],['Verifica','Ogni dato ha la sua fonte, elencata nella pagina Fonti.']],
+ sub:'Frequenze è un atlante dei generi musicali: storie a scorrimento costruite su dati verificati. Gira la manopola, scegli un decennio e ascolta chi trasmette.',
+ legenda:'Cerchio pieno: storia in onda. Anello: in palinsesto. Tocca una città in onda per entrare nella sua storia.',
+ metodo:[['Sintonizza','Gira la manopola su un decennio: si accendono le città dove nasceva un genere.'],['Scegli','Una stazione in onda: dalla mappa, dal decennio o dalle card delle storie.'],['Leggi','Capitoli come le tracce di un disco, e per ognuno un grafico che dice una cosa sola.'],['Verifica','Ogni numero ha la sua fonte, raccolta nella pagina Fonti.']],
  scrivi:'Hai un genere da suggerire o una correzione? Scrivimi.'};
 
 /* Glifo di genere: otto anelli = decenni dal 1950 (dal centro), l'arco colora gli anni, il punto è l'anno di nascita.
@@ -73,13 +73,13 @@ FQ.home=function(el,o={}){
  <div class="stage">
   <svg class="lay mp" viewBox="0 40 1000 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mappa del mondo con le città dove nascono i generi del decennio"><path class="land" d="${FQ.home.terre||''}"/><g class="pins"></g></svg>
   <div class="zoom" role="group" aria-label="Zoom della mappa"><button type="button" data-z="1" aria-label="Ingrandisci la mappa">+</button><button type="button" data-z="-1" aria-label="Riduci la mappa">−</button><button type="button" data-z="0" aria-label="Torna alla mappa intera">↺</button></div>
-  <svg class="lay tl" role="img" aria-label="Linea temporale delle storie online"></svg>
+  <svg class="lay tl" role="img" aria-label="Linea del tempo delle storie in onda"></svg>
   <div class="lay gb"></div>
  </div>
  <div class="copy">
   <h1 class="tesi">${T.claim}</h1>
   <p class="sub">${esc(T.sub)}</p>
-  <div class="vie" role="group" aria-label="Vista">${[['mappa','Mappa'],['linea','Linea temporale'],['globo','Mappamondo']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===v0}">${t}</button>`).join('')}</div>
+  <div class="vie" role="group" aria-label="Vista">${[['mappa','Mappa'],['linea','Linea del tempo'],['globo','Mappamondo']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===v0}">${t}</button>`).join('')}</div>
   <p class="m">${esc(T.legenda)}</p>
  </div>
 </section>
@@ -106,7 +106,7 @@ FQ.home=function(el,o={}){
   q('.pins').innerHTML=Object.entries(by).map(([a,l])=>{const[x,y]=PP[a],f=OFF[a]||[10,4,'start'],v=l.find(e=>e[1]),nm=l.map(e=>e[0].nome).join(' · ');
    const segno=v?`<circle r="10" fill="none" stroke="${col(v[0])}" stroke-width="1.2" opacity=".55"/><circle r="5.5" fill="${col(v[0])}"/>`:`<circle r="4.5" fill="none" stroke="${cv('--g')}" stroke-width="1.5"/>`;
    const g=`<g data-at="${x} ${y}" transform="translate(${x} ${y}) scale(${zk**-.8})"><g class="pk">${segno}</g><text x="${f[0]}" y="${f[1]}" text-anchor="${f[2]}">${esc(nm.length>26?l.length+' generi':nm)}</text></g>`;
-   return v?`<a class="pin" href="${esc(v[0].url)}" data-i="${L.indexOf(v[0])}" aria-label="${esc(nm)}: leggi «${esc(v[0].titolo)}»">${g}</a>`:`<g class="pin" role="img" aria-label="${esc(nm)}: in arrivo">${g}</g>`}).join('');
+   return v?`<a class="pin" href="${esc(v[0].url)}" data-i="${L.indexOf(v[0])}" aria-label="${esc(nm)}: leggi «${esc(v[0].titolo)}»">${g}</a>`:`<g class="pin" role="img" aria-label="${esc(nm)}: in palinsesto">${g}</g>`}).join('');
   etichette();
   if(window.gsap)gsap.from(el.querySelectorAll('.pins .pk'),{scale:0,transformOrigin:'50% 50%',duration:.6,ease:'back.out(3)',stagger:.06})}
  /* etichette delle città senza sovrapposizioni: prima le città in onda, poi le altre; per ognuna si prova la posizione
@@ -168,18 +168,18 @@ FQ.home=function(el,o={}){
    if(v==='globo')gsap.fromTo(lay,{opacity:0,x:60},{opacity:1,x:0,duration:1,ease:'power3.out',clearProps:'transform,opacity'});else gsap.fromTo(lay,{scale:1.04,opacity:0},{scale:1,opacity:1,duration:1,ease:'power3.out',clearProps:'transform,opacity'});
    if(v==='linea')gsap.from(tl.querySelectorAll('.tb'),{scaleX:0,transformOrigin:'0 50%',duration:.7,ease:'power3.out',stagger:.05})}}
  /* anteprima della storia nella banda */
- const frase=()=>dom?`In questo decennio la frequenza più forte è ${dom.nome.toLowerCase()} (${dom.citta}).`:'Nessuna storia in onda per questo decennio, per ora.';
+ const frase=()=>dom?`In questo decennio il segnale più lungo è ${dom.nome.toLowerCase()} (${dom.citta}).`:'Nessuna storia in onda per questo decennio, per ora.';
  function mostra(i){if(i===shown)return;shown=i;let h;
   if(i<0)h=`<p class="dt">${esc(frase())}</p>`;else{const g=L[i];h=`<p class="m">${esc(g.nome)} · ${esc(g.citta)} · ${g.a}–${g.b}</p><h3 class="tt">«${esc(g.titolo)}»</h3><p class="ti">${esc(g.txt)}</p><a class="cta" href="${esc(g.url)}">Leggi la storia <span aria-hidden="true">→</span></a>`}
   if(window.gsap)gsap.to(dhv,{opacity:0,y:-8,duration:.15,onComplete:()=>{dhv.innerHTML=h;gsap.fromTo(dhv,{opacity:0,y:12},{opacity:1,y:0,duration:.35,ease:'power3.out'})}});else dhv.innerHTML=h}
  function banda(){const on=L.filter(g=>inD(g,cur)),wt=W.filter(g=>inD(g,cur)),dur=g=>Math.min(g.b,cur+9)-Math.max(g.a,cur);
   dom=on.length?on.reduce((p,g)=>dur(g)>dur(p)?g:p):null;
   dec.style.background=dom?col(dom):cv('--empty');dec.style.setProperty('--banda',dec.style.background);
-  q('.dm').textContent=`Anni ${cur} · ${on.length} in onda · ${wt.length} in arrivo`;
+  q('.dm').textContent=`Anni ’${String(cur).slice(2)} · ${on.length} in onda · ${wt.length} in palinsesto`;
   q('.num').textContent='’'+String(cur).slice(2);
   shown=-2;mostra(-1);
   gl.innerHTML=on.map(g=>`<a class="g" href="${esc(g.url)}" data-i="${L.indexOf(g)}"><span>${g.a}–${g.b}</span>${FQ.glifo({a:g.a,b:g.b,colore:col(g)},{inchiostro:cv('--ink'),filo:cv('--h')})}<b>${esc(g.nome)}</b><span>${esc(g.citta)} · «${esc(g.titolo)}»</span></a>`).join('');
-  q('.gw').innerHTML=wt.length?'In arrivo: '+wt.map(g=>`${esc(g.nome)} (${esc(g.citta)})`).join(' · '):'';
+  q('.gw').innerHTML=wt.length?'In palinsesto: '+wt.map(g=>`${esc(g.nome)} (${esc(g.citta)})`).join(' · '):'';
   mappa();globo();linea();spettro();
   knob.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===cur));
   if(window.gsap)gsap.from(q('.num'),{yPercent:30,opacity:0,duration:.5,ease:'power3.out'})}
@@ -187,9 +187,9 @@ FQ.home=function(el,o={}){
   if(FQ.carta&&q('.onda').classList.contains('carte')){const pl=q('.onda .pal');if(pl)pl.style.setProperty('--c',cv('--amb'));return}
   const u=L.find(g=>g.id===o.ultima)||L[L.length-1],r=[u,...L.filter(g=>g!==u)];
   if(FQ.carta){q('.onda').innerHTML=r.map((g,i)=>FQ.carta(g,{formato:i?'normale':'grande',occhiello:i?'':'Ultima storia'})).join('')+
-   (W.length?`<a class="s pal" href="#palinsesto" style="--c:${cv('--amb')}"><span class="m">Palinsesto</span><b>${W.length} storie in arrivo</b><i>Vai al palinsesto →</i></a>`:'');q('.onda').classList.add('carte');const n=r.length+3;q('.onda').style.cssText=`--pal4:span ${(4-n%4)%4||2};--pal2:span ${n%2?1:2}`;FQ.carta.osserva(q('.onda'));return}
+   (W.length?`<a class="s pal" href="#palinsesto" style="--c:${cv('--amb')}"><span class="m">Palinsesto</span><b>${W.length} storie in palinsesto</b><i>Vai al palinsesto →</i></a>`:'');q('.onda').classList.add('carte');const n=r.length+3;q('.onda').style.cssText=`--pal4:span ${(4-n%4)%4||2};--pal2:span ${n%2?1:2}`;FQ.carta.osserva(q('.onda'));return}
   q('.onda').innerHTML=r.map((g,i)=>`<a class="s${i?'':' big'}" href="${esc(g.url)}" style="--c:${col(g)}"><span class="m">${i?'':'Ultima storia · '}${esc(g.nome)} · ${esc(g.citta)} · ${g.a}–${g.b}</span>${FQ.glifo({a:g.a,b:g.b,colore:col(g)},i?{inchiostro:cv('--ink'),filo:cv('--h')}:{inchiostro:'#fff',filo:'#0003',tratto:cv('--on')})}<i>«${esc(g.titolo)}»</i></a>`).join('')+
-   (W.length?`<a class="s pal" href="#palinsesto" style="--c:${cv('--amb')}"><span class="m">Palinsesto</span><b>${W.length} storie in arrivo</b><i>Vai al palinsesto →</i></a>`:'')}
+   (W.length?`<a class="s pal" href="#palinsesto" style="--c:${cv('--amb')}"><span class="m">Palinsesto</span><b>${W.length} storie in palinsesto</b><i>Vai al palinsesto →</i></a>`:'')}
  function scegliTema(t,anima){tema=t==='caldo'?'caldo':'freddo';root.dataset.fqTema=tema;
   banda();onda();if(anima&&window.gsap)gsap.fromTo(el.querySelectorAll('.g,.s'),{opacity:.3},{opacity:1,duration:.6,stagger:.02})}
 

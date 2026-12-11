@@ -60,5 +60,13 @@ ul.sg li{margin:0 0 8px}
 .ty .f-plex-mono{font-family:'IBM Plex Mono',monospace}
 .ty .f-source-serif{font-family:'Source Serif 4',serif}
 .ty .f-dm-sans{font-family:'DM Sans',sans-serif}
+/* font delle schede ospitati nel design system (Risorse): 706 Union, Desafinado, Corde stoppate, Mille inverni */
+@font-face{font-family:'Alfa Slab One';font-style:normal;font-weight:400;font-display:swap;src:url(../font/alfa-slab-one-latin.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:600;font-display:swap;src:url(../font/jost-600-latin.woff2) format('woff2')}
+@font-face{font-family:'Metal Mania';font-style:normal;font-weight:400;font-display:swap;src:url(../font/metal-mania-latin.woff2) format('woff2')}
+@font-face{font-family:'Grenze Gotisch';font-style:normal;font-weight:400;font-display:swap;src:url(../font/grenze-gotisch-latin.woff2) format('woff2')}
+.ty .f-jost{font-family:'Jost',sans-serif;font-weight:600;text-transform:lowercase;font-size:26px}
+.ty .f-metal-mania{font-family:'Metal Mania',serif;font-size:28px}
+.ty .f-grenze{font-family:'Grenze Gotisch',serif;font-size:30px}
 .ty .nero{font-weight:900}
 p.corpo-16{font-size:16px}
