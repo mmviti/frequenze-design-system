@@ -78,6 +78,7 @@ html:has(body[data-pelle="psichedelia-sf"]){background:#170a2b}
 }
 /* Albero genealogico delle band (base/v1/famiglia.css): nomi delle band in Fraunces (Shrikhand è troppo largo per le schede), ombre leggibili sul viola */
 [data-pelle="psichedelia-sf"] .fq-famiglia{--fq-famiglia-titolo:var(--fq-text);--fq-famiglia-anni:var(--hair);--fq-famiglia-ombra:var(--cornice);--fq-famiglia-carta:var(--cornice)}
+[data-pelle="psichedelia-sf"] .fq-famiglia .fq-famiglia-albero text.tit{font-size:16px;font-weight:600;letter-spacing:0}
 @media (max-width:900px){
  [data-pelle="psichedelia-sf"] .illustrazione{border-radius:160px 160px 20px 20px}
  [data-pelle="psichedelia-sf"] .ch>.psiche{height:150px}

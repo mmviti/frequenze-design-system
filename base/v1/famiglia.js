@@ -58,7 +58,14 @@
     b.membri.forEach((m,i)=>{const mv=MOV.includes(m.nome),hl=sel===m.nome;
      sch+=el('text',{x:b.x+12,y:b.y+HD+i*RH+2,class:'nm'+(hl?' acceso':'')+(mv?' piu':''),'data-m':m.nome},(mv?'● ':'')+m.nome+(m.ospite?'*':''))});
     sch+='</g>'});
-   svg.innerHTML=sch+fili}
+   svg.innerHTML=sch+fili;adatta()}
+  /* nomi lunghi o font larghi: il titolo della band si rimpicciolisce (fino a 12px, poi i puntini) per non finire sotto gli anni */
+  function adatta(){svg.querySelectorAll('text.tit').forEach(t=>{const an=t.nextElementSibling,nome=t.dataset.n||(t.dataset.n=t.textContent);t.style.fontSize='';t.textContent=nome;let fs=parseFloat(getComputedStyle(t).fontSize)||20;
+   const max=BW-20-(an&&an.textContent?an.getComputedTextLength()+10:0);if(max<=0||!t.getComputedTextLength)return;let w=t.getComputedTextLength();if(w<=max)return;
+   fs=Math.max(12,fs*max/w);t.style.fontSize=fs+'px';w=t.getComputedTextLength();if(w<=max)return;
+   let n=nome.length;while(n>3&&t.getComputedTextLength()>max){n--;t.textContent=nome.slice(0,n).trimEnd()+'…'}
+   if(!t.querySelector('title')){const ti=document.createElementNS('http://www.w3.org/2000/svg','title');ti.textContent=nome;t.appendChild(ti)}})}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>adatta());
 
   function scegli(n){sel=n||null;premi(cPass,i=>i===0?!sel:MOV[i-1]===sel);menu.value=sel||'';
    if(!sel)scheda.textContent=T.invito;
@@ -85,6 +92,6 @@
     if(!x){x={nome:n,ospite:ospite.test(m.ruolo||'')};ms.push(x)}else if(!ospite.test(m.ruolo||''))x.ospite=false;
     (schede[n]=schede[n]||[]).push(g.nome+' · '+[m.ruolo,m.da?m.da+'–'+(m.a||''):''].filter(Boolean).join(', '))});
    const ini=parseInt(g.inizio)||Math.min(...T.membri.filter(m=>m.gruppo===g.id).map(m=>parseInt(m.da)||9999));
-   return {id:g.id,nome:g.nome,inizio:ini,anni:ini+'–'+(g.fine||''),serie:g.serie||null,membri:ms}});
+   return {id:g.id,nome:g.nome,inizio:ini,anni:ini+'–'+String(g.fine||'').slice(0,4),serie:g.serie||null,membri:ms}});
   return {band,schede}};
 })();
