@@ -88,6 +88,9 @@
 :root[data-fq-tema=freddo] [data-carta] .mf{fill:var(--cf)}
 :root[data-fq-tema=freddo] [data-carta="psichedelia-sf"].accesa .fq-carta-titolo{text-shadow:2px 2px 0 var(--cc),4px 4px 0 color-mix(in srgb,var(--fr) 25%,#0a0f16)}
 :root[data-fq-tema=freddo] [data-carta="goteborg"] .fq-carta-titolo{background:linear-gradient(180deg,#fff 0,#c9dcef 45%,#5b7590 52%,#e4edf5 100%);-webkit-background-clip:text;background-clip:text}
-.fq-carta{transition:background-color .5s,color .5s}
-@media (prefers-reduced-motion:reduce){.fq-carta{transition:none}}
+/* cambio di tema morbido: fondo, testo, motivo e CTA sfumano insieme da un colore all'altro (niente movimento, solo colore) */
+.fq-carta,.fq-carta .fq-carta-meta,.fq-carta .fq-carta-meta b,.fq-carta .fq-carta-titolo,.fq-carta .fq-carta-testo{transition:background-color .9s ease,color .9s ease,text-shadow .9s ease}
+.fq-carta .fq-carta-motivo *{transition:fill .9s ease,stroke .9s ease}
+.fq-carta .fq-carta-cta{transition:background-color .9s ease,color .9s ease}
+@media (prefers-reduced-motion:reduce){.fq-carta,.fq-carta *{transition:none!important}}
 :root[data-fq-tema=freddo] [data-carta="thrash"]{--con:#fff}

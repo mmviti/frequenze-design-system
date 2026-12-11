@@ -179,7 +179,9 @@ FQ.home=function(el,o={}){
   mappa();globo();linea();spettro();
   knob.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===cur));
   if(window.gsap)gsap.from(q('.num'),{yPercent:30,opacity:0,duration:.5,ease:'power3.out'})}
- function onda(){const u=L.find(g=>g.id===o.ultima)||L[L.length-1],r=[u,...L.filter(g=>g!==u)];
+ function onda(){/* con le card il tema lo cambia il CSS (carta.css): non si ridisegnano, così i colori sfumano */
+  if(FQ.carta&&q('.onda').classList.contains('carte')){const pl=q('.onda .pal');if(pl)pl.style.setProperty('--c',cv('--amb'));return}
+  const u=L.find(g=>g.id===o.ultima)||L[L.length-1],r=[u,...L.filter(g=>g!==u)];
   if(FQ.carta){q('.onda').innerHTML=r.map((g,i)=>FQ.carta(g,{formato:i?'normale':'grande',occhiello:i?'':'Ultima storia'})).join('')+
    (W.length?`<a class="s pal" href="#palinsesto" style="--c:${cv('--amb')}"><span class="m">Palinsesto</span><b>${W.length} storie in arrivo</b><i>Vai al palinsesto →</i></a>`:'');q('.onda').classList.add('carte');const n=r.length+3;q('.onda').style.cssText=`--pal4:span ${(4-n%4)%4||2};--pal2:span ${n%2?1:2}`;FQ.carta.osserva(q('.onda'));return}
   q('.onda').innerHTML=r.map((g,i)=>`<a class="s${i?'':' big'}" href="${esc(g.url)}" style="--c:${col(g)}"><span class="m">${i?'':'Ultima storia · '}${esc(g.nome)} · ${esc(g.citta)} · ${g.a}–${g.b}</span>${FQ.glifo({a:g.a,b:g.b,colore:col(g)},i?{inchiostro:cv('--ink'),filo:cv('--h')}:{inchiostro:'#fff',filo:'#0003',tratto:cv('--on')})}<i>«${esc(g.titolo)}»</i></a>`).join('')+
