@@ -87,3 +87,32 @@ body.storia{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var
    ricalcolerebbe lo stile di ogni elemento dentro (scroll 2-3 volte più pesante). La riceve solo il bordo, con inherit. */
 @property --fq-battito{syntax:'<number>';inherits:false;initial-value:0}
 .fq-anima .storia .ch::before{--fq-battito:inherit;transform:scaleY(calc(1 + var(--fq-battito,0)*var(--storia-battito-forza,.7)));transform-origin:50% 0}
+/* passi a elenco (facoltativi): <div class="scrolly elenco">. A sinistra un elenco fermo di tutti i passi, si apre solo
+   quello attivo; lo scorrimento lo guidano dei binari vuoti (.binari, creati da S.mappa). Senza .elenco non cambia niente. */
+.storia .scrolly.elenco>.steps{grid-column:1;grid-row:1;align-self:start;position:sticky;top:8vh;padding-bottom:0;display:flex;flex-direction:column;gap:6px}
+.storia .scrolly.elenco>.binari{grid-column:1;grid-row:1;pointer-events:none}
+.storia .scrolly.elenco>.binari>i{display:block;height:48vh}
+.storia .scrolly.elenco>.binari>i:last-child{height:70vh}
+.storia .scrolly.elenco>.fig{grid-column:2;grid-row:1}
+.storia .scrolly.elenco .step{min-height:0;display:block;cursor:pointer}
+.storia .scrolly.elenco .step>div{padding:8px 12px;opacity:.55;display:grid;grid-template-rows:auto 0fr;transition:opacity .3s,grid-template-rows .35s}
+.storia .scrolly.elenco .step small{margin:0}
+.storia .scrolly.elenco .step p{overflow:hidden;min-height:0}
+.storia .scrolly.elenco .step.on>div{opacity:1;grid-template-rows:auto 1fr}
+.storia .scrolly.elenco .step.on p{padding-top:6px}
+.storia .scrolly.elenco .step.fatto small{color:var(--ink)}
+@media (max-width:900px){
+ .storia .scrolly.elenco>:is(.steps,.binari,.fig){grid-column:1}
+ .storia .scrolly.elenco>.fig{align-self:start;height:auto;top:60px}
+ .storia .scrolly.elenco .fig .cf .scr{display:flex}
+ .storia .scrolly.elenco>.steps{align-self:end;top:auto;bottom:10px;z-index:3}
+ .storia .scrolly.elenco .step:not(.on){display:none}
+ .storia .scr svg.con-terra{min-width:0}
+}
+/* mappa più ricca (facoltativa): terra e acqua, il percorso tra i passi, punti in proporzione a una misura */
+.storia svg.con-terra{overflow:visible}
+.storia .scr:has(>svg.con-terra){overflow:hidden}
+.storia svg .acqua{fill:var(--acqua,var(--surface))}
+.storia svg .terra{fill:var(--terra,color-mix(in srgb,var(--ink) 9%,var(--surface)));stroke:color-mix(in srgb,var(--ink) 35%,var(--surface));stroke-width:1;stroke-linejoin:round}
+.storia svg .percorso path{fill:none;stroke:var(--spot);stroke-linecap:round;transition:stroke-dashoffset .7s ease}
+@media (prefers-reduced-motion:reduce){.storia svg .percorso path{transition:none}}
