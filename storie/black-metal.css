@@ -95,3 +95,24 @@ body[data-pelle="black-metal"]{margin:0;background:var(--paper);color:var(--ink)
 
 /* Albero genealogico delle band (base/v1/famiglia.css): titoli nel font del genere, anni e ombre leggibili sul fondo scuro */
 [data-pelle="black-metal"] .fq-famiglia{--fq-famiglia-titolo:var(--fq-title);--fq-famiglia-anni:var(--hair);--fq-famiglia-ombra:var(--cornice);--fq-famiglia-carta:var(--cornice)}
+/* illustrazioni (storie/black-metal/illustrazioni.js con base/v1/illustrazioni.js): la stessa cornice del paesaggio
+   d'apertura; nei capitoli una lastra quadrata con la brina sul bordo alto. Movimenti lenti, come il freddo. */
+[data-pelle="black-metal"] .illustrazione{border:1px solid #223040;box-shadow:0 30px 70px -30px rgba(0,0,0,.9);background:#05080b}
+[data-pelle="black-metal"] .illustrazione figcaption{color:#8b9caf}
+[data-pelle="black-metal"] .chiaro .illustrazione{border-color:#c8d4df;box-shadow:0 24px 50px -30px rgba(11,15,20,.5)}
+[data-pelle="black-metal"] .tavola :is(.bm-onda,.bm-nebbia,.bm-gira){transform-box:view-box}
+@media (prefers-reduced-motion:no-preference){
+ [data-pelle="black-metal"] .tavola .bm-onda{animation:bm-onda 26s ease-in-out infinite alternate}
+ [data-pelle="black-metal"] .tavola .bm-lenta{animation-duration:38s}
+ [data-pelle="black-metal"] .tavola .bm-nebbia{animation:bm-nebbia 40s linear infinite alternate}
+ [data-pelle="black-metal"] .tavola .bm-nebbia.bm-lenta{animation-duration:60s;animation-direction:alternate-reverse}
+ [data-pelle="black-metal"] .tavola .bm-gira{animation:bm-gira 9s linear infinite}
+ [data-pelle="black-metal"] .tavola .bm-brilla{animation:bm-brilla 6s ease-in-out infinite alternate}
+ [data-pelle="black-metal"] .tavola .bm-riflesso{animation:bm-riflesso 7s ease-in-out infinite alternate}
+}
+[data-pelle="black-metal"] .tavola .bm-riflesso{opacity:.45}
+@keyframes bm-onda{from{transform:translateX(-30px) scaleY(.92)}to{transform:translateX(30px) scaleY(1.08)}}
+@keyframes bm-nebbia{to{transform:translateX(300px)}}
+@keyframes bm-gira{to{transform:rotate(1turn)}}
+@keyframes bm-brilla{to{opacity:.25}}
+@keyframes bm-riflesso{to{opacity:.15}}

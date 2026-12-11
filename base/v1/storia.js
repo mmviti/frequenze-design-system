@@ -15,7 +15,8 @@
      facoltativi: terra (FQ.terra[genere], costa da Natural Earth), percorso:true (linea tra i passi), misura:l=>numero e unita
      (punti in proporzione), <div class="scrolly elenco"> (passi a elenco fermo, binari di scorrimento creati qui)
    S.eventi(svg, card, {corsie,da,a,filtri,titolo})  i fatti datati della tabella eventi, una corsia per tipo
-   S.perdite(svg, card, {da,a,filtri,categorie})     le morti della tabella morti per anno ed età
+   S.perdite(svg, card, {da,a,controlli,categorie,legenda,altre})  le morti della tabella morti per anno ed età
+     facoltativi: tipo:m=>'musicista'|…, categoria:m=>chiave di categorie, filtri:[[tipo,etichetta]], eta:[min,max], tacche:[anni]
    S.multipli(box, {da,a,banda})       piccoli multipli finali: uscite per anno di ogni band
    S.classifiche(svg, card, {da,a,classifiche,gruppi,formati,controlli,titolo})  picchi in classifica per data, scala logaritmica, una linea per band
    Con base/v1/animazioni.js acceso (FQ.animazioni) la mappa passa da uno zoom all'altro in modo morbido; senza, cambia di colpo come prima.
@@ -110,17 +111,18 @@
    if(o.controlli)[['Tutti',null]].concat(o.filtri||[]).forEach(([l,f],i)=>S.chip(o.controlli,l,i===0,()=>{filtro=f;draw();if(o.titolo)o.titolo(l,E.filter(f||(()=>true)))}));draw()};
 
   /* le perdite: morti per anno ed età; categorie {nome:colore} per la categoria dello schema */
-  S.perdite=(svg,card,o={})=>{const M=T.morti.map(m=>({nome:PN[m.persona]||m.persona,data:m.data,eta:m.eta,causa:m.causa,categoria:m.categoria,gruppo:m.gruppo,tipo:m.relazione==='membro'?'musicista':'scena',nota:m.nota})).concat(o.altre||[]);
-   const CC=o.categorie||{},cc=m=>CC[m.categoria]||'var(--grey)';const W=900,H=330,x0=60,da=o.da,a=o.a,x=v=>x0+(v-da)/(a-da)*(W-x0-30),y=e=>e==null||e===''?H-50:250-(e-15)/(80-15)*210;let filtro='tutti';
+  S.perdite=(svg,card,o={})=>{const M=T.morti.map(m=>({nome:PN[m.persona]||m.persona,data:m.data,eta:m.eta,causa:m.causa,categoria:m.categoria,gruppo:m.gruppo,tipo:o.tipo?o.tipo(m):m.relazione==='membro'?'musicista':'scena',nota:m.nota})).concat(o.altre||[]);
+   if(o.categoria)M.forEach(m=>{m.categoria=o.categoria(m)});const [e0,e1]=o.eta||[15,80],tacche=o.tacche||[20,40,60,80];
+   const CC=o.categorie||{},cc=m=>CC[m.categoria]||'var(--grey)';const W=900,H=330,x0=60,da=o.da,a=o.a,x=v=>x0+(v-da)/(a-da)*(W-x0-30),y=e=>e==null||e===''?H-50:250-(e-e0)/(e1-e0)*210;let filtro='tutti';
    const draw=()=>{svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';const ax=el('g',{class:'ax'},svg),gr=el('g',{class:'grid'},svg),st=o.passo||4;
     for(let v=da;v<=a;v+=st){el('line',{x1:x(v),x2:x(v),y1:30,y2:H-30},gr);tx(ax,x(v),H-12,v,{'text-anchor':'middle'})}
-    [20,40,60,80].forEach(e=>{el('line',{x1:x0,x2:W-30,y1:y(e),y2:y(e)},gr);tx(ax,x0-8,y(e)+4,e+' anni',{'text-anchor':'end'})});
+    tacche.forEach(e=>{el('line',{x1:x0,x2:W-30,y1:y(e),y2:y(e)},gr);tx(ax,x0-8,y(e)+4,e+' anni',{'text-anchor':'end'})});
     el('line',{x1:x0,x2:W-30,y1:H-50,y2:H-50,stroke:'var(--grey)','stroke-dasharray':'4 4'},svg);tx(ax,x0+6,H-58,'età non indicata',{'text-anchor':'start'});let nb=0;
     const pl=FQ.etichette(W);M.forEach(m=>{const on=filtro==='tutti'||filtro===m.tipo,g=el('g',{class:'hit'+(on?'':' dim'),tabindex:0},svg),X=x(yf(m.data)),Y=y(m.eta)+(m.eta==null||m.eta===''?(nb++%2?14:-14):0),c=cc(m);
      if(m.tipo==='musicista')el('path',{d:`M${X-7} ${Y-7}L${X+7} ${Y+7}M${X+7} ${Y-7}L${X-7} ${Y+7}`,stroke:c,'stroke-width':3.5},g);else el('path',{d:`M${X} ${Y-8}L${X+8} ${Y}L${X} ${Y+8}L${X-8} ${Y}Z`,fill:c,stroke:'var(--ink)'},g);
      el('circle',{cx:X,cy:Y,r:12,fill:'transparent'},g);const solo=m.eta||M.every(q=>q===m||q.eta||Math.abs(x(yf(q.data))-X)>60);if(on&&solo)pl(svg,X,Y,m.nome,{},11);
      tocca(g,`<b>${m.nome}</b> · ${dataIt(m.data)}${m.eta?' · '+m.eta+' anni':''}<br>${m.causa||'causa non raccolta'}${m.gruppo?' · '+GN[m.gruppo]:''}${m.nota?'<br>'+m.nota:''}`,card)})};
-   if(o.controlli){[['tutti','Tutti'],['musicista','Musicisti'],['scena','Persone della scena']].forEach(([k,l],i)=>S.chip(o.controlli,l,i===0,()=>{filtro=k;draw()}));
+   if(o.controlli){(o.filtri||[['tutti','Tutti'],['musicista','Musicisti'],['scena','Persone della scena']]).forEach(([k,l],i)=>S.chip(o.controlli,l,i===0,()=>{filtro=k;draw()}));
     const lg=document.createElement('p');lg.className='lg';lg.innerHTML=Object.entries(o.legenda||{}).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('');o.controlli.after(lg)}draw()};
 
   /* picchi in classifica: x = data di uscita, y = posizione (scala logaritmica, 1 in alto); una linea per band, una classifica alla volta (chip).

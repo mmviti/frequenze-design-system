@@ -134,7 +134,7 @@ body>.fq-foot{margin-left:var(--toc)}
   <h4>Movimento</h4>
   <a class="i" href="#movimento">Ingressi</a>
   <h4>Uso</h4>
-  <a class="i" href="#uso">Nuova storia</a><a class="i" href="#servizi">Servizi delle storie</a><a class="i" href="#matrice">Matrice delle storie</a><a class="i" href="#marchio-nyhc">Marchio NYHC</a><a class="i" href="#pelle-goteborg">Pelle e marchio Göteborg</a><a class="i" href="#pelle-psichedelia">Pelle e illustrazioni psichedeliche</a><a class="i" href="#animazioni">Animazioni (GSAP)</a><a class="i" href="#versioni">Versioni</a>
+  <a class="i" href="#uso">Nuova storia</a><a class="i" href="#servizi">Servizi delle storie</a><a class="i" href="#matrice">Matrice delle storie</a><a class="i" href="#struttura">Struttura base delle storie</a><a class="i" href="#illustrazioni">Illustrazioni delle storie</a><a class="i" href="#marchio-nyhc">Marchio NYHC</a><a class="i" href="#pelle-goteborg">Pelle e marchio Göteborg</a><a class="i" href="#pelle-psichedelia">Pelle e illustrazioni psichedeliche</a><a class="i" href="#animazioni">Animazioni (GSAP)</a><a class="i" href="#versioni">Versioni</a>
  </nav>
  <div class="piede">Base v1 · <a href="https://github.com/mmviti/frequenze-design-system">GitHub</a><br><a href="https://mmviti.github.io/frequenze/">← Atlante</a></div>
 </aside>
@@ -787,9 +787,9 @@ FQ.neve({densita: .6, velocita: .8, colore: '#e6eef5', deriva: 18, z: 1}); // tu
  <tr><td class="camp">S.dischi(svg, card, [gruppi], {da, a, passo})</td><td>Una riga per etichetta, un segno per disco (● album, ■ EP, ○ demo, live o singolo). Etichette dei titoli senza sovrapposizioni, dentro il riquadro.</td><td>uscite</td></tr>
  <tr><td class="camp">S.calendario(svg, card, {da, a, banda, filtri, controlli, titolo})</td><td>Tutte le uscite, una riga per band; banda chiara per il periodo chiave; chip Tutte / Album / EP, demo e live più i filtri della storia.</td><td>gruppi, uscite</td></tr>
  <tr><td class="camp">S.studi(svg, card, {nome})</td><td>Un quadrato per disco, una riga per studio; «Studio non indicato» tratteggiato in fondo.</td><td>uscite</td></tr>
- <tr><td class="camp">S.mappa(svg, passi, {estensione, zoom, passi, citta, titolo, escludi})</td><td>Scrollytelling: la figura resta ferma, ogni passo accende un luogo e cambia lo zoom. Mappa schematica senza costa; i punti approssimati lo dicono nel tooltip.</td><td>luoghi</td></tr>
+ <tr><td class="camp">S.mappa(svg, passi, {estensione, zoom, passi, citta, titolo, escludi, terra, percorso, misura, unita})</td><td>Scrollytelling: la figura resta ferma, ogni passo accende un luogo e cambia lo zoom; i punti approssimati lo dicono nel tooltip. Facoltativi: <code>terra: FQ.terra['&lt;genere&gt;']</code> (costa e acqua da Natural Earth, file <code>storie/&lt;genere&gt;/terra.js</code> fatto con <code>strumenti/terra.py</code>, pochi KB), <code>percorso: true</code> (la linea tra i passi si disegna mentre scorri, i luoghi già visti restano accesi a metà), <code>misura: l =&gt; numero</code> con <code>unita</code> (punti in proporzione, es. la capienza). Con <code>&lt;div class="scrolly elenco"&gt;</code> i passi diventano un elenco fermo: si apre solo quello attivo, un tocco porta al passo; sul telefono la mappa resta in alto e il passo attivo in basso.</td><td>luoghi</td></tr>
  <tr><td class="camp">S.eventi(svg, card, {corsie, da, a, filtri, controlli, titolo})</td><td>I fatti datati, una corsia per gruppo di tipi; pieno col colore della band, vuoto se riguarda tutta la scena, tratteggiato se la fonte dà solo l'anno.</td><td>eventi, luoghi</td></tr>
- <tr><td class="camp">S.perdite(svg, card, {da, a, categorie, legenda, controlli})</td><td>Morti per anno ed età: ✕ musicista, ◆ persona della scena, colore per categoria di causa; riga in basso per l'età non indicata.</td><td>morti, persone</td></tr>
+ <tr><td class="camp">S.perdite(svg, card, {da, a, categorie, legenda, controlli, altre, tipo, categoria, filtri, eta, tacche})</td><td>Morti per anno ed età: ✕ musicista, ◆ persona della scena, colore per categoria di causa; riga in basso per l'età non indicata. Facoltativi: <code>tipo</code> e <code>categoria</code> (funzioni sulla riga), <code>filtri</code> (chip), <code>eta: [min, max]</code> e <code>tacche</code> per scene di morti giovani.</td><td>morti, persone</td></tr>
  <tr><td class="camp">S.multipli(box, {da, a, banda})</td><td>Piccoli multipli finali: uscite per anno di ogni band.</td><td>gruppi, uscite</td></tr>
  <tr><td class="camp">S.classifiche(svg, card, {da, a, classifiche, gruppi, formati, controlli, titolo})</td><td>Posizione massima per data di uscita, scala logaritmica con il n. 1 in alto, una linea per band e una classifica alla volta (chip: <code>{se_album: 'Svezia', …}</code>). Gli album senza picco raccolto stanno vuoti nella riga «senza picco»: non vuol dire per forza che non siano entrati. Aggiunto con la storia di Göteborg.</td><td>uscite, classifiche</td></tr>
  <tr><td class="camp">S.chip · S.scheda · S.segno</td><td>Chip dei filtri, testo della scheda di un disco, segno di un'uscita.</td><td></td></tr></table>
@@ -835,6 +835,35 @@ FQ.neve({densita: .6, velocita: .8, colore: '#e6eef5', deriva: 18, z: 1}); // tu
  <tr><td>Ceremonial Oath</td><td class="camp">--ceremonial-oath</td><td>--series-5 · viola</td></tr></table>
  <p class="intro"><b>Tipografia.</b> Titoli New Rocker e testo Chakra Petch, spigoloso ma leggibile sul testo lungo (entrambi ospitati qui, licenza OFL); dati IBM Plex Mono.</p>
 </section>
+<section class="s" id="struttura">
+ <h2><span class="n">27d</span>Struttura base delle storie</h2>
+ <p class="intro">Lo scheletro comune di ogni storia di Frequenze. Ogni genere ci mette la sua pelle (colori, caratteri, filo dei capitoli, illustrazioni) e i suoi dati, ma l'ordine e i pezzi sono questi. Le storie nate prima della matrice ci vengono riportate una alla volta.</p>
+ <table class="tab"><tr><th>Pezzo</th><th>Cosa c'è</th><th>Dal design system</th></tr>
+ <tr><td class="camp">Testa della pagina</td><td>Titolo «&lt;storia&gt; · &lt;sottotitolo&gt; · Frequenze, Music Dataviz», descrizione, Open Graph, dati strutturati, canonical</td><td>frequenze.css · pelli/&lt;g&gt;.css · storia.css · storie/&lt;g&gt;.css</td></tr>
+ <tr><td class="camp">01 Apertura</td><td><code>.intro</code>: traccia, titolo, sottotitolo, lede, tre cifre (<code>.kpis</code>), avviso sui temi difficili se serve, illustrazione d'apertura</td><td>illustrazioni.js + storie/&lt;g&gt;/illustrazioni.js</td></tr>
+ <tr><td class="camp">02 La radice comune</td><td>Albero genealogico delle band, chi passa da una band all'altra</td><td>FQ.famiglia</td></tr>
+ <tr><td class="camp">03… I protagonisti</td><td>Un capitolo per band o persona, alterni <code>.ch</code> / <code>.ch.chiaro</code>, ognuno con un grafico (dischi per etichetta, formazioni, classifiche)</td><td>S.dischi · FQ.linea · S.classifiche</td></tr>
+ <tr><td class="camp">La scena</td><td>Mappa a passi dei luoghi, dischi per studio, calendario delle uscite, fatti datati</td><td>S.mappa · S.studi · S.calendario · S.eventi</td></tr>
+ <tr><td class="camp">Capitoli del genere</td><td>Quello che solo questo genere ha (le chiese del black metal, le parcerias della bossa nova): grafici propri nel design system</td><td>storie/&lt;g&gt;/grafici.js</td></tr>
+ <tr><td class="camp">Le perdite</td><td>Morti per anno ed età, con cause e fonti</td><td>S.perdite</td></tr>
+ <tr><td class="camp">Quello che resta</td><td>Piccoli multipli: uscite per anno di ogni band</td><td>S.multipli</td></tr>
+ <tr><td class="camp">Fonti</td><td>Discordanze tra fonti, dati da raccogliere, elenco delle fonti; link alle tabelle in frequenze-dati</td><td>FQ.fonti</td></tr></table>
+ <p class="intro"><b>Regole.</b> I dati arrivano solo da <code>FQ.dati('&lt;genere&gt;')</code> (tabelle comuni di frequenze-dati). Nella pagina restano il testo e le chiamate ai moduli: nessuno stile e nessun grafico scritto a mano. Un grafico che serve a più generi va nella matrice; uno che serve a un genere solo va in <code>storie/&lt;genere&gt;/</code>, sempre documentato qui.</p>
+</section>
+
+<section class="s" id="illustrazioni">
+ <h2><span class="n">27e</span>Illustrazioni delle storie</h2>
+ <p class="intro">Le illustrazioni fanno parte della pelle: ogni genere ha le sue tavole, disegnate in SVG nel codice (nessuna copertina, logo o persona reale, nessuna immagine di violenza). Il motore è comune: riempie i segnaposti, ferma le animazioni fuori dallo schermo e con «riduci movimento». Le animazioni sono solo CSS (transform e opacity) nello stile del genere. Nel capitolo la tavola sta a destra della testata sul computer e sopra il testo sul telefono.</p>
+ <span class="path">base/v1/illustrazioni.js · FQ.illustrazioni() · storie/&lt;genere&gt;/illustrazioni.js</span>
+ <pre>&lt;figure class="illustrazione tavola" data-tavola="foresta" aria-hidden="true"&gt;&lt;/figure&gt;   &lt;!-- primo figlio del .ch --&gt;
+&lt;script src="https://design.frequenze.net/base/v1/illustrazioni.js" defer&gt;&lt;/script&gt;
+&lt;script src="https://design.frequenze.net/storie/black-metal/illustrazioni.js" defer&gt;&lt;/script&gt;
+// nella pagina: FQ.illustrazioni();   nel file del genere: FQ.illustrazioni.registra('black-metal', {foresta: () =&gt; '&lt;svg …'})</pre>
+ <table class="tab"><tr><th>Genere</th><th>Tavole</th></tr>
+ <tr><td class="camp">black-metal</td><td>fiordo (apertura), foresta (abeti nella nebbia), nastro (la cassetta di un demo), aurora, perdite (ferma)</td></tr>
+ <tr><td class="camp">psichedelia-sf</td><td>ballroom, acido, fiore, manifesto, tramonto, perdite: ancora con <code>FQ.psiche</code> e <code>data-psiche</code>, stesso funzionamento</td></tr></table>
+</section>
+
 <section class="s" id="animazioni">
  <h2><span class="n">27f</span>Animazioni (GSAP)</h2>
  <p class="intro">Le storie sulla matrice possono muoversi di più: i grafici si disegnano mentre scorri, le testate dei capitoli entrano in sequenza, i numeri grandi contano e il bordo dei capitoli può battere a tempo. È un modulo facoltativo, costruito su <a href="https://gsap.com/">GSAP</a> e ScrollTrigger copiati qui (non da CDN): una storia lo accende con una riga, le storie già online non lo caricano e non cambiano. Le animazioni servono a leggere i dati (l'ordine nel tempo, le linee che collegano), non a decorare. Prima storia che lo usa: «Cemento e croci».</p>
