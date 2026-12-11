@@ -6,6 +6,8 @@
    Con carta.js e carta.css (FQ.carta) la griglia «in onda» usa le card dei generi e la stessa card si apre al passaggio
    sulle città della mappa; senza, restano le tessere con il glifo. Le etichette delle città si spostano o si nascondono
    per non sovrapporsi (FQ.home ricalcola a ogni zoom).
+   La vista scelta col clic si ricorda tra le visite (localStorage 'fq-vista'): la pagina riapre in quella vista.
+   Nel Mappamondo il cielo stellato copre tutta l'apertura, anche dietro il titolo; il pianeta sta a destra.
    Richiede atlante.js (FQ.globo) per il mappamondo. GSAP (vendor/gsap/) si scarica da qui solo se il movimento è permesso.
 
    opzioni
@@ -59,13 +61,15 @@ FQ.home=function(el,o={}){
  const inD=(g,d)=>g.a<d+10&&g.b>=d;
  /* solo i decenni con almeno una storia online: gli altri compaiono quando arrivano le storie */
  const D=[1950,1960,1970,1980,1990,2000,2010,2020].filter(d=>L.some(g=>inD(g,d))),Y0=D[0],NY=D[D.length-1]+10-Y0;
+ /* vista ricordata tra le visite (localStorage 'fq-vista'); se non si può leggere, si parte dalla mappa */
+ let v0='mappa';try{const v=localStorage.getItem('fq-vista');if(['mappa','linea','globo'].includes(v))v0=v}catch(e){}
  let cur=1990,vista='mappa',GL=null,tema='freddo',shown=-1,dom=null;
  const logo=o.logo||BASE+'logo/frequenze-logo-trasparente.svg';
  const nav=(o.nav||[]).map(n=>`<a href="${esc(n.href)}">${esc(n.t)}</a>`).join('');
  el.classList.add('fqh');
  el.innerHTML=`<header class="fq-testata">${FQ.testata?FQ.testata(o.radice||''):`<a class="fq-testata-logo" href="./"><img src="${esc(logo)}" alt="Frequenze" width="250" height="58"></a><nav aria-label="Sezioni">${nav}</nav>`}</header>
 <main>
-<section class="hero" data-vista="mappa" aria-label="Atlante">
+<section class="hero" data-vista="${v0}" aria-label="Atlante">
  <div class="stage">
   <svg class="lay mp" viewBox="0 40 1000 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mappa del mondo con le città dove nascono i generi del decennio"><path class="land" d="${FQ.home.terre||''}"/><g class="pins"></g></svg>
   <div class="zoom" role="group" aria-label="Zoom della mappa"><button type="button" data-z="1" aria-label="Ingrandisci la mappa">+</button><button type="button" data-z="-1" aria-label="Riduci la mappa">−</button><button type="button" data-z="0" aria-label="Torna alla mappa intera">↺</button></div>
@@ -75,7 +79,7 @@ FQ.home=function(el,o={}){
  <div class="copy">
   <h1 class="tesi">${T.claim}</h1>
   <p class="sub">${esc(T.sub)}</p>
-  <div class="vie" role="group" aria-label="Vista"><button type="button" data-v="mappa" aria-pressed="true">Mappa</button><button type="button" data-v="linea" aria-pressed="false">Linea temporale</button><button type="button" data-v="globo" aria-pressed="false">Mappamondo</button></div>
+  <div class="vie" role="group" aria-label="Vista">${[['mappa','Mappa'],['linea','Linea temporale'],['globo','Mappamondo']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===v0}">${t}</button>`).join('')}</div>
   <p class="m">${esc(T.legenda)}</p>
  </div>
 </section>
@@ -195,7 +199,7 @@ FQ.home=function(el,o={}){
  knob.addEventListener('click',e=>{const b=e.target.closest('button');if(b)vai(+b.dataset.d)});
  knob.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();vai(D[Math.max(0,Math.min(D.length-1,D.indexOf(cur)+d))]);knob.querySelector(`[data-d="${cur}"]`).focus()});
  sp.addEventListener('click',e=>{const r=sp.getBoundingClientRect();vai(Math.max(Y0,Math.min(D[D.length-1],Math.floor((Y0+Math.floor((e.clientX-r.left)/r.width*NY))/10)*10)))});
- q('.vie').addEventListener('click',e=>{const b=e.target.closest('button');if(b)disponi(b.dataset.v)});
+ q('.vie').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;disponi(b.dataset.v);try{localStorage.setItem('fq-vista',b.dataset.v)}catch(x){}});
  gl.addEventListener('mouseover',e=>{const c=e.target.closest('.g[data-i]');if(c)mostra(+c.dataset.i)});
  gl.addEventListener('focusin',e=>{const c=e.target.closest('.g[data-i]');if(c)mostra(+c.dataset.i)});
  gl.addEventListener('click',e=>{const c=e.target.closest('.g[data-i]');if(c&&matchMedia('(hover: none)').matches&&shown!==+c.dataset.i){e.preventDefault();mostra(+c.dataset.i);q('.dh').scrollIntoView({behavior:RID.matches?'auto':'smooth',block:'center'})}});
@@ -210,6 +214,8 @@ FQ.home=function(el,o={}){
  if(FQ.carta)FQ.carta.sopra(hero,{bersagli:'.mp a.pin',genere:t=>hero.dataset.vista==='mappa'?L[+t.dataset.i]||null:null});
 
  scegliTema(root.dataset.fqTema||o.tema||'freddo');adatta();
+ /* l'apertura nasce già nella vista ricordata (niente lampo): qui si crea solo ciò che le serve */
+ if(v0!=='mappa')disponi(v0,1);
  if(!RID.matches){const s=document.createElement('script');s.src=BASE+'vendor/gsap/gsap.min.js';
   s.onload=()=>{gsap.from(sp.querySelectorAll('.col'),{opacity:0,duration:.7,ease:'power3.out',stagger:.008});gsap.from(copy,{y:30,opacity:0,duration:.8,ease:'power3.out',clearProps:'transform,opacity'})};
   if(!window.gsap)document.head.appendChild(s)}
