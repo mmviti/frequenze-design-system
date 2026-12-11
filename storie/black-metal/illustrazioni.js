@@ -55,9 +55,9 @@
    <rect width="400" height="400" fill="url(#bm-au)"/>${stelle(40,17,240)}
    <g class="bm-onda"><path d="M-80 120C20 60 140 150 240 90S420 90 480 60V120C380 160 260 120 160 170S0 160 -80 190Z" fill="url(#bm-a1)"/></g>
    <g class="bm-onda bm-lenta"><path d="M-80 180C40 130 150 210 260 160S430 150 480 130V170C380 210 280 180 170 220S20 210 -80 240Z" fill="url(#bm-a2)"/></g>
-   <path d="M0 300L60 230 96 262 150 196 196 250 240 214 292 268 340 220 400 280V400H0Z" fill="${C.monte}"/>
-   <path d="M150 196L162 214 156 212 170 232ZM340 220L352 238 346 236 360 254ZM60 230L70 244 64 243 76 256Z" fill="${C.acciaio}" opacity=".75"/>
-   <path d="M0 340Q120 322 220 336T400 328V400H0Z" fill="${C.notte}"/>${fila(7,400,60,110,C.notte,29,true)}</svg>`,
+   <path d="M0 300L60 230 96 262 150 196 196 250 240 214 292 268 340 220 400 280V400H0Z" fill="#1c2f42"/>
+   <path d="M150 196L166.8 217.0L157.0 211.4L150 219.8L143.0 211.4L134.6 215.6ZM340 220L354.4 238.0L346.0 233.2L340 240.4L334.0 233.2L326.8 236.8ZM60 230L72 245L65 241L60 247L55 241L49 244ZM240 214L250.8 227.5L244.5 223.9L240 229.3L235.5 223.9L230.1 226.6Z" fill="${C.neve}" opacity=".8"/>
+   <path d="M0 340Q120 322 220 336T400 328V400H0Z" fill="#0e1822"/>${fila(7,400,60,110,C.notte,29,true)}</svg>`,
   perdite:()=>{const r=caso(13);let rami='';const ramo=(x,y,a,l,w,n)=>{if(n<0||l<6)return;const x2=x+Math.cos(a)*l,y2=y-Math.sin(a)*l;rami+=`<path d="M${f(x)} ${f(y)}L${f(x2)} ${f(y2)}" stroke-width="${f(w)}"/>`;
      ramo(x2,y2,a+.35+r()*.3,l*.72,w*.65,n-1);ramo(x2,y2,a-.3-r()*.3,l*.68,w*.65,n-1)};ramo(200,330,Math.PI/2,90,9,6);
    return `<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><rect width="400" height="400" fill="#dfe6ec"/>
