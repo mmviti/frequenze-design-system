@@ -127,7 +127,7 @@ FQ.home=function(el,o={}){
    t.setAttribute('x',ok[0]);t.setAttribute('y',ok[1]);t.setAttribute('text-anchor',ok[2]);occ.push(box(ok))})}
  function globo(){if(!GL)return;const by={};const add=(g,live)=>g.ats.forEach(a=>{if(LL[a])(by[a]=by[a]||[]).push([g,live])});L.forEach(g=>add(g,1));W.forEach(g=>add(g,0));const on=[];
   GL.stazioni(Object.entries(by).map(([a,l])=>{const act=l.filter(e=>inD(e[0],cur)),best=act.find(e=>e[1])||act[0]||l[0];if(act.length)on.push(LL[a]);
-   return {id:a,lon:LL[a][0],lat:LL[a][1],on:act.length>0,nome:best[0].citta.split(' · ')[0],colore:act.length&&best[1]?col(best[0]):cv('--g'),titolo:best[0].citta+': '+(act.length?act.map(e=>e[0].nome).join(', '):'nessun genere in questo decennio')}}));
+   return {id:a,lon:LL[a][0],lat:LL[a][1],on:act.length>0,storia:act.some(e=>e[1]),nome:best[0].citta.split(' · ')[0],colore:act.length&&best[1]?col(best[0]):cv('--g'),titolo:best[0].citta+': '+(act.length?act.map(e=>e[0].nome).join(', '):'nessun genere in questo decennio')}}));
   if(on.length){const m=on.reduce((p,r)=>[p[0]+r[0],p[1]+r[1]],[0,0]);GL.vai(m[0]/on.length,Math.max(-10,Math.min(45,m[1]/on.length)))}}
  function linea(){const Wd=tl.clientWidth,H=tl.clientHeight;if(!Wd||vista!=='linea')return;const x0=Wd*(innerWidth<700?.3:.54),x1=Wd-24,x=y=>x0+(y-1950)/80*(x1-x0),top=H*.14,lane=(H*.74)/L.length;let s='';
   for(let d=1950;d<=2030;d+=10)s+=`<line x1="${x(d)}" x2="${x(d)}" y1="${top-14}" y2="${top+lane*L.length}" stroke="${cv('--h')}"/><text x="${x(d)+3}" y="${top-20}" font-family="IBM Plex Mono" font-size="11" fill="${cv('--g')}">’${String(d).slice(2)}</text>`;
@@ -161,7 +161,7 @@ FQ.home=function(el,o={}){
  /* regia: cambia la disposizione dell'apertura e anima il passaggio (FLIP) */
  function disponi(v,silenzio){if(v===vista)return;const r0=copy.getBoundingClientRect();vista=v;hero.dataset.vista=v;allinea();
   el.querySelectorAll('.vie button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-  if(v==='globo'&&!GL&&FQ.globo)GL=FQ.globo(gb,{etichetta:'Mappamondo con le città dei generi: trascinalo o usa le frecce per girarlo',centro:[-30,35],scegli:a=>{const g=L.find(x=>x.ats.includes(a)&&inD(x,cur))||L.find(x=>x.ats.includes(a));if(g)location.href=g.url}});
+  if(v==='globo'&&!GL&&FQ.globo)GL=FQ.globo(gb,{ferma:()=>!!(sopra&&sopra.aperta()),etichetta:'Mappamondo con le città dei generi: trascinalo o usa le frecce per girarlo',centro:[-30,35],scegli:a=>{const g=L.find(x=>x.ats.includes(a)&&inD(x,cur))||L.find(x=>x.ats.includes(a));if(g)location.href=g.url}});
   globo();linea();if(v==='mappa')etichette();
   if(window.gsap&&!silenzio){const r1=copy.getBoundingClientRect();gsap.fromTo(copy,{x:r0.left-r1.left,y:r0.top-r1.top},{x:0,y:0,duration:.9,ease:'power3.inOut',clearProps:'transform'});
    const lay={mappa:mp,linea:tl,globo:gb}[v];
@@ -211,7 +211,14 @@ FQ.home=function(el,o={}){
  new ResizeObserver(spettro).observe(sp.parentNode);
  document.fonts&&document.fonts.ready.then(()=>{allinea();etichette()});
  /* la card del genere al passaggio sulle città in onda (al tocco: primo tocco la apre, il secondo apre la storia) */
- if(FQ.carta)FQ.carta.sopra(hero,{bersagli:'.mp a.pin',genere:t=>hero.dataset.vista==='mappa'?L[+t.dataset.i]||null:null});
+ /* anche sulle città accese del mappamondo, con la card inclinata in 3D come la superficie del pianeta */
+ const sopra=FQ.carta?FQ.carta.sopra(hero,{bersagli:'.mp a.pin,.gb .fq-globo-p.storia',
+  genere:t=>{const v=hero.dataset.vista;if(v==='mappa'&&t.dataset.i!=null)return L[+t.dataset.i]||null;if(v==='globo'&&t.dataset.id){const a=t.dataset.id;return L.find(x=>x.ats.includes(a)&&inD(x,cur))||null}return null},
+  inclina:t=>{if(!t.dataset.id||!GL)return null;const c=GL.centro(),g=gb.getBoundingClientRect(),r=t.getBoundingClientRect(),k=v=>Math.max(-1,Math.min(1,v));
+   return c.r?{x:k((r.left+r.width/2-g.left-c.x)/c.r),y:k((r.top+r.height/2-g.top-c.y)/c.r)}:null},
+  chiusa:()=>{if(GL)GL.riprendi()}}):null;
+ /* se si gira il pianeta la città scappa: la card si chiude */
+ if(sopra)gb.addEventListener('pointerdown',e=>{if(e.target.closest('.fq-globo-sup'))sopra.chiudi()});
 
  scegliTema(root.dataset.fqTema||o.tema||'freddo');adatta();
  /* l'apertura nasce già nella vista ricordata (niente lampo): qui si crea solo ciò che le serve */

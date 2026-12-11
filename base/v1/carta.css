@@ -61,7 +61,12 @@
 .fq-carta-pop.basso{top:auto!important;bottom:12px;left:12px;right:12px;width:auto;max-width:none}
 .fq-carta-chiudi{position:absolute;top:6px;right:6px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:var(--cf,#000);color:var(--ci,#fff);font:400 22px/1 system-ui,sans-serif;cursor:pointer}
 .fq-carta-pop .fq-carta-chiudi{background:color-mix(in srgb,#000 55%,transparent);color:#fff}
-@media (prefers-reduced-motion:reduce){.fq-carta-pop,.fq-carta-pop.aperta{transition:none;transform:none}}
+/* sul mappamondo: la card arriva ruotando dal pianeta e resta inclinata come la sua superficie, con un riflesso che segue la luce */
+.fq-carta-pop.tre-d{transform:perspective(1100px) rotateX(var(--fq-rx,0deg)) rotateY(calc(var(--fq-ry,0deg) * 3)) scale(.92);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.fq-carta-pop.tre-d.aperta{transform:perspective(1100px) rotateX(var(--fq-rx,0deg)) rotateY(var(--fq-ry,0deg));transition:opacity .25s,transform .55s cubic-bezier(.2,.8,.2,1);box-shadow:calc(var(--fq-ry,0deg) / 1deg * -1.2px) 24px 60px rgba(0,0,0,.65)}
+.fq-carta-pop.tre-d::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at var(--fq-luce,50%) 0%,rgba(255,255,255,.12),transparent 55%);mix-blend-mode:screen}
+.fq-carta-pop.tre-d.basso{transform:none}
+@media (prefers-reduced-motion:reduce){.fq-carta-pop,.fq-carta-pop.aperta,.fq-carta-pop.tre-d,.fq-carta-pop.tre-d.aperta{transition:none;transform:none}}
 
 /* ---- pelli: una per genere, con le stesse variabili ---- */
 [data-carta="rock-and-roll"]{--cf:#f3ead7;--ci:#1d1712;--cs:#c8401e;--con:#fbf7ee;--cc:#f2b705;--cft:'FQC Alfa Slab';--cfr:Rockwell,Georgia,serif}

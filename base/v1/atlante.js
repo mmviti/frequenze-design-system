@@ -68,8 +68,9 @@ function terre(){if(TERRE)return TERRE;const b=atob(LAND),p=[];
    Il pianeta può stare in una parte del riquadro: --fq-globo-cx (centro, 0..1 della larghezza, predefinito .5)
    e --fq-globo-cw (larghezza della zona del pianeta, 0..1, predefinito 1); il cielo riempie tutto el.
    Trascinamento, rotella e pizzico valgono solo sul pianeta: fuori, la pagina scorre normalmente.
-   stazioni: [{id, nome, lon, lat, on, colore, titolo}] · on = acceso nel decennio scelto
-   ritorna {stazioni(lista), vai(lon,lat), zoom(f), ridisegna()} oppure null se il canvas non c'è */
+   stazioni: [{id, nome, lon, lat, on, storia, colore, titolo}] · on = acceso nel decennio scelto · storia = ha una storia online (sta sopra le vicine)
+   ferma() → true sospende la rotazione automatica (es. mentre è aperta una card sopra una città)
+   ritorna {stazioni(lista), vai(lon,lat), zoom(f), ridisegna(), riprendi(), centro() → {x,y,r} in px dentro el} oppure null se il canvas non c'è */
 FQ.globo=function(el,o={}){
  const cv=document.createElement('canvas');const x=cv.getContext&&cv.getContext('2d');if(!x)return null;
  el.classList.add('fq-globo');el.innerHTML='';
@@ -121,7 +122,7 @@ FQ.globo=function(el,o={}){
  function ciclo(t){raf=0;let muove=false;
   if(tw){const k=Math.min(1,(t-tw.t0)/tw.d),e=k<.5?2*k*k:1-(-2*k+2)**2/2;lon0=tw.a[0]+(tw.b[0]-tw.a[0])*e;lat0=tw.a[1]+(tw.b[1]-tw.a[1])*e;if(k<1)muove=true;else tw=null}
   else if(Math.abs(vx)+Math.abs(vy)>.01){lon0-=vx;lat0=Math.max(-70,Math.min(70,lat0+vy));vx*=.92;vy*=.92;muove=true}
-  else if(!RID.matches&&o.gira!==false&&performance.now()>fermo&&el.offsetParent){lon0-=.06;muove=true}
+  else if(!RID.matches&&o.gira!==false&&performance.now()>fermo&&el.offsetParent&&!(o.ferma&&o.ferma())){lon0-=.06;muove=true}
   disegna();if(muove&&el.offsetParent)raf=requestAnimationFrame(ciclo)}
  const vai0=()=>{if(!raf)raf=requestAnimationFrame(ciclo)};
  const pausa=ms=>{fermo=performance.now()+ms};
@@ -137,19 +138,20 @@ FQ.globo=function(el,o={}){
  sup.addEventListener('keydown',e=>{const m={ArrowLeft:[10,0],ArrowRight:[-10,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];
   if(m){e.preventDefault();pausa(6000);vai(lon0-m[0]/z,lat0-m[1]/z)}else if(e.key==='+'||e.key==='=')zoom(1.35);else if(e.key==='-')zoom(.74)});
  zm.onclick=e=>{const b=e.target.closest('[data-z]');if(b)zoom(+b.dataset.z)};
- lay.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&o.scegli)o.scegli(b.dataset.id)});
+ /* si sceglie a evento finito: se un altro ascoltatore (es. la card al primo tocco) l'ha fermato con preventDefault, non si va */
+ lay.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&o.scegli)setTimeout(()=>{if(!e.defaultPrevented)o.scegli(b.dataset.id)})});
  lay.addEventListener('pointerenter',()=>pausa(1e9),true);lay.addEventListener('pointerleave',()=>{pausa(3000);vai0()},true);
  el.addEventListener('focusin',()=>pausa(1e9));el.addEventListener('focusout',()=>{pausa(3000);vai0()});
  function zoom(f,subito){z=Math.max(.8,Math.min(4,z*f));pausa(5000);subito?disegna():vai0()}
  function vai(l,f){const a=[lon0,lat0];let b=[l,Math.max(-70,Math.min(70,f))];b[0]=a[0]+((b[0]-a[0]+540)%360-180);
   if(RID.matches){lon0=b[0];lat0=b[1];disegna();return}tw={a,b,t0:performance.now(),d:900};vai0()}
- function stazioni(l){st=l;lay.innerHTML=l.map(v=>'<button type="button" class="fq-globo-p'+(v.on?' on':'')+'" data-id="'+v.id+'" style="--c:'+(v.colore||'var(--spot,#ffb347)')+'" aria-label="'+(v.titolo||v.nome)+'"><i></i><span>'+v.nome+'</span></button>').join('');
+ function stazioni(l){st=l;lay.innerHTML=l.map(v=>'<button type="button" class="fq-globo-p'+(v.on?' on':'')+(v.storia?' storia':'')+'" data-id="'+v.id+'" style="--c:'+(v.colore||'var(--spot,#ffb347)')+'" aria-label="'+(v.titolo||v.nome)+'"><i></i><span>'+v.nome+'</span></button>').join('');
   bt={};lay.querySelectorAll('[data-id]').forEach(b=>bt[b.dataset.id]=b);
   /* in tastiera si passa solo dalle stazioni accese */
   l.forEach(v=>{if(!v.on)bt[v.id].tabIndex=-1});if(W)disegna()}
  stazioni(o.stazioni||[]);
  new ResizeObserver(misura).observe(el);
- return {stazioni,vai,zoom,ridisegna:()=>{misura()}};
+ return {stazioni,vai,zoom,ridisegna:()=>{misura()},riprendi:()=>{pausa(1500);vai0()},centro:()=>({x:CX,y:H/2,r:R})};
 };
 })();
 

@@ -17,6 +17,8 @@
                                        la card come anteprima al passaggio su un elemento (le città della mappa):
                                        mouse e tastiera al passaggio/focus; al tocco il primo tocco apre la card, il secondo segue il link.
                                        host = contenitore posizionato; bersagli = selettore; genere(el) → genere o null.
+                                       facoltativi: inclina(el) → {x,y} da -1 a 1 (posizione sul mappamondo): la card si inclina in 3D
+                                       come la superficie del pianeta; chiusa() quando la card si chiude.
                                        ritorna {chiudi(), aperta()}
    FQ.carta.pelle(id)                  id della pelle della card per un id dei dati (es. 'rnr' → 'rock-and-roll') */
 (function(){
@@ -87,13 +89,17 @@ FQ.carta.osserva=function(el){const cc=el.querySelectorAll('.fq-carta:not(.acces
 FQ.carta.sopra=function(host,o){
  const tocco=matchMedia('(hover: none)'),pop=document.createElement('div');let cur=null,timer=0;
  pop.className='fq-carta-pop';pop.setAttribute('aria-hidden','true');host.appendChild(pop);
- const chiudi=()=>{clearTimeout(timer);cur=null;pop.classList.remove('aperta')};
+ const chiudi=()=>{clearTimeout(timer);const c=cur;cur=null;pop.classList.remove('aperta');if(c&&o.chiusa)o.chiusa()};
  function apri(t,dito){const g=o.genere(t);if(!g){chiudi();return}clearTimeout(timer);
   if(cur!==t){cur=t;pop.innerHTML=FQ.carta(g,{formato:'compatta',tab:false,livello:'p'})+(dito||tocco.matches?'<button type="button" class="fq-carta-chiudi" aria-label="Chiudi">×</button>':'');pop.firstChild.classList.add('accesa')}
   const h=host.getBoundingClientRect(),r=t.getBoundingClientRect(),w=pop.offsetWidth||300,ph=pop.offsetHeight||300,m=12;
+  const k=o.inclina&&o.inclina(t);pop.classList.toggle('tre-d',!!k);
   if(h.width<560){pop.style.left=m+'px';pop.style.top='';pop.classList.add('basso')}
-  else{pop.classList.remove('basso');let x=r.right-h.left+m;if(x+w>h.width-m)x=r.left-h.left-w-m;
-   let y=r.top-h.top+r.height/2-ph/2;y=Math.max(m,Math.min(h.height-ph-m,y));pop.style.left=Math.max(m,x)+'px';pop.style.top=y+'px'}
+  else{pop.classList.remove('basso');let x=r.right-h.left+m,dx=1;if(x+w>h.width-m){x=r.left-h.left-w-m;dx=-1}
+   let y=r.top-h.top+r.height/2-ph/2;y=Math.max(m,Math.min(h.height-ph-m,y));pop.style.left=Math.max(m,x)+'px';pop.style.top=y+'px';
+   pop.style.transformOrigin=(dx>0?'0':'100%')+' '+(r.top-h.top+r.height/2-y)+'px'}
+  /* 3D: la card si inclina come il piano tangente al pianeta nel punto della città (k = scostamento dal centro, -1..1) */
+  if(k){pop.style.setProperty('--fq-ry',(k.x*16).toFixed(1)+'deg');pop.style.setProperty('--fq-rx',(-k.y*12).toFixed(1)+'deg');pop.style.setProperty('--fq-luce',(50-k.x*40).toFixed(0)+'%')}
   pop.classList.add('aperta')}
  const tra=e=>e.target.closest&&e.target.closest(o.bersagli);
  host.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;if(pop.contains(e.target)){clearTimeout(timer);return}const t=tra(e);if(t)apri(t)});
