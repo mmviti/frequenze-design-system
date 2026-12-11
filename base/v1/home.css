@@ -31,9 +31,11 @@
 .fqh .tl,.fqh .gb{opacity:0;pointer-events:none}
 .fqh .hero[data-vista=linea] .mp,.fqh .hero[data-vista=globo] .mp{opacity:0;pointer-events:none}
 .fqh .hero[data-vista=linea] .tl,.fqh .hero[data-vista=globo] .gb{opacity:1;pointer-events:auto}
-.fqh .gb{left:50%;right:max(5vw,16px);top:clamp(24px,4vw,56px);bottom:clamp(24px,4vw,56px);width:auto;height:auto;--fq-globo-aria:28px;--surface:var(--gs);--grey:var(--gg);--hair:var(--h);--spot:var(--amb);--paper:var(--n)}
+/* mappamondo: il cielo occupa tutta l'apertura (anche dietro il titolo), il pianeta sta nella metà destra */
+.fqh .gb{--fq-globo-cx:.725;--fq-globo-cw:.45;--fq-globo-aria:28px;--surface:var(--gs);--grey:var(--gg);--hair:var(--h);--spot:var(--amb);--paper:var(--n)}
 .fqh .stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 38% 60% at 4% 55%,var(--n) 30%,color-mix(in srgb,var(--n) 80%,transparent) 55%,transparent 100%);transition:opacity .5s}
 .fqh .hero[data-vista=globo] .stage::after{opacity:0}
+.fqh .gb .fq-globo-zoom{right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px)}
 .fqh .hero[data-vista=linea] .stage::after{background:linear-gradient(90deg,var(--n) 34%,transparent 52%)}
 .fqh .copy{position:relative;z-index:2;max-width:min(440px,32vw);padding:clamp(28px,4vw,56px) 0;pointer-events:none}
 .fqh .hero[data-vista=mappa] .copy{padding:16px 0}
@@ -138,7 +140,7 @@
 @media(max-width:700px){
  .fqh .hero,.fqh .hero[data-vista]{display:block;min-height:0;padding-top:0}
  .fqh .stage{position:relative;height:72vw;margin:0 calc(-1*max(5vw,16px))}.fqh .hero[data-vista=globo] .stage{height:100vw}
- .fqh .gb{left:0;right:0;top:0;bottom:0}.fqh .stage::after{display:none}
+ .fqh .gb{--fq-globo-cx:.5;--fq-globo-cw:1}.fqh .stage::after{display:none}
  .fqh .copy,.fqh .hero[data-vista] .copy{max-width:none;padding:18px 0 28px}
  .fqh .mp text{display:none}
  .fqh .dh{min-height:0}

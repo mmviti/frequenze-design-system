@@ -16,8 +16,9 @@
 /* Mappamondo */
 /* :where = specificità zero, così la pagina può posizionare il contenitore come vuole */
 :where(.fq-globo){position:relative;min-height:280px}
-.fq-globo{overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-.fq-globo-sup{position:absolute;inset:0;cursor:grab}
+.fq-globo{overflow:hidden;user-select:none;-webkit-user-select:none}
+.fq-globo canvas{position:absolute;left:0;top:0}
+.fq-globo-sup{position:absolute;inset:0;cursor:grab;touch-action:none;border-radius:50%}
 .fq-globo-sup:active{cursor:grabbing}
 .fq-globo-sup:focus-visible{outline:1px solid var(--spot,#ffb347);outline-offset:-4px}
 .fq-globo canvas{display:block}

@@ -65,6 +65,9 @@ function terre(){if(TERRE)return TERRE;const b=atob(LAND),p=[];
  return TERRE=p}
 
 /* FQ.globo(el, {stazioni, centro:[lon,lat], scegli(id), etichetta})
+   Il pianeta può stare in una parte del riquadro: --fq-globo-cx (centro, 0..1 della larghezza, predefinito .5)
+   e --fq-globo-cw (larghezza della zona del pianeta, 0..1, predefinito 1); il cielo riempie tutto el.
+   Trascinamento, rotella e pizzico valgono solo sul pianeta: fuori, la pagina scorre normalmente.
    stazioni: [{id, nome, lon, lat, on, colore, titolo}] · on = acceso nel decennio scelto
    ritorna {stazioni(lista), vai(lon,lat), zoom(f), ridisegna()} oppure null se il canvas non c'è */
 FQ.globo=function(el,o={}){
@@ -75,28 +78,28 @@ FQ.globo=function(el,o={}){
  const zm=document.createElement('div');zm.className='fq-globo-zoom';zm.innerHTML='<button type="button" data-z="1.35" aria-label="Avvicina">+</button><button type="button" data-z="0.74" aria-label="Allontana">−</button>';
  const sup=document.createElement('div');sup.className='fq-globo-sup';sup.tabIndex=0;sup.setAttribute('role','application');
  sup.setAttribute('aria-label',o.etichetta||'Mappamondo: trascina o usa le frecce per girarlo, + e − per lo zoom');
- sup.appendChild(cv);el.append(sup,lay,zm);
- let lon0=(o.centro||[-40,30])[0],lat0=(o.centro||[-40,30])[1],z=1,vx=0,vy=0,tw=null,fermo=0,raf=0,W=0,H=0,R=0,aria=0,dpr=1,st=[],bt={};
+ el.append(cv,sup,lay,zm);
+ let lon0=(o.centro||[-40,30])[0],lat0=(o.centro||[-40,30])[1],z=1,vx=0,vy=0,tw=null,fermo=0,raf=0,W=0,H=0,R=0,aria=0,dpr=1,st=[],bt={},CX=0,cx=.5,cw=1;
  const T=terre(),rad=Math.PI/180;
  const prj=(l,f)=>{const L=l-lon0*rad,cl=Math.cos(f),a=cl*Math.cos(L),y=cl*Math.sin(L),zz=Math.sin(f),c0=Math.cos(lat0*rad),s0=Math.sin(lat0*rad);
-  return [a*c0+zz*s0,W/2+R*y,H/2-R*(-a*s0+zz*c0)]};
+  return [a*c0+zz*s0,CX+R*y,H/2-R*(-a*s0+zz*c0)]};
  const col=()=>{const s=getComputedStyle(el),g=(v,d)=>s.getPropertyValue(v).trim()||d;
   const hx=v=>/^#[0-9a-f]{6}$/i.test(v)?v:'#ffb347',mare=g('--surface','#171512');
   return {terra:g('--grey','#8d8574'),mare,luce:g('--fq-globo-luce',mare==='#171512'?'#25221d':mare),filo:g('--hair','#2b2822'),spot:g('--spot','#ffb347'),stella:g('--ink','#efe6d2'),alone:hx(g('--spot','#ffb347')),scuro:parseInt(hx(mare).slice(1,3),16)<90}};
- function misura(){const r=el.getBoundingClientRect();W=r.width;H=r.height;aria=parseFloat(getComputedStyle(el).getPropertyValue('--fq-globo-aria'))||o.aria||0;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';vai0()}
+ function misura(){const r=el.getBoundingClientRect();W=r.width;H=r.height;const cs=getComputedStyle(el),n=(v,d)=>{const f=parseFloat(cs.getPropertyValue(v));return isFinite(f)?f:d};aria=n('--fq-globo-aria',o.aria||0);cx=n('--fq-globo-cx',.5);cw=n('--fq-globo-cw',1);dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';vai0()}
  function disegna(){
-  R=Math.max(40,Math.min(W*.4,H*.5-aria))*z;const c=col();x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+  R=Math.max(40,Math.min(W*cw*.4,H*.5-aria,H*.5/1.16))*z;CX=W*cx;posa();const c=col();x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
   if(o.cielo!==false&&c.scuro){/* stelle: colore del testo, scorrono con la longitudine, scintillano solo se il movimento è permesso */
    const t=RID.matches?0:performance.now()/1000,sx=-lon0/360*W*.35,sy=lat0/180*H*.35;x.fillStyle=c.stella;
-   for(const [u,v,m,f] of STELLE){const px=((u*W+sx)%W+W)%W,py=((v*H+sy)%H+H)%H,dx=px-W/2,dy=py-H/2;if(dx*dx+dy*dy<R*R*1.02)continue;
+   for(const [u,v,m,f] of STELLE){const px=((u*W+sx)%W+W)%W,py=((v*H+sy)%H+H)%H,dx=px-CX,dy=py-H/2;if(dx*dx+dy*dy<R*R*1.02)continue;
     x.globalAlpha=(.18+.6*m)*(t?.75+.25*Math.sin(t*(.6+f*1.8)+f*40):1);const q=.6+m*1.6;x.fillRect(px,py,q,q)}
    x.globalAlpha=1;
    /* atmosfera: alone dello spot attorno al bordo */
-   const h=x.createRadialGradient(W/2,H/2,R*.96,W/2,H/2,R*1.16);h.addColorStop(0,c.alone+'00');h.addColorStop(.2,c.alone+'15');h.addColorStop(1,c.alone+'00');
-   x.fillStyle=h;x.beginPath();x.arc(W/2,H/2,R*1.16,0,7);x.fill()}
+   const h=x.createRadialGradient(CX,H/2,R*.96,CX,H/2,R*1.16);h.addColorStop(0,c.alone+'00');h.addColorStop(.2,c.alone+'15');h.addColorStop(1,c.alone+'00');
+   x.fillStyle=h;x.beginPath();x.arc(CX,H/2,R*1.16,0,7);x.fill()}
   /* oceano con luce da in alto a sinistra */
-  const g=x.createRadialGradient(W/2-R*.35,H/2-R*.4,R*.1,W/2,H/2,R);g.addColorStop(0,c.luce);g.addColorStop(1,c.mare);
-  x.beginPath();x.arc(W/2,H/2,R,0,7);x.fillStyle=g;x.fill();x.lineWidth=1;x.strokeStyle=c.filo;x.stroke();
+  const g=x.createRadialGradient(CX-R*.35,H/2-R*.4,R*.1,CX,H/2,R);g.addColorStop(0,c.luce);g.addColorStop(1,c.mare);
+  x.beginPath();x.arc(CX,H/2,R,0,7);x.fillStyle=g;x.fill();x.lineWidth=1;x.strokeStyle=c.filo;x.stroke();
   /* paralleli e meridiani ogni 30° */
   x.strokeStyle=c.filo;x.globalAlpha=.55;x.lineWidth=.8;x.beginPath();
   for(let m=-180;m<180;m+=30){let su=false;for(let f=-90;f<=90;f+=3){const [d,px,py]=prj(m*rad,f*rad);if(d>0){su?x.lineTo(px,py):x.moveTo(px,py);su=true}else su=false}}
@@ -113,6 +116,8 @@ FQ.globo=function(el,o={}){
   vis.sort((a,b)=>b[3]-a[3]);const occ=[];
   for(const [b,px,py] of vis){const w=b.textContent.length*7.6+14,r=[px+8,py-9,px+8+w,py+9],lib=!occ.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]);b.classList.toggle('muto',!lib);if(lib)occ.push(r)}
  }
+ /* la superficie da trascinare copre solo il pianeta (con un po' di margine), dentro el */
+ function posa(){const m=R*1.08,l=Math.max(0,CX-m),t=Math.max(0,H/2-m),s=sup.style;s.left=l+'px';s.top=t+'px';s.width=(Math.min(W,CX+m)-l)+'px';s.height=(Math.min(H,H/2+m)-t)+'px'}
  function ciclo(t){raf=0;let muove=false;
   if(tw){const k=Math.min(1,(t-tw.t0)/tw.d),e=k<.5?2*k*k:1-(-2*k+2)**2/2;lon0=tw.a[0]+(tw.b[0]-tw.a[0])*e;lat0=tw.a[1]+(tw.b[1]-tw.a[1])*e;if(k<1)muove=true;else tw=null}
   else if(Math.abs(vx)+Math.abs(vy)>.01){lon0-=vx;lat0=Math.max(-70,Math.min(70,lat0+vy));vx*=.92;vy*=.92;muove=true}
