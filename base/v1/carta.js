@@ -2,6 +2,9 @@
    Ogni genere ha la sua card, come la busta di un disco: stessa struttura per tutti (riga mono con genere · città · anni,
    motivo disegnato al centro, titolo della storia nel carattere del genere, CTA «Leggi la storia»), ma colori, carattere
    del titolo e motivo vengono dalla pelle del genere. Stili in carta.css (selettori .fq-carta, pelli in [data-carta]).
+   Tema: con html[data-fq-tema=caldo] la card ha i colori della pelle della storia; con il tema freddo (predefinito)
+   la stessa card passa alla notte blu dell'atlante, con il colore freddo del genere (--fr) su motivo e CTA:
+   carattere e motivo restano, cambiano solo i colori, senza ridisegnare nulla.
    Il motivo è un svg fermo, senza animazioni; il carattere del titolo si scarica solo quando la card arriva vicino allo
    schermo (FQ.carta.osserva) o quando si apre sopra la mappa.
 
@@ -66,7 +69,9 @@ FQ.carta=function(g,o={}){
  const p=pelle(g.id),nome=g.nome||g.name,citta=g.citta||g.city,a=g.a||(g.y&&g.y[0]),b=g.b||(g.y&&g.y[1]),titolo=g.titolo||g.title,url=g.url,fm=o.formato||'normale',H=o.livello||'h3';
  const mot=(M[p]||M.generico)();
  const testo=fm!=='normale'&&(g.txt)?`<p class="fq-carta-testo">${esc(g.txt)}</p>`:'';
- const stile=p?'':` style="--cs:${esc(g.c||'#ffb347')}"`;
+ /* colore freddo del genere (tema freddo dell'atlante): campo freddo, altrimenti FQ.home.freddo[id] */
+ const fr=g.freddo||(FQ.home&&FQ.home.freddo&&FQ.home.freddo[g.id])||'#7fdcff';
+ const stile=` style="--fr:${esc(fr)}${p?'':';--cs:'+esc(g.c||'#ffb347')}"`;
  return `<article class="fq-carta ${fm}" data-carta="${p||'generica'}"${stile}>`+
   `<p class="fq-carta-meta">${o.occhiello?`<b>${esc(o.occhiello)}</b> · `:''}${esc(nome)} · ${esc(citta)} · ${a}–${b}</p>`+
   `<div class="fq-carta-motivo" aria-hidden="true"><svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice">${mot}</svg></div>`+
