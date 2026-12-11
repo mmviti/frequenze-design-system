@@ -80,3 +80,17 @@
 [data-carta="goteborg"]{--cf:#0a0d10;--ci:#e6ebee;--cs:#ff6a1a;--con:#0a0d10;--cft:'FQC New Rocker';--cfr:Georgia,serif;--ctz:1.05}
 [data-carta="goteborg"] .fq-carta-titolo{background:linear-gradient(180deg,#fff 0,#c3ced6 45%,#5f707b 52%,#e6ebee 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 [data-carta="nu-metal"]{--cf:#14171b;--ci:#e6e9ed;--cs:#a8ff3e;--con:#0b0d10;--cft:'FQC Unbounded';--cfr:Impact,sans-serif;--ctw:800;--ctt:uppercase;--ctz:.82;--cts:-.01em}
+
+/* ---- tema freddo dell'atlante (html[data-fq-tema=freddo], quello predefinito): stessa card, colori della notte blu.
+   --fr è il colore freddo del genere (FQ.home.freddo); il caldo usa le pelli qui sopra. ---- */
+:root[data-fq-tema=freddo] .fq-carta{--cf:color-mix(in srgb,var(--fr) 13%,#0a0f16);--ci:#e4edf5;--cs:var(--fr);--con:#0a0f16;
+ --cc:color-mix(in srgb,var(--fr) 40%,#0a0f16);--ce:color-mix(in srgb,var(--fr) 55%,#fff);--cm:#8ea3b8}
+:root[data-fq-tema=freddo] [data-carta] .mf{fill:var(--cf)}
+:root[data-fq-tema=freddo] [data-carta="psichedelia-sf"].accesa .fq-carta-titolo{text-shadow:2px 2px 0 var(--cc),4px 4px 0 color-mix(in srgb,var(--fr) 25%,#0a0f16)}
+:root[data-fq-tema=freddo] [data-carta="goteborg"] .fq-carta-titolo{background:linear-gradient(180deg,#fff 0,#c9dcef 45%,#5b7590 52%,#e4edf5 100%);-webkit-background-clip:text;background-clip:text}
+/* cambio di tema morbido: fondo, testo, motivo e CTA sfumano insieme da un colore all'altro (niente movimento, solo colore) */
+.fq-carta,.fq-carta .fq-carta-meta,.fq-carta .fq-carta-meta b,.fq-carta .fq-carta-titolo,.fq-carta .fq-carta-testo{transition:background-color .9s ease,color .9s ease,text-shadow .9s ease}
+.fq-carta .fq-carta-motivo *{transition:fill .9s ease,stroke .9s ease}
+.fq-carta .fq-carta-cta{transition:background-color .9s ease,color .9s ease}
+@media (prefers-reduced-motion:reduce){.fq-carta,.fq-carta *{transition:none!important}}
+:root[data-fq-tema=freddo] [data-carta="thrash"]{--con:#fff}
