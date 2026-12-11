@@ -108,6 +108,12 @@
 .fqh .s.big{grid-column:span 2;grid-row:span 2;background:var(--c);color:var(--on)}
 .fqh .s.big i{font-size:clamp(34px,4vw,54px)}.fqh .s.big .m{color:var(--on2)}.fqh .s.big svg{width:min(320px,80%)}
 .fqh .s.pal{grid-column:span 2}
+/* con le card dei generi (carta.css): stessa griglia, la storia più recente in grande */
+.fqh .onda.carte .fq-carta.grande{grid-column:span 2;grid-row:span 2}
+.fqh .onda.carte .fq-carta-titolo{font-style:normal}
+.fqh .onda.carte .s.pal{grid-column:var(--pal4,span 2)}
+@media(max-width:980px){.fqh .onda.carte .s.pal{grid-column:var(--pal2,span 2)}}
+@media(max-width:480px){.fqh .onda.carte .fq-carta{padding:14px;min-height:280px}.fqh .onda.carte .fq-carta-motivo{margin:0 -14px}.fqh .onda.carte .fq-carta-cta{padding:0 12px;font-size:11px}}
 .fqh .s.pal b{font:900 clamp(40px,5vw,72px)/.9 'Big Shoulders Display',sans-serif;align-self:center}
 
 /* palinsesto */
@@ -138,5 +144,5 @@
  .fqh .dh{min-height:0}
 }
 @media(max-width:600px){.fqh .pt .ct{display:none}}
-@media(max-width:560px){.fqh .s.big{grid-row:auto}}
+@media(max-width:560px){.fqh .s.big,.fqh .onda.carte .fq-carta.grande{grid-row:auto}}
 @media (prefers-reduced-motion:reduce){.fqh *,:root[data-fq-tema] body{animation:none!important;transition:none!important}}
