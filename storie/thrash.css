@@ -71,3 +71,21 @@ body.fq::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
 .dk{--halo:#1b1918}
 .dk .cf{--surface:#1b1918}
 .fq svg[class^="plot"] text{fill:inherit}
+
+/* illustrazioni (storie/thrash/illustrazioni.js) sulla matrice: tavola d'apertura 4:5, solo transform e opacity */
+[data-pelle="thrash"] .tavola-apertura{aspect-ratio:4/5}
+[data-pelle="thrash"] .illustrazione .th-toppa{transform-box:fill-box;transform-origin:center;animation:sew .6s cubic-bezier(.2,1.4,.4,1) both}
+[data-pelle="thrash"] .illustrazione .th-t2{animation-delay:.3s}
+[data-pelle="thrash"] .illustrazione .th-t3{animation-delay:.6s}
+[data-pelle="thrash"] .illustrazione .th-t4{animation-delay:.9s}
+[data-pelle="thrash"] .tavola .th-cono{transform-box:fill-box;transform-origin:center;animation:th-batti .3s ease-in-out infinite alternate}
+[data-pelle="thrash"] .tavola .th-c1{animation-delay:-.15s}
+[data-pelle="thrash"] .tavola .th-salta{animation:th-salta 2.4s ease-in-out infinite}
+[data-pelle="thrash"] .tavola .th-ruota{animation:th-gira .8s linear infinite}
+[data-pelle="thrash"] .tavola .th-strisce{animation:th-scorri 1.2s linear infinite}
+@keyframes th-batti{from{transform:scale(1)}to{transform:scale(1.05)}}
+@keyframes th-salta{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-22px) rotate(-4deg)}}
+@keyframes th-gira{to{transform:rotate(360deg)}}
+@keyframes th-scorri{from{transform:translateY(0)}to{transform:translateY(30px)}}
+/* sulla matrice: apertura nera come prima, e la costa della baia leggibile anche nei capitoli scuri */
+[data-pelle="thrash"]{--storia-intro:var(--ink);--acqua:#16222e;--terra:#3a3430}
