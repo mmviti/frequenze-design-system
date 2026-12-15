@@ -1,0 +1,49 @@
+{
+ "lightshow": {"titolo": "Light show", "capitolo": "apertura", "regole": [
+  {"classe": "t-pulsa", "dentro": [430, 440, 555, 565], "colori": ["#2b1739"], "stile": "--a:.12;--d:5s"},
+  {"classe": "t-ondeggia", "dentro": [380, 340, 650, 620], "stile": "--box:view-box;--o:512px 500px;--a:14deg;--d:9s"},
+  {"classe": "t-ondeggia", "dentro": [320, 280, 700, 700], "stile": "--box:view-box;--o:512px 500px;--a:8deg;--d:11s"},
+  {"classe": "t-ondeggia", "dentro": [270, 190, 760, 810], "min": 300, "stile": "--box:view-box;--o:512px 500px;--a:4deg;--d:13s"},
+  {"classe": "t-respira", "dentro": [0, 300, 275, 720], "min": 40, "stile": "--box:view-box;--o:130px 512px;--a:.12;--d:3.2s"},
+  {"classe": "t-respira", "dentro": [715, 280, 1024, 800], "min": 40, "stile": "--box:view-box;--o:880px 512px;--a:.12;--d:3.6s"},
+  {"classe": "t-galleggia", "max": 90, "sfasa": 7, "stile": "--a:10px;--d:6s"},
+  {"classe": "t-colore", "min": 120, "colori": ["#fe65a0", "#fece41", "#3fd7be", "#addf53"], "sfasa": 16, "stile": "--d:16s"}
+ ]},
+ "cavi": {"titolo": "Cavi intrecciati", "capitolo": "una-sola-famiglia", "regole": [
+  {"classe": "t-ondeggia", "dentro": [30, 70, 205, 262], "stile": "--box:view-box;--o:180px 250px;--a:4deg;--d:5s"},
+  {"classe": "t-ondeggia", "dentro": [255, 60, 390, 262], "stile": "--box:view-box;--o:360px 250px;--a:4deg;--d:6s;--r:-2s"},
+  {"classe": "t-ondeggia", "dentro": [630, 75, 760, 262], "stile": "--box:view-box;--o:660px 250px;--a:4deg;--d:5.5s;--r:-1s"},
+  {"classe": "t-ondeggia", "dentro": [825, 65, 985, 262], "stile": "--box:view-box;--o:845px 250px;--a:4deg;--d:6.5s;--r:-3s"},
+  {"classe": "t-ruota", "dentro": [370, 0, 660, 260], "colori": ["#fcc841", "#fece41"], "stile": "--box:view-box;--o:512px 135px;--d:40s"},
+  {"classe": "t-galleggia", "dentro": [10, 280, 250, 515], "stile": "--a:8px;--d:7s"},
+  {"classe": "t-galleggia", "dentro": [15, 520, 260, 760], "stile": "--a:8px;--d:7s;--r:-2.5s"},
+  {"classe": "t-galleggia", "dentro": [770, 265, 1015, 505], "stile": "--a:8px;--d:7s;--r:-4s"},
+  {"classe": "t-galleggia", "dentro": [760, 520, 1010, 760], "stile": "--a:8px;--d:7s;--r:-5.5s"},
+  {"classe": null, "dentro": [395, 55, 640, 1024], "tranne": ["#fcc841", "#fece41"]},
+  {"classe": "t-pulsa", "max": 140, "min": 25, "tranne": ["#291636", "#2b1838", "#3c263f"], "sfasa": 5, "stile": "--a:.1;--d:4s"}
+ ]},
+ "microfono": {"titolo": "Microfono e coniglio bianco", "capitolo": "somebody-to-love", "regole": [
+  {"classe": null, "dentro": [380, 130, 645, 880]},
+  {"classe": "t-galleggia", "max": 75, "sfasa": 7, "stile": "--a:9px;--d:6s"},
+  {"classe": "t-respira", "dentro": [0, 0, 1024, 660], "max": 420, "min": 50, "tranne": ["#241b3a", "#f8ebd3"], "sfasa": 6, "stile": "--o:50% 100%;--a:.07;--d:4.5s"},
+  {"classe": "t-respira", "dentro": [80, 740, 950, 1024], "max": 420, "min": 40, "tranne": ["#241b3a", "#f8ebd3"], "sfasa": 6, "stile": "--a:.05;--d:6s"}
+ ]},
+ "ritratto": {"titolo": "La cantante", "capitolo": "la-voce-di-janis", "regole": [
+  {"classe": "t-ondeggia", "dentro": [205, 370, 320, 495], "stile": "--box:view-box;--o:265px 380px;--a:7deg;--d:3.4s"},
+  {"classe": "t-ondeggia", "dentro": [520, 0, 1024, 1024], "tranne": ["#26163d", "#261a39", "#fbebce", "#fdead3"], "sfasa": 4, "stile": "--box:view-box;--o:510px 360px;--a:2.5deg;--d:5s"},
+  {"classe": "t-galleggia", "dentro": [0, 0, 380, 620], "tranne": ["#26163d", "#261a39", "#fbebce", "#fdead3", "#fed449", "#f6d555"], "sfasa": 5, "stile": "--a:6px;--d:5s"}
+ ]},
+ "registratore": {"titolo": "Registratore a bobine", "capitolo": "i-dischi", "regole": [
+  {"classe": "t-ruota", "dentro": [150, 478, 462, 772], "stile": "--box:view-box;--o:305px 632px;--d:9s"},
+  {"classe": "t-ruota", "dentro": [515, 478, 825, 772], "stile": "--box:view-box;--o:670px 632px;--d:9s"},
+  {"classe": "t-ondeggia", "dentro": [235, 825, 350, 885], "colori": ["#fe7099", "#fe6697"], "stile": "--box:view-box;--o:292px 880px;--a:14deg;--d:.9s"},
+  {"classe": "t-ondeggia", "dentro": [360, 825, 475, 885], "colori": ["#fe7099", "#fe6697"], "stile": "--box:view-box;--o:415px 880px;--a:14deg;--d:1.1s;--r:-.4s"},
+  {"classe": "t-luce", "dentro": [150, 740, 820, 920], "max": 26, "sfasa": 3, "stile": "--d:1.6s"},
+  {"classe": "t-ondeggia", "dentro": [795, 15, 1015, 205], "stile": "--box:view-box;--o:900px 205px;--a:3deg;--d:6s"},
+  {"classe": "t-ondeggia", "dentro": [880, 258, 1015, 395], "stile": "--box:view-box;--o:940px 395px;--a:4deg;--d:5s;--r:-2s"},
+  {"classe": "t-ondeggia", "dentro": [725, 320, 835, 425], "stile": "--box:view-box;--o:780px 425px;--a:5deg;--d:4.5s;--r:-1s"},
+  {"classe": "t-ondeggia", "dentro": [650, 35, 785, 215], "stile": "--box:view-box;--o:720px 215px;--a:2deg;--d:4s"},
+  {"classe": "t-ruota", "dentro": [75, 75, 200, 205], "stile": "--d:24s"},
+  {"classe": "t-galleggia", "dentro": [230, 190, 840, 570], "max": 420, "tranne": ["#251533", "#faecd0"], "sfasa": 6, "stile": "--a:5px;--d:6s"}
+ ]}
+}

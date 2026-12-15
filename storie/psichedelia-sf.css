@@ -83,3 +83,9 @@ html:has(body[data-pelle="psichedelia-sf"]){background:#170a2b}
  [data-pelle="psichedelia-sf"] .illustrazione{border-radius:160px 160px 20px 20px}
  [data-pelle="psichedelia-sf"] .ch>.psiche{height:150px}
 }
+/* tavole d'autore (FQ.illustrazioni, storie/psichedelia-sf/tavole/): quadrate, nel cerchio anche sul telefono; t-colore gira sui colori del light show */
+[data-pelle="psichedelia-sf"] .tv{--tc1:#fe65a0;--tc2:#fece41;--tc3:#addf53;--tc4:#3fd7be}
+[data-pelle="psichedelia-sf"] .psiche:has(>.tv){background:#f6e9d1}
+@media (max-width:1179px){
+ [data-pelle="psichedelia-sf"] .ch>.psiche:has(>.tv){height:auto;aspect-ratio:1;width:min(78vw,340px);border-radius:50%}
+}
