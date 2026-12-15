@@ -88,3 +88,5 @@ body.playing[data-pelle="rock-and-roll"] .illustrazione .rr-gira{animation-durat
 @keyframes rr-luce{from{opacity:.35}to{opacity:1}}
 @keyframes rr-corda{from{transform:translateX(-.8px)}to{transform:translateX(.8px)}}
 @keyframes rr-bolle{from{transform:translateY(0);opacity:1}to{transform:translateY(-36px);opacity:.2}}
+/* le due Blue Suede Shoes: grafico stretto (560), non si allarga a tutta la colonna */
+[data-pelle="rock-and-roll"] #bss{max-width:620px;margin-inline:auto}
