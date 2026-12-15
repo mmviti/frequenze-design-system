@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Big+Shoulders+Display:wght@500;800&family=IBM+Plex+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap">
 <link rel="stylesheet" href="base/v1/frequenze.css">
 <link rel="stylesheet" href="pelli/atlante.css"><link rel="stylesheet" href="pelli/grunge.css"><link rel="stylesheet" href="pelli/punk.css">
-<link rel="stylesheet" href="pelli/nu-metal.css"><link rel="stylesheet" href="pelli/ska-reggae.css"><link rel="stylesheet" href="pelli/thrash.css"><link rel="stylesheet" href="pelli/rock-and-roll.css"><link rel="stylesheet" href="pelli/bossa-nova.css"><link rel="stylesheet" href="pelli/black-metal.css"><link rel="stylesheet" href="pelli/nyhc.css"><link rel="stylesheet" href="pelli/goteborg.css"><link rel="stylesheet" href="pelli/psichedelia-sf.css"><link rel="stylesheet" href="storie/psichedelia-sf.css"><script src="storie/psichedelia-sf/illustrazioni.js" data-auto defer></script>
+<link rel="stylesheet" href="pelli/nu-metal.css"><link rel="stylesheet" href="pelli/ska-reggae.css"><link rel="stylesheet" href="pelli/thrash.css"><link rel="stylesheet" href="pelli/rock-and-roll.css"><link rel="stylesheet" href="pelli/bossa-nova.css"><link rel="stylesheet" href="pelli/black-metal.css"><link rel="stylesheet" href="pelli/nyhc.css"><link rel="stylesheet" href="pelli/goteborg.css"><link rel="stylesheet" href="pelli/psichedelia-sf.css"><link rel="stylesheet" href="base/v1/tavole.css"><link rel="stylesheet" href="storie/psichedelia-sf.css"><script src="base/v1/illustrazioni.js" defer></script><script src="storie/psichedelia-sf/illustrazioni.js" data-auto defer></script>
 <script src="base/v1/frequenze.js" defer></script>
 <link rel="stylesheet" href="base/v1/famiglia.css"><script src="base/v1/famiglia.js" defer></script>
 <link rel="stylesheet" href="base/v1/atlante.css"><script src="base/v1/atlante.js" defer></script><link rel="stylesheet" href="base/v1/carta.css"><script src="base/v1/carta.js" defer></script><script src="base/v1/home.js" defer></script>
@@ -191,7 +191,7 @@ body>.fq-foot{margin-left:var(--toc)}
   <tr><td><b>I dati parlano in mono</b></td><td>Assi, legende, tooltip, didascalie e chip sono in IBM Plex Mono in ogni genere. È il filo che lega la serie.</td></tr>
   <tr><td><b>Un colore per band, per sempre</b></td><td>Ogni genere assegna le sue band a <code>series-1…6</code> una volta sola e le tiene uguali in tutti i grafici.</td></tr>
   <tr><td><b>Titoli che dicono la scoperta</b></td><td>«Superunknown raggiunge Nevermind e Ten in cima», non «Grafico a bolle degli album».</td></tr>
-  <tr><td><b>Niente testi, foto o copertine</b></td><td>Le illustrazioni sono disegnate nel codice.</td></tr>
+  <tr><td><b>Niente testi, foto o copertine</b></td><td>Le illustrazioni sono disegnate nel codice o sono tavole d'autore preparate con strumenti/tavole.py.</td></tr>
   <tr><td><b>Immagine di fianco al testo</b></td><td>Un'illustrazione non sta mai da sola su una riga con lo spazio vuoto accanto: va in colonna accanto al testo del capitolo, e su telefono sotto.</td></tr>
   <tr><td><b>Ancore dal titolo</b></td><td>L'id di ogni capitolo è il suo titolo in minuscolo con i trattini (<code>#da-aberdeen-al-numero-1</code>), mai <code>#t5</code>. I vecchi indirizzi restano validi con <code>data-vecchio</code> sulla sezione: li gira <code>frequenze.js</code>.</td></tr>
   <tr><td><b>Angoli vivi</b></td><td><code>radius-none</code> è il default della serie: card, chip, riquadri.</td></tr>
@@ -864,7 +864,33 @@ FQ.neve({densita: .6, velocita: .8, colore: '#e6eef5', deriva: 18, z: 1}); // tu
  <table class="tab"><tr><th>Genere</th><th>Tavole</th></tr>
  <tr><td class="camp">black-metal</td><td>fiordo (apertura), foresta (abeti nella nebbia), nastro (la cassetta di un demo), aurora, perdite (ferma)</td></tr>
  <tr><td class="camp">bossa-nova</td><td>copertina (apertura, nello stile delle copertine Elenco), violao (le corde vibrano), onde (il calçadão che scorre), bondinho (la funivia del Pão de Açúcar), lua (ferma)</td></tr>
- <tr><td class="camp">psichedelia-sf</td><td>ballroom, acido, fiore, manifesto, tramonto, perdite: ancora con <code>FQ.psiche</code> e <code>data-psiche</code>, stesso funzionamento</td></tr></table>
+ <tr><td class="camp">psichedelia-sf</td><td>ballroom, acido, fiore, manifesto, tramonto, perdite: ancora con <code>FQ.psiche</code> e <code>data-psiche</code>, stesso funzionamento. Tavole d'autore: lightshow, cavi, microfono, ritratto, registratore</td></tr></table>
+
+ <h3 id="tavole-autore">Tavole d'autore</h3>
+ <p class="intro">Illustrazioni fatte fuori dal codice (per «Luce liquida» con Recraft, dalla persona che cura Frequenze) e preparate per le storie: alleggerite, divise in parti e animate con lo stesso motore. Sono file SVG in <code>storie/&lt;genere&gt;/tavole/</code>: la pagina non li scarica finché la figura non si avvicina allo schermo, poi li mette nella pagina così le parti si muovono in CSS. Il disegno da fermo resta identico all'originale: con «riduci movimento» si vede quello.</p>
+ <span class="path">strumenti/tavole.py · storie/&lt;genere&gt;/tavole/tavole.json · storie/&lt;genere&gt;/tavole/&lt;nome&gt;.svg · classi t-* in base/v1/tavole.css (importato da storia.css)</span>
+ <div class="palco fq storia" data-pelle="psichedelia-sf" id="tavole-autore-prova" style="padding:18px;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px">
+  <figure class="illustrazione psiche" data-tavola="lightshow" style="aspect-ratio:1;border-radius:50%;margin:0;overflow:hidden" aria-hidden="true"></figure>
+  <figure class="illustrazione psiche" data-tavola="cavi" style="aspect-ratio:1;border-radius:50%;margin:0;overflow:hidden" aria-hidden="true"></figure>
+  <figure class="illustrazione psiche" data-tavola="microfono" style="aspect-ratio:1;border-radius:50%;margin:0;overflow:hidden" aria-hidden="true"></figure>
+  <figure class="illustrazione psiche" data-tavola="ritratto" style="aspect-ratio:1;border-radius:50%;margin:0;overflow:hidden" aria-hidden="true"></figure>
+  <figure class="illustrazione psiche" data-tavola="registratore" style="aspect-ratio:1;border-radius:50%;margin:0;overflow:hidden" aria-hidden="true"></figure>
+ </div>
+ <script>document.addEventListener('DOMContentLoaded',function(){if(window.FQ&&FQ.illustrazioni)FQ.illustrazioni(document.getElementById('tavole-autore-prova'),'psichedelia-sf')})</script>
+ <table class="tab"><tr><th>Passo</th><th>Come</th></tr>
+ <tr><td class="camp">1 · PNG → SVG</td><td>Solo se l'illustrazione è un'immagine: <code>python3 strumenti/tavole.py vettorizza disegno.png disegno.svg "#f8ebd3,#fc6b9f,…"</code>. Riduce i pixel alla tavolozza data e traccia con vtracer, senza servizi a pagamento.</td></tr>
+ <tr><td class="camp">2 · Alleggerire</td><td><code>npx svgo@3 -p 0 --multipass disegno.svg -o leggero.svg</code>: coordinate intere su 1024, differenza invisibile. Le cinque tavole di «Luce liquida» passano da 2 MB (con il PNG) a 190 KB, 60 KB compressi.</td></tr>
+ <tr><td class="camp">3 · Dividere in parti</td><td>Le regole in <code>tavole.json</code> scelgono i tracciati per colore (<code>colori</code>, <code>tranne</code>), riquadro (<code>dentro</code>, <code>centro</code>) e misura (<code>min</code>, <code>max</code>) e danno una classe di movimento con le sue variabili (<code>stile</code>); <code>sfasa</code> sparge i ritardi, <code>"classe": null</code> tiene ferma una parte. Vince la prima regola. <code>python3 strumenti/tavole.py parti tavole.json &lt;nome&gt; leggero.svg &lt;nome&gt;.svg</code>; con <code>prova</code> al posto di <code>parti</code> colora le parti di ogni regola per controllarle.</td></tr>
+ <tr><td class="camp">4 · Registrare</td><td>Nel file del genere: <code>FQ.illustrazioni.registra('&lt;genere&gt;', {nome: 'https://design.frequenze.net/storie/&lt;genere&gt;/tavole/nome.svg'})</code>. Nella pagina: <code>&lt;figure class="illustrazione tavola" data-tavola="nome"&gt;</code> e <code>FQ.illustrazioni()</code>.</td></tr>
+ <tr><td class="camp">5 · Risorse</td><td>Nella scheda della storia in <code>/risorse/</code>: <code>&lt;div class="fq-tavole" data-pelle="&lt;genere&gt;"&gt;</code> con una <code>&lt;figure&gt;&lt;div class="t" data-tavola="nome"&gt;&lt;/div&gt;&lt;figcaption&gt;…&lt;/figcaption&gt;&lt;/figure&gt;</code> per tavola (<code>base/v1/pagine/archivio.css</code>); <code>illustrazioni.js</code> con <code>data-auto</code> le riempie da solo. Ogni storia portata sulla struttura comune riceve le sue cinque tavole.</td></tr></table>
+ <table class="tab"><tr><th>Classe</th><th>Movimento</th><th>Variabili</th></tr>
+ <tr><td class="camp">t-ruota</td><td>giro completo (bobine, fiori)</td><td>--d, --o</td></tr>
+ <tr><td class="camp">t-ondeggia</td><td>oscilla attorno a un perno (manici, rose, aghi, onde della voce)</td><td>--a in gradi, --o perno</td></tr>
+ <tr><td class="camp">t-galleggia</td><td>sale e scende (gocce, ciocche, ritratti nei cerchi)</td><td>--a in px</td></tr>
+ <tr><td class="camp">t-pulsa · t-respira</td><td>si gonfia · si allarga e si stringe come un liquido</td><td>--a in frazione (.08)</td></tr>
+ <tr><td class="camp">t-luce</td><td>lampeggia (spie)</td><td>--d</td></tr>
+ <tr><td class="camp">t-colore</td><td>passa per i quattro colori --tc1…--tc4 della pelle (light show)</td><td>--d</td></tr></table>
+ <p class="intro">Tutte accettano <code>--d</code> durata, <code>--r</code> ritardo, <code>--o</code> centro e <code>--box</code> (<code>fill-box</code>: il centro è del tracciato; <code>view-box</code>: <code>--o</code> in coordinate della tavola, 0–1024). Si muovono solo transform, opacity e fill; fuori dallo schermo si fermano.</p>
 </section>
 
 <section class="s" id="animazioni">
@@ -903,11 +929,11 @@ FQ.neve({densita: .6, velocita: .8, colore: '#e6eef5', deriva: 18, z: 1}); // tu
  <div class="palco fq storia" data-pelle="psichedelia-sf" style="padding:0;min-height:0"><section class="ch chiaro" style="padding:40px 24px 24px"><p class="tk">Capitolo chiaro</p><div class="chh" style="margin:0"><h2 style="font-size:44px;margin:0">Carta da manifesto</h2></div></section></div>
  <p class="intro"><b>Le illustrazioni</b> (<code>FQ.psiche</code>). Sei tavole SVG disegnate da zero per Frequenze, generate nel codice: non copiano manifesti, copertine o loghi. Una figura con <code>data-psiche="…"</code> riceve la sua tavola; nell'apertura è <code>.illustrazione</code> (4:5), nei capitoli si mette come primo figlio del <code>.ch</code> con la classe <code>psiche</code>: sopra i 1180 px sta in un cerchio a destra del racconto, sotto diventa una fascia alta 180 px. Si animano solo con <code>transform</code> (rotazioni e onde lente), fuori dallo schermo prendono <code>.ferma</code> e si fermano, con «riduci movimento» non partono. La tavola «perdite» è ferma e a linee sottili, per il capitolo delle morti.</p>
  <div class="palco fq storia" data-pelle="psichedelia-sf" style="padding:18px;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px">
-  <figure class="illustrazione psiche" data-psiche="acido" style="aspect-ratio:1;border-radius:50%" aria-hidden="true"></figure>
-  <figure class="illustrazione psiche" data-psiche="fiore" style="aspect-ratio:1;border-radius:50%" aria-hidden="true"></figure>
-  <figure class="illustrazione psiche" data-psiche="manifesto" style="aspect-ratio:1;border-radius:50%" aria-hidden="true"></figure>
-  <figure class="illustrazione psiche" data-psiche="tramonto" style="aspect-ratio:1;border-radius:50%" aria-hidden="true"></figure>
-  <figure class="illustrazione psiche" data-psiche="perdite" style="aspect-ratio:1;border-radius:50%" aria-hidden="true"></figure>
+  <figure class="illustrazione psiche" data-psiche="acido" style="aspect-ratio:1;border-radius:50%;margin:0;overflow:hidden" aria-hidden="true"></figure>
+  <figure class="illustrazione psiche" data-psiche="fiore" style="aspect-ratio:1;border-radius:50%;margin:0;overflow:hidden" aria-hidden="true"></figure>
+  <figure class="illustrazione psiche" data-psiche="manifesto" style="aspect-ratio:1;border-radius:50%;margin:0;overflow:hidden" aria-hidden="true"></figure>
+  <figure class="illustrazione psiche" data-psiche="tramonto" style="aspect-ratio:1;border-radius:50%;margin:0;overflow:hidden" aria-hidden="true"></figure>
+  <figure class="illustrazione psiche" data-psiche="perdite" style="aspect-ratio:1;border-radius:50%;margin:0;overflow:hidden" aria-hidden="true"></figure>
  </div>
  <pre>&lt;figure class="illustrazione psiche" data-psiche="ballroom" aria-hidden="true"&gt;&lt;figcaption&gt;luce liquida&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;section class="ch"&gt;&lt;figure class="psiche illustrazione" data-psiche="acido" aria-hidden="true"&gt;&lt;/figure&gt;&lt;div class="chh"&gt;…&lt;/div&gt;…&lt;/section&gt;

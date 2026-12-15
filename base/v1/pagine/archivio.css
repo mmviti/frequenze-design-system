@@ -77,3 +77,9 @@ ul.sg li{margin:0 0 8px}
 .ty .f-grenze{font-family:'Grenze Gotisch',serif;font-size:30px}
 .ty .nero{font-weight:900}
 p.corpo-16{font-size:16px}
+/* tavole d'autore di una storia (Risorse): in cerchio, animate da base/v1/illustrazioni.js con data-auto e base/v1/tavole.css.
+   <div class="fq-tavole" data-pelle="<genere>"><figure><div class="t" data-tavola="<nome>"></div><figcaption>…</figcaption></figure>…</div> */
+.fq-tavole{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px;margin:14px 0 22px}
+.fq-tavole figure{margin:0;display:grid;gap:10px;justify-items:center}
+.fq-tavole .t{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--panel);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--c,var(--amber))}
+.fq-tavole figcaption{font:12px/1.35 'IBM Plex Mono',monospace;color:var(--dim);text-align:center}

@@ -11,6 +11,7 @@
      --storia-intro     fondo dell'apertura (il --paper del genere)
      --storia-titolo-maiuscolo  uppercase o none (none)
    Tono: le stesse regole di Mille inverni. Fatti con date, luoghi e fonti; nessuna immagine di violenza. */
+@import url('tavole.css');
 .storia *{box-sizing:border-box;min-width:0}
 html:has(body.storia){scroll-behavior:smooth;background:var(--paper)}
 body.storia{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--fq-text);overflow-x:clip}

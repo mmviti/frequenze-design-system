@@ -1,0 +1,66 @@
+# Tavole d'autore: prepara un'illustrazione SVG (es. fatta con Recraft) per le storie, leggera e divisa in parti animabili.
+# Passi (docs: index.html#illustrazioni, «Tavole d'autore»):
+#   1. PNG → SVG, solo se serve:  python3 strumenti/tavole.py vettorizza disegno.png disegno.svg "#f8ebd3,#fc6b9f,…"
+#      (riduce i pixel alla tavolozza data, poi traccia con vtracer: pip install vtracer pillow numpy)
+#   2. alleggerisci con svgo:     npx svgo@3 -p 0 --multipass disegno.svg -o leggero.svg   (coordinate intere su 1024: invisibile)
+#   3. dividi in parti:           python3 strumenti/tavole.py parti storie/<genere>/tavole/tavole.json <nome> leggero.svg storie/<genere>/tavole/<nome>.svg
+#      Le regole in tavole.json scelgono i tracciati per colore e per riquadro (coordinate 0–1024) e danno a ciascuno una
+#      classe di movimento di base/v1/storia.css (t-ruota, t-ondeggia, t-galleggia, t-pulsa, t-respira, t-colore) con le sue
+#      variabili (--o centro, --d durata, --r ritardo, --a ampiezza). Vince la prima regola che combacia; l'ordine dei
+#      tracciati non cambia, quindi il disegno resta identico da fermo. "tc": quattro colori per t-colore, scritti nella tavola.
+#      Una regola con "classe": null tiene ferme le parti che prende (es. il microfono davanti a fiamme che respirano).
+#   4. prova:                     python3 strumenti/tavole.py prova … (come «parti») colora di rosso le parti scelte da ogni regola
+# Dipende da svgpathtools (pip install svgpathtools).
+import json,re,sys
+
+def vettorizza(png,svg,tavolozza):
+  from PIL import Image,ImageFilter
+  import numpy as np,vtracer
+  P=np.array([[int(c[i:i+2],16) for i in (1,3,5)] for c in tavolozza.split(',')],float)
+  a=np.asarray(Image.open(png).convert('RGB'),float)
+  i=((a[:,:,None,:]-P[None,None])**2).sum(-1).argmin(-1).astype('uint8')
+  i=np.asarray(Image.fromarray(i).filter(ImageFilter.ModeFilter(3)))   # toglie i pixel isolati ai bordi
+  Image.fromarray(P[i].astype('uint8')).save(svg+'.tmp.png')
+  vtracer.Config(filter_speckle=4,color_precision=8,layer_difference=4,corner_threshold=60,length_threshold=4.0,
+    max_iterations=10,splice_threshold=45,path_precision=1,mode='spline',hierarchical='stacked').convert_file(svg+'.tmp.png',svg)
+  import os;os.remove(svg+'.tmp.png')
+
+def parti(spec,nome,src,out,prova=False):
+  from svgpathtools import parse_path
+  R=json.load(open(spec))[nome]['regole']
+  s=open(src).read()
+  conta=[0]*len(R)
+  def tocca(m):
+    tag=m.group(0)
+    fill=(re.search(r'fill="(#[0-9a-fA-F]{3,6})"',tag) or [None,''])[1].lower()
+    d=re.search(r' d="([^"]+)"',tag)[1]
+    try:x0,x1,y0,y1=parse_path(d).bbox()
+    except Exception:return tag
+    if x1-x0>=1000 and y1-y0>=1000:return tag   # il fondo non si muove
+    for k,r in enumerate(R):
+      if 'colori' in r and fill not in [c.lower() for c in r['colori']]:continue
+      if 'tranne' in r and fill in [c.lower() for c in r['tranne']]:continue
+      q=r.get('dentro')
+      if q and not (x0>=q[0] and y0>=q[1] and x1<=q[2] and y1<=q[3]):continue
+      c=r.get('centro')   # il centro del tracciato cade nel riquadro
+      if c and not (c[0]<=(x0+x1)/2<=c[2] and c[1]<=(y0+y1)/2<=c[3]):continue
+      if 'max' in r and max(x1-x0,y1-y0)>r['max']:continue
+      if 'min' in r and max(x1-x0,y1-y0)<r['min']:continue
+      conta[k]+=1
+      if not r['classe']:return tag   # classe null: la parte resta ferma (protegge un pezzo dalle regole che seguono)
+      if prova:return re.sub(r'fill="[^"]+"','fill="%s"'%['#f00','#00f','#0a0','#f0f','#0cc','#fa0'][k%6],tag)
+      st='--r:-%.1fs'%((conta[k]*2.399)%r['sfasa']) if r.get('sfasa') else ''   # ritardi sparsi: niente onda sincrona
+      cl=r['classe']+(' v%d'%k if r.get('stile') else '')   # le variabili della regola stanno una volta sola nello <style> della tavola
+      return tag.replace('<path','<path class="%s"%s'%(cl,' style="%s"'%st if st else ''),1)
+    return tag
+  s=re.sub(r'<path\b[^>]*/>',tocca,s)
+  tc=json.load(open(spec))[nome].get('tc')   # i quattro colori di t-colore, se la tavola li usa
+  css=('.tv-%s{%s}'%(nome,';'.join('--tc%d:%s'%(i+1,c) for i,c in enumerate(tc))) if tc and not prova else '')+''.join('.tv-%s .v%d{%s}'%(nome,k,r['stile']) for k,r in enumerate(R) if r.get('stile') and conta[k] and not prova)
+  s=re.sub(r'<svg\b[^>]*>','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid slice" class="tv tv-%s" aria-hidden="true">'%nome+('<style>%s</style>'%css if css else ''),s,count=1)
+  open(out,'w').write(s)
+  for k,r in enumerate(R):print('%-12s %-12s %4d tracciati'%(nome,r['classe'] or 'ferma',conta[k]),file=sys.stderr)
+
+if __name__=='__main__':
+  a=sys.argv[1:]
+  if a[0]=='vettorizza':vettorizza(*a[1:4])
+  else:parti(*a[1:5],prova=a[0]=='prova')
