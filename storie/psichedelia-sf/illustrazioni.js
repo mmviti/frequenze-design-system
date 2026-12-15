@@ -7,7 +7,11 @@
         oppure <script … data-auto defer>: parte da solo a DOMContentLoaded
    Tavole: ballroom (apertura, 4:5), acido (spirale), fiore, manifesto (onde a strisce), tramonto (la baia), perdite (ferma, a linee).
    Peso: solo SVG e animazioni CSS di transform (storie/psichedelia-sf.css). Fuori dallo schermo la tavola prende .ferma e le
-   animazioni si fermano; con «riduci movimento» non partono. Nessun filtro di sfocatura. */
+   animazioni si fermano; con «riduci movimento» non partono. Nessun filtro di sfocatura.
+   Tavole d'autore: cinque illustrazioni della persona che cura Frequenze (fatte con Recraft, alleggerite e divise in parti con
+   strumenti/tavole.py, regole in tavole/tavole.json) in storie/psichedelia-sf/tavole/: lightshow (apertura), cavi, ritratto,
+   microfono, registratore. Si registrano qui per FQ.illustrazioni (base/v1/illustrazioni.js, da caricare prima di questo file):
+     <figure class="illustrazione psiche" data-tavola="lightshow" aria-hidden="true"></figure>   poi FQ.illustrazioni() */
 (()=>{const FQ=window.FQ=window.FQ||{},io_s=document.currentScript;
  const C={notte:'#170a2b',crema:'#fbeedd',rosa:'#ff5fb4',arancio:'#ff7a1a',acido:'#a6e84a',turchese:'#33e1c9',viola:'#7a3cff',giallo:'#ffd23f',rosso:'#ff5a3c',lilla:'#b48cff'};
  const f=n=>Math.round(n*10)/10;
@@ -81,3 +85,6 @@
  FQ.psiche.tavole=Object.keys(T);FQ.psiche.colori=C;
  if(io_s&&io_s.hasAttribute('data-auto')){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>FQ.psiche());else FQ.psiche()}
 })();
+/* tavole d'autore: file SVG scaricati solo quando servono */
+(()=>{const s=document.currentScript,FQ=window.FQ||{};if(!s||!FQ.illustrazioni)return;const b=new URL('tavole/',s.src).href;
+ FQ.illustrazioni.registra('psichedelia-sf',Object.fromEntries(['lightshow','cavi','ritratto','microfono','registratore'].map(n=>[n,b+n+'.svg'])))})();
