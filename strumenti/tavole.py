@@ -7,7 +7,7 @@
 #      Le regole in tavole.json scelgono i tracciati per colore e per riquadro (coordinate 0–1024) e danno a ciascuno una
 #      classe di movimento di base/v1/storia.css (t-ruota, t-ondeggia, t-galleggia, t-pulsa, t-respira, t-colore) con le sue
 #      variabili (--o centro, --d durata, --r ritardo, --a ampiezza). Vince la prima regola che combacia; l'ordine dei
-#      tracciati non cambia, quindi il disegno resta identico da fermo.
+#      tracciati non cambia, quindi il disegno resta identico da fermo. "tc": quattro colori per t-colore, scritti nella tavola.
 #      Una regola con "classe": null tiene ferme le parti che prende (es. il microfono davanti a fiamme che respirano).
 #   4. prova:                     python3 strumenti/tavole.py prova … (come «parti») colora di rosso le parti scelte da ogni regola
 # Dipende da svgpathtools (pip install svgpathtools).
@@ -54,7 +54,8 @@ def parti(spec,nome,src,out,prova=False):
       return tag.replace('<path','<path class="%s"%s'%(cl,' style="%s"'%st if st else ''),1)
     return tag
   s=re.sub(r'<path\b[^>]*/>',tocca,s)
-  css=''.join('.tv-%s .v%d{%s}'%(nome,k,r['stile']) for k,r in enumerate(R) if r.get('stile') and conta[k] and not prova)
+  tc=json.load(open(spec))[nome].get('tc')   # i quattro colori di t-colore, se la tavola li usa
+  css=('.tv-%s{%s}'%(nome,';'.join('--tc%d:%s'%(i+1,c) for i,c in enumerate(tc))) if tc and not prova else '')+''.join('.tv-%s .v%d{%s}'%(nome,k,r['stile']) for k,r in enumerate(R) if r.get('stile') and conta[k] and not prova)
   s=re.sub(r'<svg\b[^>]*>','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid slice" class="tv tv-%s" aria-hidden="true">'%nome+('<style>%s</style>'%css if css else ''),s,count=1)
   open(out,'w').write(s)
   for k,r in enumerate(R):print('%-12s %-12s %4d tracciati'%(nome,r['classe'] or 'ferma',conta[k]),file=sys.stderr)

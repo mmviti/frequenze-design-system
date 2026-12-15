@@ -1,7 +1,7 @@
 /* Frequenze · tavole d'autore (aggiunta in v1): il movimento delle illustrazioni preparate con strumenti/tavole.py. */
 /* tavole d'autore (illustrazioni fatte fuori dal codice, es. Recraft, preparate con strumenti/tavole.py): ogni tracciato che si
    muove ha una classe t-* e le sue variabili: --d durata, --r ritardo, --a ampiezza, --o centro, --box (fill-box: il tracciato;
-   view-box: coordinate della tavola, 0–1024). --tc1…--tc4 sono i colori di t-colore e li dà la pelle. Solo transform, opacity e fill.
+   view-box: coordinate della tavola, 0–1024). --tc1…--tc4 sono i colori di t-colore, scritti nella tavola. Solo transform, opacity e fill.
    Si carica con base/v1/storia.css (che lo importa) o da solo, come nella documentazione. Fuori dallo schermo (.ferma) si ferma. */
 .tv{display:block;width:100%;height:100%}
 .tv [class^="t-"]{transform-box:var(--box,fill-box);transform-origin:var(--o,50% 50%)}

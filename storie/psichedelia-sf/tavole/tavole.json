@@ -1,5 +1,5 @@
 {
- "lightshow": {"titolo": "Light show", "capitolo": "apertura", "regole": [
+ "lightshow": {"titolo": "Light show", "capitolo": "apertura", "tc": ["#fe65a0", "#fece41", "#addf53", "#3fd7be"], "regole": [
   {"classe": "t-pulsa", "dentro": [430, 440, 555, 565], "colori": ["#2b1739"], "stile": "--a:.12;--d:5s"},
   {"classe": "t-ondeggia", "dentro": [380, 340, 650, 620], "stile": "--box:view-box;--o:512px 500px;--a:14deg;--d:9s"},
   {"classe": "t-ondeggia", "dentro": [320, 280, 700, 700], "stile": "--box:view-box;--o:512px 500px;--a:8deg;--d:11s"},
