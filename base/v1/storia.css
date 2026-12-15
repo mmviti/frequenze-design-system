@@ -107,7 +107,7 @@ body.storia{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var
  .storia .scrolly.elenco .fig .cf .scr{display:flex}
  .storia .scrolly.elenco>.steps{align-self:end;top:auto;bottom:10px;z-index:3}
  .storia .scrolly.elenco .step:not(.on){display:none}
- .storia .scr svg.con-terra{min-width:0}
+ .storia .scr svg.con-terra,.storia .scrolly.elenco .scr svg{min-width:0}
 }
 /* mappa più ricca (facoltativa): terra e acqua, il percorso tra i passi, punti in proporzione a una misura */
 .storia svg.con-terra{overflow:visible}

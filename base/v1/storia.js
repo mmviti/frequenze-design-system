@@ -10,6 +10,7 @@
    S.scheda(uscita)                    il testo della scheda di un disco
    S.dischi(svg, card, [gruppi], {da,a,passo})        dischi per etichetta: una riga per etichetta, un segno per disco
    S.calendario(svg, card, {da,a,banda,filtri,titolo})  tutte le uscite, una riga per band, chip di filtro
+     facoltativi: nomi:g=>testo della riga (di norma il nome senza la parte tra parentesi, al massimo 20 caratteri), altri:'Singoli' (il nome del chip che non è «Album»)
    S.studi(svg, card, {nome})          dischi per studio di registrazione, un quadrato per disco
    S.mappa(svg, passiBox, {estensione,zoom,passi,citta,titolo,escludi})  scrollytelling sui luoghi della tabella luoghi
      facoltativi: terra (FQ.terra[genere], costa da Natural Earth), percorso:true (linea tra i passi), misura:l=>numero e unita
@@ -55,9 +56,9 @@
 
   /* calendario di tutte le uscite */
   S.calendario=(svg,card,o={})=>{const da=o.da,a=o.a,[b0,b1]=o.banda||[null,null],W=900,rh=36,x0=150,H=40+G.length*rh+30,x=v=>x0+(v-da)/(a+1-da)*(W-x0-20);let filtro=0;
-   const F=[['Tutte le uscite',()=>true],['Album',u=>u.tipoN==='album'],['EP, demo e live',u=>u.tipoN!=='album']].concat(o.filtri||[]);
+   const F=[['Tutte le uscite',()=>true],['Album',u=>u.tipoN==='album'],[o.altri||'EP, demo e live',u=>u.tipoN!=='album']].concat(o.filtri||[]),nome=o.nomi||(g=>{const n=g.nome.replace(/\s*\(.*\)$/,'');return n.length>20?n.slice(0,19)+'…':n});
    const draw=()=>{svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';if(b0!=null)el('rect',{x:x(b0),y:24,width:x(b1)-x(b0),height:H-50,fill:'var(--spot)',opacity:.12},svg);
-    asse(svg,x,24,H-26,da,a,o.passo||2);G.forEach((g,i)=>tx(svg,x0-12,40+i*rh+rh/2+4,g.nome,{'text-anchor':'end','font-weight':600}));
+    asse(svg,x,24,H-26,da,a,o.passo||2);G.forEach((g,i)=>tx(svg,x0-12,40+i*rh+rh/2+4,nome(g),{'text-anchor':'end','font-weight':600}));
     const vis=uscite.filter(F[filtro][1]),dodge={};uscite.forEach(u=>{const k=u.gruppo+'|'+Math.round(x(u.y)/10),n=dodge[k]=(dodge[k]||0)+1,g=el('g',{class:'hit'+(vis.includes(u)?'':' dim'),tabindex:0},svg);S.segno(g,u,x(u.y)+(n-1)*12,40+GI[u.gruppo]*rh+rh/2,7);tocca(g,S.scheda(u),card)});
     if(o.titolo)o.titolo(F[filtro][0],vis,filtro)};
    const ctl=o.controlli;if(ctl)F.forEach(([l],i)=>S.chip(ctl,l,i===0,()=>{filtro=i;draw()}));draw()};

@@ -839,17 +839,20 @@ FQ.neve({densita: .6, velocita: .8, colore: '#e6eef5', deriva: 18, z: 1}); // tu
 </section>
 <section class="s" id="struttura">
  <h2><span class="n">27d</span>Struttura base delle storie</h2>
- <p class="intro">Lo scheletro comune di ogni storia di Frequenze. Ogni genere ci mette la sua pelle (colori, caratteri, filo dei capitoli, illustrazioni) e i suoi dati, ma l'ordine e i pezzi sono questi. Le storie nate prima della matrice ci vengono riportate una alla volta.</p>
- <table class="tab"><tr><th>Pezzo</th><th>Cosa c'è</th><th>Dal design system</th></tr>
+ <p class="intro">Lo scheletro <b>fisso</b> di ogni storia di Frequenze (deciso il 15 dicembre 2026): dodici capitoli più le fonti, sempre nello stesso ordine e con gli stessi moduli, così l'unica differenza visibile è la pelle del genere (colori, caratteri, filo, illustrazioni). Le cinque tavole stanno sempre negli stessi capitoli. Le storie nate prima ci vengono riportate una alla volta.</p>
+ <table class="tab"><tr><th>Capitolo</th><th>Cosa c'è</th><th>Dal design system</th></tr>
  <tr><td class="camp">Testa della pagina</td><td>Titolo «&lt;storia&gt; · &lt;sottotitolo&gt; · Frequenze, Music Dataviz», descrizione, Open Graph, dati strutturati, canonical</td><td>frequenze.css · pelli/&lt;g&gt;.css · storia.css · storie/&lt;g&gt;.css</td></tr>
- <tr><td class="camp">01 Apertura</td><td><code>.intro</code>: traccia, titolo, sottotitolo, lede, tre cifre (<code>.kpis</code>), avviso sui temi difficili se serve, illustrazione d'apertura</td><td>illustrazioni.js + storie/&lt;g&gt;/illustrazioni.js</td></tr>
- <tr><td class="camp">02 La radice comune</td><td>Albero genealogico delle band, chi passa da una band all'altra</td><td>FQ.famiglia</td></tr>
- <tr><td class="camp">03… I protagonisti</td><td>Un capitolo per band o persona, alterni <code>.ch</code> / <code>.ch.chiaro</code>, ognuno con un grafico (dischi per etichetta, formazioni, classifiche)</td><td>S.dischi · FQ.linea · S.classifiche</td></tr>
- <tr><td class="camp">La scena</td><td>Mappa a passi dei luoghi, dischi per studio, calendario delle uscite, fatti datati</td><td>S.mappa · S.studi · S.calendario · S.eventi</td></tr>
- <tr><td class="camp">Capitoli del genere</td><td>Quello che solo questo genere ha (le chiese e i processi del black metal; Jobim, João, Vinicius, Nara, i gruppi del Beco e le classifiche americane della bossa nova): grafici propri nel design system</td><td>storie/&lt;g&gt;/grafici.js</td></tr>
- <tr><td class="camp">Le perdite</td><td>Morti per anno ed età, con cause e fonti</td><td>S.perdite</td></tr>
- <tr><td class="camp">Quello che resta</td><td>Piccoli multipli: uscite per anno di ogni band</td><td>S.multipli</td></tr>
+ <tr><td class="camp">01 Apertura · tavola 1</td><td><code>.intro</code>: traccia, titolo, sottotitolo, lede, tre cifre (<code>.kpis</code>), avviso sui temi difficili se serve, tavola d'apertura (<code>.tavola-apertura</code>)</td><td>illustrazioni.js + storie/&lt;g&gt;/illustrazioni.js</td></tr>
+ <tr><td class="camp">02 La radice comune · tavola 2</td><td>Le band e chi passa da una all'altra</td><td>FQ.famiglia o grafico delle formazioni del genere</td></tr>
+ <tr><td class="camp">03–06 Quattro protagonisti · tavola 3 nel 05</td><td>Un capitolo per band o persona, ognuno con un grafico (dischi per etichetta, linea del tempo, classifiche)</td><td>S.dischi · FQ.linea · S.classifiche · storie/&lt;g&gt;/grafici.js</td></tr>
+ <tr><td class="camp">07 La scena</td><td>Mappa a passi dei luoghi (<code>.scrolly.elenco</code>), con studi o fatti datati se servono</td><td>S.mappa · S.studi · S.eventi</td></tr>
+ <tr><td class="camp">08 I dischi</td><td>Tutte le uscite, una riga per band</td><td>S.calendario</td></tr>
+ <tr><td class="camp">09 Capitolo del genere A · tavola 4</td><td>Il grafico che solo questo genere ha (le chiese del black metal, le parcerias della bossa nova, Presley in due classifiche)</td><td>storie/&lt;g&gt;/grafici.js o un modulo della matrice</td></tr>
+ <tr><td class="camp">10 Capitolo del genere B</td><td>Eventi, classifiche, processi o premi</td><td>S.eventi · S.classifiche · storie/&lt;g&gt;/grafici.js</td></tr>
+ <tr><td class="camp">11 Le perdite · tavola 5</td><td>Morti per anno ed età, con cause e fonti; tavola ferma</td><td>S.perdite</td></tr>
+ <tr><td class="camp">12 Quello che resta</td><td>Piccoli multipli o il confronto finale tra le band</td><td>S.multipli</td></tr>
  <tr><td class="camp">Fonti</td><td>Discordanze tra fonti, dati da raccogliere, elenco delle fonti; link alle tabelle in frequenze-dati</td><td>FQ.fonti</td></tr></table>
+ <p class="intro"><b>Grafici con Observable Plot.</b> Le storie che li usano (rock and roll) caricano d3 e Plot da qui: <code>base/v1/vendor/plot/d3-7.9.0.min.js</code> e <code>plot-0.6.19.umd.min.js</code> (licenza ISC, in LICENSE-d3 e LICENSE-plot), prima di <code>storie/&lt;g&gt;/grafici.js</code>.</p>
  <p class="intro"><b>Regole.</b> I dati arrivano solo da <code>FQ.dati('&lt;genere&gt;')</code> (tabelle comuni di frequenze-dati). Nella pagina restano il testo e le chiamate ai moduli: nessuno stile e nessun grafico scritto a mano. Un grafico che serve a più generi va nella matrice; uno che serve a un genere solo va in <code>storie/&lt;genere&gt;/</code>, sempre documentato qui.</p>
 </section>
 
@@ -864,6 +867,7 @@ FQ.neve({densita: .6, velocita: .8, colore: '#e6eef5', deriva: 18, z: 1}); // tu
  <table class="tab"><tr><th>Genere</th><th>Tavole</th></tr>
  <tr><td class="camp">black-metal</td><td>fiordo (apertura), foresta (abeti nella nebbia), nastro (la cassetta di un demo), aurora, perdite (ferma)</td></tr>
  <tr><td class="camp">bossa-nova</td><td>copertina (apertura, nello stile delle copertine Elenco), violao (le corde vibrano), onde (il calçadão che scorre), bondinho (la funivia del Pão de Açúcar), lua (ferma)</td></tr>
+ <tr><td class="camp">rock-and-roll</td><td>disco (apertura: un 78 giri giallo che gira, più veloce con l'audio acceso), studio (la vetrina con l'insegna al neon), chitarra (le corde vibrano), jukebox (le bolle salgono), fiume (ferma: il Mississippi di notte)</td></tr>
  <tr><td class="camp">psichedelia-sf</td><td>ballroom, acido, fiore, manifesto, tramonto, perdite: ancora con <code>FQ.psiche</code> e <code>data-psiche</code>, stesso funzionamento</td></tr></table>
 </section>
 
