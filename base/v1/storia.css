@@ -108,7 +108,7 @@ body.storia{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var
  .storia .scrolly.elenco .fig .cf .scr{display:flex}
  .storia .scrolly.elenco>.steps{align-self:end;top:auto;bottom:10px;z-index:3}
  .storia .scrolly.elenco .step:not(.on){display:none}
- .storia .scr svg.con-terra{min-width:0}
+ .storia .scr svg.con-terra,.storia .scrolly.elenco .scr svg{min-width:0}
 }
 /* mappa più ricca (facoltativa): terra e acqua, il percorso tra i passi, punti in proporzione a una misura */
 .storia svg.con-terra{overflow:visible}
@@ -125,3 +125,10 @@ body.storia{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var
 }
 .storia .tavola.ferma *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.storia .tavola *{animation:none!important}}
+
+/* fondo delle mappe di città (S.mappa fondo): fiume, parchi e strade schematici sotto i luoghi; colori dalla pelle */
+.storia .fondo .fondo-acqua{fill:var(--acqua,color-mix(in srgb,#3b6f9a 45%,var(--surface)))}
+.storia .fondo .fondo-parco{fill:var(--parco,color-mix(in srgb,#3f9a63 30%,var(--surface)))}
+.storia .fondo :is(.fondo-strada,.fondo-via){fill:none;stroke:color-mix(in srgb,var(--ink) 22%,var(--surface));stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.storia .fondo .fondo-via{stroke-width:2.5}
+.storia .fondo .fondo-nome{fill:var(--grey);font-family:var(--fq-mono,'IBM Plex Mono',monospace);letter-spacing:.12em;text-transform:uppercase;pointer-events:none}

@@ -72,3 +72,21 @@ body[data-pelle="rock-and-roll"]::after{content:'';position:fixed;inset:0;pointe
 [data-pelle="rock-and-roll"] svg[class^="plot"] text{fill:inherit}
 @media (max-width:900px){[data-pelle="rock-and-roll"] .intro{grid-template-columns:1fr}[data-pelle="rock-and-roll"] .intro .kpis{grid-template-columns:1fr}[data-pelle="rock-and-roll"] .fig .cf{padding:10px 12px}}
 @media (prefers-reduced-motion:reduce){[data-pelle="rock-and-roll"] :is(.disc,.pulse,.marchia,.pop),[data-pelle="rock-and-roll"] .cf.rv.in .scr svg{animation:none}}
+
+/* illustrazioni (storie/rock-and-roll/illustrazioni.js): tavola d'apertura 4:5, animazioni lente, solo transform e opacity */
+[data-pelle="rock-and-roll"] .tavola-apertura{aspect-ratio:4/5}
+[data-pelle="rock-and-roll"] .illustrazione :is(.rr-gira,.rr-corda,.rr-bolle){transform-box:view-box}
+[data-pelle="rock-and-roll"] .illustrazione .rr-gira{transform-origin:200px 250px;animation:rr-spin 7s linear infinite}
+body.playing[data-pelle="rock-and-roll"] .illustrazione .rr-gira{animation-duration:1.8s}
+[data-pelle="rock-and-roll"] .tavola .rr-neon{animation:rr-neon 5s steps(1) infinite}
+[data-pelle="rock-and-roll"] .tavola .rr-luce{animation:rr-luce 4s ease-in-out infinite alternate}
+[data-pelle="rock-and-roll"] .tavola .rr-corda{animation:rr-corda .8s ease-in-out infinite alternate}
+[data-pelle="rock-and-roll"] .tavola .rr-c2{animation-delay:-.27s}
+[data-pelle="rock-and-roll"] .tavola .rr-c3{animation-delay:-.53s}
+[data-pelle="rock-and-roll"] .tavola .rr-bolle{animation:rr-bolle 3.5s linear infinite}
+@keyframes rr-neon{0%,100%{opacity:1}62%{opacity:.25}64%{opacity:1}66%{opacity:.4}68%{opacity:1}}
+@keyframes rr-luce{from{opacity:.35}to{opacity:1}}
+@keyframes rr-corda{from{transform:translateX(-.8px)}to{transform:translateX(.8px)}}
+@keyframes rr-bolle{from{transform:translateY(0);opacity:1}to{transform:translateY(-36px);opacity:.2}}
+/* le due Blue Suede Shoes: grafico stretto (560), non si allarga a tutta la colonna */
+[data-pelle="rock-and-roll"] #bss{max-width:620px;margin-inline:auto}
