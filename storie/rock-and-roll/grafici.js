@@ -16,6 +16,15 @@ const ART=['elvis','cash','perkins','lewis','orbison'];
 const BN={elvis:'Elvis Presley',cash:'Johnny Cash',perkins:'Carl Perkins',lewis:'Jerry Lee Lewis',orbison:'Roy Orbison',brenston:'Kings of Rhythm',thomas:'Rufus Thomas',justis:'Bill Justis'};
 const GR={brenston:'Kings of Rhythm',elvis:'Blue Moon Boys',cash:'Tennessee Two e Three',perkins:'Perkins Brothers',lewis:'Jerry Lee Lewis',orbison:'Teen Kings'};
 R.ART=ART;R.BN=BN;R.GR=GR;
+/* fondo della mappa di Memphis per S.mappa (opzione fondo): schematico, disegnato a mano dalle coordinate dei luoghi e dalla
+   pianta della città (fiume, Overton Park, Union Avenue, Bellevue/Elvis Presley Boulevard). Non è una carta: serve a orientarsi. */
+R.memphis={
+ aree:[{tipo:'acqua',nome:'Mississippi',etichetta:[-90.07,35.075],angolo:-72,punti:[[-90.3,35.2],[-90.056,35.2],[-90.052,35.17],[-90.054,35.155],[-90.058,35.14],[-90.064,35.125],[-90.071,35.108],[-90.077,35.09],[-90.082,35.07],[-90.088,35.05],[-90.094,35.02],[-90.3,35.02]]},
+  {tipo:'parco',nome:'Overton Park',etichetta:[-89.9915,35.1475],punti:[[-90.0005,35.1405],[-89.983,35.1405],[-89.982,35.1545],[-90.0,35.1548]]}],
+ linee:[{tipo:'strada',nome:'Union Ave',etichetta:[-89.99,35.133],punti:[[-90.056,35.1425],[-90.04,35.1395],[-90.02,35.1375],[-89.975,35.1365]]},
+  {tipo:'strada',nome:'Elvis Presley Blvd',etichetta:[-90.0175,35.075],angolo:84,punti:[[-90.031,35.14],[-90.031,35.12],[-90.028,35.1],[-90.024,35.075],[-90.0225,35.05],[-90.022,35.03]]},
+  {tipo:'via',punti:[[-90.056,35.149],[-90.03,35.1475],[-89.975,35.146]]},
+  {tipo:'via',punti:[[-90.056,35.1345],[-90.035,35.132],[-89.975,35.129]]}]};
 const LIV={oro:'Oro',platino:'Platino',argento:'Argento',diamante:'Diamante'};
 /* dalle tabelle comuni alla forma di storia.json, che i grafici leggevano prima */
 R.dati=raw=>{const T=raw.tabelle,url=Object.fromEntries(T.fonti.map(f=>[f.id,f.url])),nome=Object.fromEntries(T.persone.map(p=>[p.id,p.nome])),f0=r=>url[(r.fonti||[])[0]]||'';

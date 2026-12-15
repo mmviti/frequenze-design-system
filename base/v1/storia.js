@@ -15,6 +15,7 @@
    S.mappa(svg, passiBox, {estensione,zoom,passi,citta,titolo,escludi})  scrollytelling sui luoghi della tabella luoghi
      facoltativi: terra (FQ.terra[genere], costa da Natural Earth), percorso:true (linea tra i passi), misura:l=>numero e unita
      (punti in proporzione), <div class="scrolly elenco"> (passi a elenco fermo, binari di scorrimento creati qui)
+     fondo:{aree:[{tipo:'acqua'|'parco',punti:[[lon,lat]…],nome,etichetta:[lon,lat],angolo}],linee:[{tipo:'strada'|'via',punti,nome}]} (mappe di città: fiume, parchi e strade schematici)
    S.eventi(svg, card, {corsie,da,a,filtri,titolo})  i fatti datati della tabella eventi, una corsia per tipo
    S.perdite(svg, card, {da,a,controlli,categorie,legenda,altre})  le morti della tabella morti per anno ed età
      facoltativi: tipo:m=>'musicista'|…, categoria:m=>chiave di categorie, filtri:[[tipo,etichetta]], eta:[min,max], tacche:[anni], notaEta:'fine' (la scritta «età non indicata» a destra),
@@ -77,9 +78,14 @@
     vb[n]=w/h>r?[x1,y1-(w/r-h)/2,w,w/r]:[x1-(h*r-w)/2,y1,h*r,h]});
    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';
    const terra=o.terra&&(o.terra.d||o.terra);svg.classList.toggle('con-terra',!!terra);if(terra){el('rect',{class:'acqua',x:-W,y:-H,width:3*W,height:3*H},svg);el('path',{class:'terra',d:terra,'vector-effect':'non-scaling-stroke'},svg)}
+   /* fondo disegnato a mano per le mappe di città (fiumi, parchi, strade), in coordinate lon/lat: dove la costa di Natural Earth non serve */
+   const fondo=o.fondo,fnomi=[];if(fondo){const pt=q=>q.map(([lon,lat])=>px({lon,lat}).map(v=>v.toFixed(1)).join(' '));const fg=el('g',{class:'fondo'},svg);
+    (fondo.aree||[]).forEach(a=>{el('path',{class:'fondo-'+(a.tipo||'area'),d:'M'+pt(a.punti).join('L')+'Z'},fg)});
+    (fondo.linee||[]).forEach(l=>{el('path',{class:'fondo-'+(l.tipo||'strada'),d:'M'+pt(l.punti).join('L'),'vector-effect':'non-scaling-stroke'},fg)});
+    [...(fondo.aree||[]),...(fondo.linee||[])].filter(x=>x.nome).forEach(x=>{const q=x.etichetta||x.punti[Math.floor(x.punti.length/2)],[a,b]=px({lon:q[0],lat:q[1]}),t=tx(fg,a,b,x.nome,{class:'fondo-nome','text-anchor':'middle'});if(x.angolo)t.setAttribute('transform',`rotate(${x.angolo} ${a} ${b})`);fnomi.push(t)})}
    const gr=el('g',{class:'grid'},svg),pc=o.percorso?el('g',{class:'percorso'},svg):null,g=el('g',{},svg);
    const passo=(a,b)=>{const d=b-a;return d>2?1:d>.5?.25:.05};
-   if(!terra){for(let lo=Math.ceil(E.lon[0]/passo(...E.lon))*passo(...E.lon);lo<=E.lon[1];lo+=passo(...E.lon)){const [a]=px({lon:lo,lat:E.lat[0]});el('line',{x1:a,x2:a,y1:0,y2:H,'stroke-dasharray':'2 4','vector-effect':'non-scaling-stroke'},gr)}
+   if(!terra&&!fondo){for(let lo=Math.ceil(E.lon[0]/passo(...E.lon))*passo(...E.lon);lo<=E.lon[1];lo+=passo(...E.lon)){const [a]=px({lon:lo,lat:E.lat[0]});el('line',{x1:a,x2:a,y1:0,y2:H,'stroke-dasharray':'2 4','vector-effect':'non-scaling-stroke'},gr)}
    for(let la=Math.ceil(E.lat[0]/passo(...E.lat))*passo(...E.lat);la<=E.lat[1];la+=passo(...E.lat)){const [,b]=px({lon:E.lon[0],lat:la});el('line',{x1:0,x2:W,y1:b,y2:b,'stroke-dasharray':'2 4','vector-effect':'non-scaling-stroke'},gr)}}
    const cit=(o.citta||[]).map(([n,lon,lat,zoom])=>{const [a,b]=px({lon,lat});const t=tx(g,a,b,n,{'text-anchor':'middle',fill:'var(--grey)'});t.dataset.zoom=zoom||'';return t});
    const mis=o.misura?T.luoghi.map(o.misura).filter(v=>v>0):[],mx=Math.max(1,...mis),rr=l=>{const v=o.misura&&o.misura(l);return v>0?5+7*Math.sqrt(v/mx):5};
@@ -93,6 +99,7 @@
    o.passi.forEach((s,i)=>{const d=document.createElement('div');d.className='step';d.innerHTML=`<div><small>${String(i+1).padStart(2,'0')} · ${s.t}</small><p>${s.p}</p></div>`;box.appendChild(d);
     if(binari){binari.appendChild(document.createElement('i'));d.addEventListener('click',()=>binari.children[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'}))}});
    let primo=true;const vai=i=>{const s=o.passi[i],v=vb[s.zoom]||vb.tutto,k=v[2]/W;if(FQ.anima&&!primo)FQ.anima.viewBox(svg,v);else svg.setAttribute('viewBox',v.join(' '));primo=false;if(o.titolo)o.titolo.textContent=s.t;
+    fnomi.forEach(t=>{t.style.fontSize=11*k+'px'});
     cit.forEach(t=>{t.style.fontSize=13*k+'px';t.setAttribute('opacity',!t.dataset.zoom||t.dataset.zoom===s.zoom?1:0)});const vis=[],ids=[].concat(s.id),visti=new Set(o.percorso?o.passi.slice(0,i).flatMap(p=>[].concat(p.id)):[]);
     tratti.forEach(({t,L,b})=>{t.style.strokeWidth=2.5*k;t.style.strokeDashoffset=b<=i?0:L});
     Object.entries(pts).sort((p,q)=>ids.includes(q[0])-ids.includes(p[0])).forEach(([id,p])=>{const on=ids.includes(id),cx=+p.c.getAttribute('cx'),cy=+p.c.getAttribute('cy'),dentro=cx>=v[0]&&cx<=v[0]+v[2]&&cy>=v[1]&&cy<=v[1]+v[3];
