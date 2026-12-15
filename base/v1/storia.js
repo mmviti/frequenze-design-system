@@ -16,8 +16,11 @@
      (punti in proporzione), <div class="scrolly elenco"> (passi a elenco fermo, binari di scorrimento creati qui)
    S.eventi(svg, card, {corsie,da,a,filtri,titolo})  i fatti datati della tabella eventi, una corsia per tipo
    S.perdite(svg, card, {da,a,controlli,categorie,legenda,altre})  le morti della tabella morti per anno ed età
-     facoltativi: tipo:m=>'musicista'|…, categoria:m=>chiave di categorie, filtri:[[tipo,etichetta]], eta:[min,max], tacche:[anni], notaEta:'fine' (la scritta «età non indicata» a destra)
+     facoltativi: tipo:m=>'musicista'|…, categoria:m=>chiave di categorie, filtri:[[tipo,etichetta]], eta:[min,max], tacche:[anni], notaEta:'fine' (la scritta «età non indicata» a destra),
+     anni:m=>età (se la tabella non la dà), filtroPer:'categoria' (chip per causa invece che per tipo), banda:[da,a],
+     etichette:m=>true|false (quali nomi scrivere sul grafico, quando sono tanti)
      Nelle etichette il nome perde la parte tra parentesi (resta nella scheda).
+   S.rete(svg, card, {coppie,ordine,colore,scelta,anno})  coppie che lavorano insieme, archi su una riga di nomi
    S.multipli(box, {da,a,banda})       piccoli multipli finali: uscite per anno di ogni band
    S.classifiche(svg, card, {da,a,classifiche,gruppi,formati,controlli,titolo})  picchi in classifica per data, scala logaritmica, una linea per band
    Con base/v1/animazioni.js acceso (FQ.animazioni) la mappa passa da uno zoom all'altro in modo morbido; senza, cambia di colpo come prima.
@@ -82,22 +85,37 @@
    const pts={};T.luoghi.filter(l=>l.lat!=null&&l.lat!==''&&!(o.escludi||[]).includes(l.id)).forEach(l=>{const [a,b]=px(l),k=el('g',{class:'hit'},g);
     pts[l.id]={r:rr(l),c:el('circle',{cx:a,cy:b,r:5,fill:'var(--other)',stroke:'var(--surface)'},k),t:tx(k,a,b,l.nome,{class:'halo'})};hov(k,`<b>${l.nome}</b> · ${l.citta}${l.anni?' · '+l.anni:''}${o.misura&&o.misura(l)>0&&o.unita?' · '+o.misura(l).toLocaleString('it-IT')+' '+o.unita:''}${l.coordinate==='approssimate'?'<br>posizione approssimata':''}`)});
    /* il percorso: un tratto curvo per ogni coppia di passi consecutivi, si disegna fino al passo attivo */
-   const tratti=[];if(pc){let prima=null;o.passi.forEach((s,i)=>{const p=pts[s.id];if(!p)return;const b=[+p.c.getAttribute('cx'),+p.c.getAttribute('cy')];
+   const primo_=s=>[].concat(s.id)[0],tratti=[];if(pc){let prima=null;o.passi.forEach((s,i)=>{const p=pts[primo_(s)];if(!p)return;const b=[+p.c.getAttribute('cx'),+p.c.getAttribute('cy')];
     if(prima){const [a,j]=prima,mx2=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];const t=el('path',{d:`M${a[0]} ${a[1]}Q${mx2-dy*.2} ${my+dx*.2} ${b[0]} ${b[1]}`},pc);
      const L=t.getTotalLength();t.style.strokeDasharray=L;t.style.strokeDashoffset=L;tratti.push({t,L,a:j,b:i})}prima=[b,i]})}
    const elenco=box.closest('.elenco'),binari=elenco?document.createElement('div'):null;if(binari){binari.className='binari';binari.setAttribute('aria-hidden','true');elenco.insertBefore(binari,box.nextSibling)}
    o.passi.forEach((s,i)=>{const d=document.createElement('div');d.className='step';d.innerHTML=`<div><small>${String(i+1).padStart(2,'0')} · ${s.t}</small><p>${s.p}</p></div>`;box.appendChild(d);
     if(binari){binari.appendChild(document.createElement('i'));d.addEventListener('click',()=>binari.children[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'}))}});
    let primo=true;const vai=i=>{const s=o.passi[i],v=vb[s.zoom]||vb.tutto,k=v[2]/W;if(FQ.anima&&!primo)FQ.anima.viewBox(svg,v);else svg.setAttribute('viewBox',v.join(' '));primo=false;if(o.titolo)o.titolo.textContent=s.t;
-    cit.forEach(t=>{t.style.fontSize=13*k+'px';t.setAttribute('opacity',!t.dataset.zoom||t.dataset.zoom===s.zoom?1:0)});const vis=[],visti=new Set(o.percorso?o.passi.slice(0,i).map(p=>p.id):[]);
+    cit.forEach(t=>{t.style.fontSize=13*k+'px';t.setAttribute('opacity',!t.dataset.zoom||t.dataset.zoom===s.zoom?1:0)});const vis=[],ids=[].concat(s.id),visti=new Set(o.percorso?o.passi.slice(0,i).flatMap(p=>[].concat(p.id)):[]);
     tratti.forEach(({t,L,b})=>{t.style.strokeWidth=2.5*k;t.style.strokeDashoffset=b<=i?0:L});
-    Object.entries(pts).sort((p,q)=>(q[0]===s.id)-(p[0]===s.id)).forEach(([id,p])=>{const on=id===s.id,cx=+p.c.getAttribute('cx'),cy=+p.c.getAttribute('cy'),dentro=cx>=v[0]&&cx<=v[0]+v[2]&&cy>=v[1]&&cy<=v[1]+v[3];
+    Object.entries(pts).sort((p,q)=>ids.includes(q[0])-ids.includes(p[0])).forEach(([id,p])=>{const on=ids.includes(id),cx=+p.c.getAttribute('cx'),cy=+p.c.getAttribute('cy'),dentro=cx>=v[0]&&cx<=v[0]+v[2]&&cy>=v[1]&&cy<=v[1]+v[3];
      const ok=dentro&&vis.every(([a,b])=>Math.hypot(a-cx,b-cy)>(s.zoom==='tutto'?50:34)*k);if(ok)vis.push([cx,cy]);p.t.setAttribute('opacity',ok?1:0);
      p.c.setAttribute('fill',on||visti.has(id)?'var(--spot)':'var(--other)');p.c.setAttribute('fill-opacity',!on&&visti.has(id)?.55:1);p.c.setAttribute('r',(on?p.r+3:p.r)*k);p.c.setAttribute('stroke-width',1.5*k);
      p.t.style.fontSize=(on?15:12.5)*k+'px';p.t.style.strokeWidth=4*k+'px';const fine=cx>v[0]+v[2]*.7,sc=(p.r+6)*k;p.t.setAttribute('x',fine?cx-sc:cx+sc);p.t.setAttribute('text-anchor',fine?'end':'start');p.t.setAttribute('y',cy+4*k);p.t.style.fontWeight=on?600:400});
     [...box.children].forEach((n,j)=>{n.classList.toggle('on',j===i);n.classList.toggle('fatto',j<i)})};
    const guida=binari||box,so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)vai([...guida.children].indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});
    [...guida.children].forEach(n=>so.observe(n));vai(0)};
+
+  /* rete di coppie (es. le parcerias, gli autori che scrivono insieme): diagramma ad archi su una riga di nomi.
+     coppie [{a,b,da,nota,discordanza}], ordine [nomi], colore: nome=>css o null, scelta: <select>, anno: {input, uscita} */
+  S.rete=(svg,card,o)=>{const P=o.coppie,ord=o.ordine,co=n=>(o.colore&&o.colore(n))||null,deg={};P.forEach(p=>{deg[p.a]=(deg[p.a]||0)+1;deg[p.b]=(deg[p.b]||0)+1});
+   const X0=95,X1=860,BY=o.base||250,x={};ord.forEach((n,i)=>x[n]=X0+i*(X1-X0)/(ord.length-1));svg.innerHTML='';const archi=[];
+   P.forEach(p=>{const x1=Math.min(x[p.a],x[p.b]),x2=Math.max(x[p.a],x[p.b]),r=(x2-x1)/2,c=co(p.a)||co(p.b)||'var(--other)';
+    const path=el('path',{d:`M${x1},${BY} A${r},${r*.9} 0 0 1 ${x2},${BY}`,fill:'none',stroke:c,'stroke-width':p.da?3:2,'stroke-dasharray':p.da?'':'5 4',class:'hit'},svg);
+    tx(svg,(x1+x2)/2,BY-r*.9-5,p.da||'?',{'text-anchor':'middle',class:'halo'});
+    tocca(path,`<b>${p.a} e ${p.b}</b><br>${p.da?'dal '+p.da:'anno non indicato'}${p.nota?'<br>'+p.nota:''}${p.discordanza?'<br><i>'+p.discordanza+'</i>':''}`,card);archi.push({path,p})});
+   let cur='',yr=Infinity;const dipingi=()=>{archi.forEach(({path,p})=>{let on=!cur||p.a===cur||p.b===cur;if(p.da&&p.da>yr)on=false;path.classList.toggle('dim',!on)});
+    if(cur&&card)card.innerHTML=`<b>${cur}</b> · `+P.filter(p=>p.a===cur||p.b===cur).map(p=>`${p.a===cur?p.b:p.a} (${p.da||'?'})`).join(', ')};
+   ord.forEach(n=>{const r=4+(deg[n]||0)*2.2,c=el('circle',{cx:x[n],cy:BY,r,fill:co(n)||'var(--other)',stroke:'var(--surface)','stroke-width':1.5,class:'hit'},svg);
+    tx(svg,x[n],BY+r+14,n,{'text-anchor':'end',transform:`rotate(-40 ${x[n]} ${BY+r+14})`});c.onclick=()=>{cur=n;if(o.scelta)o.scelta.value=n;dipingi()}});
+   if(o.scelta){o.scelta.innerHTML='<option value="">— tutti gli autori —</option>'+[...ord].sort().map(n=>`<option>${n}</option>`).join('');o.scelta.onchange=()=>{cur=o.scelta.value;dipingi()}}
+   if(o.anno&&o.anno.input)o.anno.input.oninput=e=>{yr=+e.target.value;if(o.anno.uscita)o.anno.uscita.textContent=yr;dipingi()}};
 
   /* fatti datati, una corsia per gruppo di tipi: corsie [{nome, tipi:[…]}] */
   S.eventi=(svg,card,o)=>{const W=900,x0=170,lh=70,H=40+o.corsie.length*lh+30,da=o.da,a=o.a,x=v=>x0+(v-da)/(a+1-da)*(W-x0-30);let filtro=null;
@@ -112,16 +130,16 @@
    if(o.controlli)[['Tutti',null]].concat(o.filtri||[]).forEach(([l,f],i)=>S.chip(o.controlli,l,i===0,()=>{filtro=f;draw();if(o.titolo)o.titolo(l,E.filter(f||(()=>true)))}));draw()};
 
   /* le perdite: morti per anno ed età; categorie {nome:colore} per la categoria dello schema */
-  S.perdite=(svg,card,o={})=>{const M=T.morti.map(m=>({nome:PN[m.persona]||m.persona,data:m.data,eta:m.eta,causa:m.causa,categoria:m.categoria,gruppo:m.gruppo,tipo:o.tipo?o.tipo(m):m.relazione==='membro'?'musicista':'scena',nota:m.nota})).concat(o.altre||[]);
+  S.perdite=(svg,card,o={})=>{const M=T.morti.map(m=>({nome:PN[m.persona]||m.persona,data:m.data,eta:o.anni?o.anni(m):m.eta,causa:m.causa,categoria:m.categoria,gruppo:m.gruppo,tipo:o.tipo?o.tipo(m):m.relazione==='membro'?'musicista':'scena',nota:m.nota})).concat(o.altre||[]);
    if(o.categoria)M.forEach(m=>{m.categoria=o.categoria(m)});const [e0,e1]=o.eta||[15,80],tacche=o.tacche||[20,40,60,80];
    const CC=o.categorie||{},cc=m=>CC[m.categoria]||'var(--grey)';const W=900,H=330,x0=60,da=o.da,a=o.a,x=v=>x0+(v-da)/(a-da)*(W-x0-30),y=e=>e==null||e===''?H-50:250-(e-e0)/(e1-e0)*210;let filtro='tutti';
    const draw=()=>{svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';const ax=el('g',{class:'ax'},svg),gr=el('g',{class:'grid'},svg),st=o.passo||4;
     for(let v=da;v<=a;v+=st){el('line',{x1:x(v),x2:x(v),y1:30,y2:H-30},gr);tx(ax,x(v),H-12,v,{'text-anchor':'middle'})}
     tacche.forEach(e=>{el('line',{x1:x0,x2:W-30,y1:y(e),y2:y(e)},gr);tx(ax,x0-8,y(e)+4,e+' anni',{'text-anchor':'end'})});
-    el('line',{x1:x0,x2:W-30,y1:H-50,y2:H-50,stroke:'var(--grey)','stroke-dasharray':'4 4'},svg);if(o.notaEta==='fine')tx(ax,W-34,H-58,'età non indicata',{'text-anchor':'end'});else tx(ax,x0+6,H-58,'età non indicata',{'text-anchor':'start'});let nb=0;const posate=[];
-    const pl=FQ.etichette(W);M.forEach(m=>{const on=filtro==='tutti'||filtro===m.tipo,g=el('g',{class:'hit'+(on?'':' dim'),tabindex:0},svg),X=x(yf(m.data)),Y=y(m.eta)+(m.eta==null||m.eta===''?(nb++%2?14:-14):0),c=cc(m);
+    if(o.banda)el('rect',{x:x(o.banda[0]),y:30,width:x(o.banda[1])-x(o.banda[0]),height:H-60,fill:'var(--spot)',opacity:.1},svg);el('line',{x1:x0,x2:W-30,y1:H-50,y2:H-50,stroke:'var(--grey)','stroke-dasharray':'4 4'},svg);if(o.notaEta==='fine')tx(ax,W-34,H-58,'età non indicata',{'text-anchor':'end'});else tx(ax,x0+6,H-58,'età non indicata',{'text-anchor':'start'});let nb=0;const posate=[];
+    const pl=FQ.etichette(W);M.forEach(m=>{const on=filtro==='tutti'||filtro===m[o.filtroPer||'tipo'],g=el('g',{class:'hit'+(on?'':' dim'),tabindex:0},svg),X=x(yf(m.data)),Y=y(m.eta)+(m.eta==null||m.eta===''?(nb++%2?14:-14):0),c=cc(m);
      if(m.tipo==='musicista')el('path',{d:`M${X-7} ${Y-7}L${X+7} ${Y+7}M${X+7} ${Y-7}L${X-7} ${Y+7}`,stroke:c,'stroke-width':3.5},g);else el('path',{d:`M${X} ${Y-8}L${X+8} ${Y}L${X} ${Y+8}L${X-8} ${Y}Z`,fill:c,stroke:'var(--ink)'},g);
-     el('circle',{cx:X,cy:Y,r:12,fill:'transparent'},g);const solo=m.eta||posate.every(([a,b])=>b!==Y||Math.abs(a-X)>60);if(!m.eta)posate.push([X,Y]);if(on&&solo)pl(svg,X,Y,m.nome.replace(/ \(.*\)$/,''),{},11);
+     el('circle',{cx:X,cy:Y,r:12,fill:'transparent'},g);const solo=m.eta||posate.every(([a,b])=>b!==Y||Math.abs(a-X)>60);if(!m.eta)posate.push([X,Y]);if(on&&solo&&(!o.etichette||o.etichette(m)))pl(svg,X,Y,m.nome.replace(/ \(.*\)$/,''),{},11);
      tocca(g,`<b>${m.nome}</b> · ${dataIt(m.data)}${m.eta?' · '+m.eta+' anni':''}<br>${m.causa||'causa non raccolta'}${m.gruppo?' · '+GN[m.gruppo]:''}${m.nota?'<br>'+m.nota:''}`,card)})};
    if(o.controlli){(o.filtri||[['tutti','Tutti'],['musicista','Musicisti'],['scena','Persone della scena']]).forEach(([k,l],i)=>S.chip(o.controlli,l,i===0,()=>{filtro=k;draw()}));
     const lg=document.createElement('p');lg.className='lg';lg.innerHTML=Object.entries(o.legenda||{}).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('');o.controlli.after(lg)}draw()};

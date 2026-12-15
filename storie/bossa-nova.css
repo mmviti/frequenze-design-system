@@ -97,3 +97,29 @@ body[data-pelle="bossa-nova"]{margin:0;background:var(--paper);color:var(--ink);
  [data-pelle="bossa-nova"] .fig .cf{padding:10px 12px}
  [data-pelle="bossa-nova"] .src{columns:1}
 }
+/* illustrazioni (storie/bossa-nova/illustrazioni.js con base/v1/illustrazioni.js): la stessa cornice ad arco della copertina.
+   Movimenti lenti come il passo della bossa: il calçadão che scorre, le corde che vibrano, il bondinho che sale. */
+[data-pelle="bossa-nova"] .illustrazione{margin:0;border:0;border-radius:200px 200px 8px 8px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(80,40,10,.55)}
+[data-pelle="bossa-nova"] .tavola-apertura{aspect-ratio:4/5}
+[data-pelle="bossa-nova"] .illustrazione figcaption{position:absolute;left:0;right:0;top:46px;bottom:auto;text-align:center;font:12px 'IBM Plex Mono',monospace;color:#6a3b4c;letter-spacing:.1em}
+[data-pelle="bossa-nova"] .ch>.tavola{border-radius:160px 160px 8px 8px}
+[data-pelle="bossa-nova"] .tavola :is(.bn-scorri,.bn-onda,.bn-sale,.bn-corda,.bn-note,.bn-sole){transform-box:view-box}
+@media (prefers-reduced-motion:no-preference){
+ [data-pelle="bossa-nova"] .tavola .bn-scorri{animation:bn-scorri 12s linear infinite}
+ [data-pelle="bossa-nova"] .tavola .bn-onda{animation:bn-onda 6s ease-in-out infinite alternate}
+ [data-pelle="bossa-nova"] .tavola .bn-sale{animation:bn-sale 16s ease-in-out infinite alternate}
+ [data-pelle="bossa-nova"] .tavola .bn-corda{animation:bn-corda .9s ease-in-out infinite alternate}
+ [data-pelle="bossa-nova"] .tavola .bn-c2{animation-delay:-.3s}
+ [data-pelle="bossa-nova"] .tavola .bn-c3{animation-delay:-.6s}
+ [data-pelle="bossa-nova"] .tavola .bn-note{animation:bn-note 4s ease-in-out infinite alternate}
+ [data-pelle="bossa-nova"] .tavola .bn-riflesso{animation:bn-riflesso 5s ease-in-out infinite alternate}
+ [data-pelle="bossa-nova"] .tavola .bn-sole{animation:bn-sole 9s ease-in-out infinite alternate}
+}
+[data-pelle="bossa-nova"] .tavola .bn-sale{transform:translate(150px,258px)}
+@keyframes bn-scorri{to{transform:translateX(-64px)}}
+@keyframes bn-onda{to{transform:translateX(-40px)}}
+@keyframes bn-sale{from{transform:translate(150px,258px)}to{transform:translate(280px,164.4px)}}
+@keyframes bn-corda{to{transform:translateX(.8px)}}
+@keyframes bn-note{to{transform:translateY(-10px)}}
+@keyframes bn-riflesso{to{opacity:.3}}
+@keyframes bn-sole{to{transform:translateY(6px)}}
