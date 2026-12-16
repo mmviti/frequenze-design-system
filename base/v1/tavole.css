@@ -10,6 +10,7 @@
  .tv .t-ondeggia{animation:t-ondeggia var(--d,5s) ease-in-out var(--r,0s) infinite alternate}
  .tv .t-galleggia{animation:t-galleggia var(--d,6s) ease-in-out var(--r,0s) infinite alternate}
  .tv .t-pulsa{animation:t-pulsa var(--d,4s) ease-in-out var(--r,0s) infinite alternate}
+ .tv .t-alza{animation:t-alza var(--d,1s) ease-in-out var(--r,0s) infinite alternate}
  .tv .t-respira{animation:t-respira var(--d,5s) ease-in-out var(--r,0s) infinite alternate}
  .tv .t-luce{animation:t-luce var(--d,2s) steps(2,jump-none) var(--r,0s) infinite}
  .tv .t-colore{animation:t-colore var(--d,16s) linear var(--r,0s) infinite}
@@ -18,6 +19,7 @@
 @keyframes t-ondeggia{from{transform:rotate(calc(-1*var(--a,3deg)))}to{transform:rotate(var(--a,3deg))}}
 @keyframes t-galleggia{from{transform:translateY(calc(-1*var(--a,8px)))}to{transform:translateY(var(--a,8px))}}
 @keyframes t-pulsa{from{transform:scale(1)}to{transform:scale(calc(1 + var(--a,.08)))}}
+@keyframes t-alza{from{transform:scaleY(calc(1 - var(--a,.2)))}to{transform:scaleY(calc(1 + var(--a,.2)))}}
 @keyframes t-respira{from{transform:scale(calc(1 + var(--a,.05)),calc(1 - var(--a,.05)))}to{transform:scale(calc(1 - var(--a,.05)),calc(1 + var(--a,.05)))}}
 @keyframes t-luce{0%{opacity:1}100%{opacity:.3}}
 @keyframes t-colore{0%,18%,100%{fill:var(--tc1,currentColor)}25%,43%{fill:var(--tc2,currentColor)}50%,68%{fill:var(--tc3,currentColor)}75%,93%{fill:var(--tc4,currentColor)}}

@@ -1,0 +1,25 @@
+{
+ "vinile": {"titolo": "Il 45 giri sul piatto", "capitolo": "706-union", "regole": [
+  {"classe": null, "dentro": [700, 0, 1030, 690], "colori": ["#d1501f", "#8a3a1f", "#a9b4c0", "#f8f3e6"], "tolleranza": 40, "sopra": true},
+  {"classe": null, "dentro": [770, 520, 860, 595], "sopra": true},
+  {"classe": null, "colori": ["#5585b5", "#2f4a7a"], "tolleranza": 62},
+  {"classe": "t-ruota", "dentro": [300, 285, 720, 692], "stile": "--box:view-box;--o:509px 489px;--d:8s"},
+  {"classe": "t-ruota", "dentro": [90, 80, 940, 930], "stile": "--box:view-box;--o:510px 502px;--d:8s"}
+ ]},
+ "microfono": {"titolo": "Microfono e radio", "capitolo": "la-radice-comune", "regole": [
+  {"classe": "t-pulsa", "dentro": [410, 20, 910, 505], "colori": ["#d1501f", "#5585b5", "#f2b914"], "tolleranza": 40, "sfasa": 3, "stile": "--box:view-box;--o:430px 290px;--a:.07;--d:1.4s"}
+ ]},
+ "acustica": {"titolo": "Chitarra e 45 giri", "capitolo": "carl-perkins", "regole": [
+  {"classe": "t-luce", "dentro": [385, 535, 445, 725], "colori": ["#f2b914"], "tolleranza": 40, "stile": "--d:2.4s"},
+  {"classe": "t-ondeggia", "dentro": [80, 10, 557, 958], "tranne": ["#5585b5"], "tolleranza": 30, "stile": "--box:view-box;--o:320px 945px;--a:1.5deg;--d:2.6s"}
+ ]},
+ "due-jukebox": {"titolo": "Due jukebox", "capitolo": "il-re-in-due-classifiche", "dividi": true, "regole": [
+  {"classe": "t-alza", "dentro": [30, 105, 495, 340], "colori": ["#d1501f"], "tolleranza": 60, "sfasa": 1.2, "stile": "--box:view-box;--o:0 258px;--a:.25;--d:.6s"},
+  {"classe": "t-alza", "dentro": [505, 25, 1000, 345], "colori": ["#5585b5"], "tolleranza": 60, "sfasa": 1.2, "stile": "--box:view-box;--o:0 258px;--a:.25;--d:.7s"}
+ ]},
+ "contrabbasso": {"titolo": "Contrabbasso e rullante", "capitolo": "perdite", "regole": [
+  {"classe": "t-pulsa", "dentro": [215, 95, 500, 490], "colori": ["#f2b914"], "tolleranza": 40, "stile": "--a:.1;--d:5s"},
+  {"classe": "t-pulsa", "dentro": [130, 380, 290, 600], "colori": ["#3e8a5a"], "tolleranza": 40, "stile": "--a:.12;--d:6s;--r:-2s"},
+  {"classe": "t-pulsa", "dentro": [740, 215, 890, 445], "colori": ["#5585b5"], "tolleranza": 40, "stile": "--a:.12;--d:5.5s;--r:-4s"}
+ ]}
+}
