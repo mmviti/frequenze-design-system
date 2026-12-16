@@ -1,6 +1,8 @@
 /* Frequenze · base comune (v1). Si carica con <script src=".../comune/frequenze.js"></script>
    prima dello script della pagina. Espone l'oggetto globale FQ.
-   - Footer: inserito da solo in fondo al <body>. La radice del sito si legge da
+   - Footer: va scritto nell'HTML della pagina (modello in base/v1/piede.html, lo inserisce
+     strumenti/piede.py del sito), così i motori di ricerca vedono i link senza eseguire JS.
+     Se manca, questo file lo aggiunge in fondo al <body> come riserva. La radice del sito si legge da
      <body data-fq-root="../">; data-fq-foot="fixed" lo fissa in basso (atlante).
    - Helper per le storie: FQ.el, FQ.tx, FQ.$, FQ.$$, FQ.hov, FQ.scaletta, FQ.fmtD, FQ.yf, FQ.segni, FQ.retino, FQ.etichette. */
 (function(){
@@ -22,7 +24,7 @@
   secs.forEach((s,i)=>{const a=document.createElement('a');a.className='t';a.href='#'+s.id;a.innerHTML=`<span>${s.id==='fonti'?'—':String(i+1).padStart(2,'0')}</span><span>${s.dataset.t}</span>`;a.onclick=()=>{nav.classList.remove('open');btn&&btn.setAttribute('aria-expanded','false')};nav.appendChild(a)});
   if(btn)btn.onclick=()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)};
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)FQ.$$(navSel+' a.t').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))};
- function footer(){if(document.querySelector('.fq-foot'))return;const r=document.body.dataset.fqRoot??'';
+ function footer(){const g=document.querySelector('.fq-foot');if(g){if(document.body.dataset.fqFoot==='fixed')g.classList.add('fixed');return}const r=document.body.dataset.fqRoot??'';
   const f=document.createElement('footer');f.className='fq-foot'+(document.body.dataset.fqFoot==='fixed'?' fixed':'');f.setAttribute('aria-label','Frequenze');
   f.innerHTML=`<b>FREQUENZE</b><a href="${r||'./'}">Atlante</a><a href="${r}fonti/">Fonti</a><a href="${r}risorse/">Risorse</a><a href="${r}il-progetto/">Il progetto</a><a href="${r}chi-sono/">Chi sono</a><a href="https://design.frequenze.net/">Design system</a><span class="leg"><a href="${r}privacy/">Privacy</a><a href="${r}note-legali/">Note legali</a><a href="${r}crediti/">Crediti</a></span>`;document.body.appendChild(f)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',footer);else footer();
