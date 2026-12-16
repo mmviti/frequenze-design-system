@@ -136,7 +136,7 @@ body>.fq-foot{margin-left:var(--toc)}
   <h4>Uso</h4>
   <a class="i" href="#uso">Nuova storia</a><a class="i" href="#servizi">Servizi delle storie</a><a class="i" href="#matrice">Matrice delle storie</a><a class="i" href="#struttura">Struttura base delle storie</a><a class="i" href="#illustrazioni">Illustrazioni delle storie</a><a class="i" href="#marchio-nyhc">Marchio NYHC</a><a class="i" href="#pelle-goteborg">Pelle e marchio Göteborg</a><a class="i" href="#pelle-psichedelia">Pelle e illustrazioni psichedeliche</a><a class="i" href="#animazioni">Animazioni (GSAP)</a><a class="i" href="#versioni">Versioni</a>
  </nav>
- <div class="piede">Base v1 · <a href="https://github.com/mmviti/frequenze-design-system">GitHub</a><br><a href="https://mmviti.github.io/frequenze/">← Atlante</a></div>
+ <div class="piede">Base v1 · <a href="https://github.com/mmviti/frequenze-design-system">GitHub</a><br><a href="https://frequenze.net/">← Atlante</a></div>
 </aside>
 
 <div class="barra" role="group" aria-label="Stile in anteprima"><span>Stile in anteprima</span><div id="scelta" style="display:flex;gap:8px"></div></div>
@@ -234,7 +234,7 @@ body>.fq-foot{margin-left:var(--toc)}
  <p class="intro">La navigazione fissa a sinistra: i capitoli si chiamano tracce. In cima c'è sempre il pulsante ← Atlante, nello stesso posto in ogni sito. Su telefono diventa un menu che entra da sinistra.</p>
  <span class="path">.nav · .back · a.t · .mbar</span><span class="path">FQ.scaletta()</span>
  <div class="palco fq pelle-viva" style="display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap">
-  <nav class="nav" aria-label="Esempio di scaletta"><a class="back" href="https://mmviti.github.io/frequenze/">← Atlante</a><b>Rumore di fondo</b>
+  <nav class="nav" aria-label="Esempio di scaletta"><a class="back" href="https://frequenze.net/">← Atlante</a><b>Rumore di fondo</b>
    <a class="t" href="#scaletta"><span>01</span><span>Intro</span></a><a class="t on" href="#scaletta"><span>02</span><span>La radice comune</span></a><a class="t" href="#scaletta"><span>03</span><span>Nirvana</span></a><a class="t" href="#scaletta"><span>04</span><span>La scena</span></a><a class="t" href="#scaletta"><span>—</span><span>Fonti</span></a>
    <button class="snd" type="button">♪ Audio spento</button></nav>
   <div class="stati" style="flex-direction:column;max-width:360px">
@@ -488,12 +488,13 @@ dati.forEach(d=&gt;{FQ.el('circle',{cx:x(d),cy:y(d),r:6},svg);
 
 <section class="s" id="footer">
  <h2><span class="n">20</span>Footer</h2>
- <p class="intro">Uguale in tutte le pagine, in tutti gli stili: i colori sono quelli dell'atlante. Non si scrive a mano, lo aggiunge <code>frequenze.js</code> leggendo <code>data-fq-root</code>. Quello vero è in fondo a questa pagina.</p>
+ <p class="intro">Uguale in tutte le pagine, in tutti gli stili: i colori sono quelli dell'atlante. Quello vero è in fondo a questa pagina.</p>
+ <p class="intro"><b>Nell'HTML, non solo in JS.</b> Il footer si scrive nell'HTML di ogni pagina, così Google e gli altri motori di ricerca trovano i link alle pagine di servizio senza eseguire JavaScript. Il modello unico è <code>base/v1/piede.html</code>: non si copia a mano, lo inserisce (e lo aggiorna) lo script del sito <code>strumenti/piede.py</code>, che sostituisce <code>{r}</code> con il <code>data-fq-root</code> della pagina e <code>{atlante}</code> con la radice (o <code>./</code> nella home). <code>frequenze.js</code> non tocca un footer già presente (aggiunge solo <code>.fixed</code> se c'è <code>data-fq-foot="fixed"</code>); se manca, lo crea lui come riserva, con lo stesso markup. Cambiando i link, vanno cambiati insieme <code>piede.html</code> e il footer di <code>frequenze.js</code>, poi si rilancia lo script.</p>
  <span class="path">.fq-foot · .fq-foot.fixed</span>
  <p class="intro">Sotto i link principali, su una riga più piccola (<code>.fq-foot .leg</code>), le pagine legali: Privacy, Note legali, Crediti. Così l'informativa è raggiungibile da ogni pagina, storie comprese.</p>
  <p class="intro"><b>Statistiche.</b> <code>frequenze.js</code> carica anche il beacon di Cloudflare Web Analytics (senza cookie, nessun identificativo del visitatore), ma solo sul dominio <code>frequenze.net</code> e solo se la costante <code>FQ_CF_TOKEN</code> non è vuota: in locale, su github.io e in questa documentazione non parte. Se si aggiunge un altro servizio, va scritto anche nella pagina Privacy del sito.</p>
  <p class="intro"><b>Font ospitati.</b> <code>base/v1/font/font.css</code> serve Big Shoulders Display, Fraunces e IBM Plex Mono (alfabeti latin e latin-ext, licenza OFL in <code>font/OFL.txt</code>) da qui invece che da Google Fonts, così il visitatore non manda il suo indirizzo IP a Google. Si usa al posto del link a fonts.googleapis.com: <code>&lt;link rel="stylesheet" href="…/base/v1/font/font.css"&gt;</code>. Lo usano le pagine legali; le altre pagine e le storie si spostano un po' alla volta. <code>base/v1/font/black-metal.css</code> aggiunge Grenze Gotisch e Source Serif 4 per lo stile «Black metal», che li carica da solo.</p>
- <div class="palco" style="padding:0"><footer class="fq-foot" aria-label="Esempio"><b>FREQUENZE</b><a href="https://mmviti.github.io/frequenze/">Atlante</a><a href="https://mmviti.github.io/frequenze/fonti/">Fonti</a><a href="https://mmviti.github.io/frequenze/risorse/">Risorse</a><a href="https://mmviti.github.io/frequenze/il-progetto/">Il progetto</a><a href="https://mmviti.github.io/frequenze/chi-sono/">Chi sono</a><span class="leg"><a href="https://mmviti.github.io/frequenze/privacy/">Privacy</a><a href="https://mmviti.github.io/frequenze/note-legali/">Note legali</a><a href="https://mmviti.github.io/frequenze/crediti/">Crediti</a></span></footer></div>
+ <div class="palco" style="padding:0"><footer class="fq-foot" aria-label="Esempio"><b>FREQUENZE</b><a href="https://frequenze.net/">Atlante</a><a href="https://frequenze.net/fonti/">Fonti</a><a href="https://frequenze.net/risorse/">Risorse</a><a href="https://frequenze.net/il-progetto/">Il progetto</a><a href="https://frequenze.net/chi-sono/">Chi sono</a><a href="https://design.frequenze.net/">Design system</a><span class="leg"><a href="https://frequenze.net/privacy/">Privacy</a><a href="https://frequenze.net/note-legali/">Note legali</a><a href="https://frequenze.net/crediti/">Crediti</a></span></footer></div>
 </section>
 
 <section class="s" id="viste">
@@ -627,7 +628,7 @@ FQ.scaffale(el, {indietro: p, avanti: n});</pre></details>
   <div class="fq-home-band"><p class="occhiello">Come funziona</p><h2>Ogni genere è una stazione</h2><p class="lead">Ogni genere musicale nasce in un posto e in un momento precisi. Frequenze li mette sulla mappa e racconta ognuno con una storia a scorrimento.</p>
    <ol class="fq-home-steps"><li><b>Sintonizza</b>Gira la manopola su un decennio.</li><li><b>Scegli</b>Tocca una città o una copertina.</li><li><b>Leggi</b>Una storia in capitoli, come i brani di un disco.</li><li><b>Verifica</b>Ogni dato ha la sua fonte.</li></ol></div>
   <div class="fq-home-band"><p class="occhiello">Ultima storia in onda</p>
-   <a class="fq-home-novita" href="https://mmviti.github.io/frequenze/bossa-nova/"><div class="art" id="onde-demo" style="--spot:#ff8a5c"></div><div><p class="occhiello" style="color:#8d8574">Bossa nova · Rio de Janeiro · 1956–1967</p><p class="tit">Desafinado</p><span class="fq-home-vai">Leggi la storia →</span></div></a></div>
+   <a class="fq-home-novita" href="https://frequenze.net/bossa-nova/"><div class="art" id="onde-demo" style="--spot:#ff8a5c"></div><div><p class="occhiello" style="color:#8d8574">Bossa nova · Rio de Janeiro · 1956–1967</p><p class="tit">Desafinado</p><span class="fq-home-vai">Leggi la storia →</span></div></a></div>
   <div class="fq-home-band"><div class="fq-home-head"><div><p class="occhiello">Il palinsesto</p><h2>In onda</h2></div><button type="button" class="fq-home-tutti">Tutti i generi · 22 →</button></div><p class="lead" style="margin:0;font-size:15px">…due righe di copertine…</p></div>
  </div>
  <details><summary>Codice</summary><pre>&lt;!-- cima boxata: larga come le fasce; su computer l'atlante in un riquadro alto clamp(320px, 44vh, 480px), sul telefono invariata --&gt;
