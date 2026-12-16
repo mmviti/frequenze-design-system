@@ -7,7 +7,12 @@
    Tavole: disco (apertura, 4:5: un 78 giri giallo che gira, più veloce quando l'audio è acceso), studio (la vetrina di uno studio
    da una stanza con l'insegna al neon che si accende), chitarra (una semiacustica: le corde vibrano), jukebox (le bolle salgono
    nei tubi colorati), fiume (ferma: il Mississippi di notte con il ponte, per le perdite).
-   Animazioni in storie/rock-and-roll.css (classi rr-*): lente, solo transform e opacity. */
+   Animazioni in storie/rock-and-roll.css (classi rr-*): lente, solo transform e opacity.
+   Tavole d'autore (dal 16/12/2026 al posto di queste nella storia): cinque illustrazioni fatte con Recraft per Frequenze, preparate con
+   strumenti/tavole.py (regole in tavole/tavole.json) in storie/rock-and-roll/tavole/: vinile (apertura: il 45 giri gira sotto il braccio
+   fermo), microfono (la radice comune: i raggi del suono pulsano), acustica (Carl Perkins: la chitarra ondeggia, il fulmine lampeggia),
+   due-jukebox (il re in due classifiche: le barre degli equalizzatori salgono e scendono), contrabbasso (le perdite: solo le stelle
+   pulsano, piano). Si registrano in fondo a questo file come file SVG, scaricati solo quando la figura si avvicina. */
 (()=>{const FQ=window.FQ=window.FQ||{};
  const C={sole:'#f2b705',ocra:'#c98f00',nero:'#1d1712',crema:'#f3ead7',rosso:'#d9532b',blu:'#3b5770',notte:'#141b26',mattone:'#8a3b24'};
  const solco=(cx,cy,r0,r1,p)=>{let s='';for(let r=r1;r>r0;r-=p)s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${r%(p*3)?'#2e261f':'#3a3027'}" stroke-width="1"/>`;return s};
@@ -79,3 +84,6 @@
   </svg>`};
  FQ.illustrazioni&&FQ.illustrazioni.registra('rock-and-roll',T);
 })();
+/* tavole d'autore: file SVG scaricati solo quando servono */
+(()=>{const s=document.currentScript,FQ=window.FQ||{};if(!s||!FQ.illustrazioni)return;const b=new URL('tavole/',s.src).href;
+ FQ.illustrazioni.registra('rock-and-roll',Object.fromEntries(['vinile','microfono','acustica','due-jukebox','contrabbasso'].map(n=>[n,b+n+'.svg'])))})();
