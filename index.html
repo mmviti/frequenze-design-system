@@ -854,6 +854,16 @@ FQ.neve({densita: .6, velocita: .8, colore: '#e6eef5', deriva: 18, z: 1}); // tu
  <tr><td class="camp">12 Quello che resta</td><td>Piccoli multipli o il confronto finale tra le band</td><td>S.multipli</td></tr>
  <tr><td class="camp">Fonti</td><td>Discordanze tra fonti, dati da raccogliere, elenco delle fonti; link alle tabelle in frequenze-dati</td><td>FQ.fonti</td></tr></table>
  <p class="intro"><b>Grafici con Observable Plot.</b> Le storie che li usano (rock and roll) caricano d3 e Plot da qui: <code>base/v1/vendor/plot/d3-7.9.0.min.js</code> e <code>plot-0.6.19.umd.min.js</code> (licenza ISC, in LICENSE-d3 e LICENSE-plot), prima di <code>storie/&lt;g&gt;/grafici.js</code>.</p>
+ <h3 id="testi">I testi in un file: FQ.testi</h3>
+ <p class="intro">Dal nu metal in poi i testi della storia (traccia, titoli, sottotitoli, lede, didascalie, citazioni, passi della mappa) stanno in <code>testi.json</code> accanto alla pagina, non nell'HTML: la pagina tiene solo i posti vuoti con <code>data-testo</code>. Così un CMS (Sveltia, più avanti) potrà modificarli senza toccare il codice. Titolo, descrizione e dati per i motori di ricerca restano nella testa della pagina.</p>
+ <span class="path">base/v1/testi.js · await FQ.testi('testi.json')</span>
+ <pre>&lt;h2 data-testo="capitoli.korn-bakersfield.titolo"&gt;&lt;/h2&gt;
+{"capitoli":{"korn-bakersfield":{"voce":"Korn, Bakersfield","tk":"Track 03 · …","titolo":"Korn, Bakersfield","kick":"…","lede":"…",
+  "figure":{"f-korn":{"titolo":"…","sotto":"…","didascalia":"…"}}}},
+ "passi":{"la-scena":[{"t":"Sei città, tre stati","p":"…"}]}}
+// nella pagina, prima di tutto il resto:
+const testi=await FQ.testi('testi.json');FQ.scaletta('#nav','#mnu');   // "voce" dà il nome al capitolo nella scaletta</pre>
+ <p class="intro">I testi possono contenere corsivi, link e <code>&lt;b&gt;</code>. Se il file non si apre la pagina resta senza testi e l'errore va in console. Le storie migrate prima (black metal, bossa nova, rock and roll, thrash) hanno ancora i testi nell'HTML: si spostano una alla volta.</p>
  <p class="intro"><b>Regole.</b> I dati arrivano solo da <code>FQ.dati('&lt;genere&gt;')</code> (tabelle comuni di frequenze-dati). Nella pagina restano il testo e le chiamate ai moduli: nessuno stile e nessun grafico scritto a mano. Un grafico che serve a più generi va nella matrice; uno che serve a un genere solo va in <code>storie/&lt;genere&gt;/</code>, sempre documentato qui.</p>
 </section>
 
@@ -869,6 +879,7 @@ FQ.neve({densita: .6, velocita: .8, colore: '#e6eef5', deriva: 18, z: 1}); // tu
  <tr><td class="camp">black-metal</td><td>fiordo (apertura), foresta (abeti nella nebbia), nastro (la cassetta di un demo), aurora, perdite (ferma)</td></tr>
  <tr><td class="camp">bossa-nova</td><td>copertina (apertura, nello stile delle copertine Elenco), violao (le corde vibrano), onde (il calçadão che scorre), bondinho (la funivia del Pão de Açúcar), lua (ferma)</td></tr>
  <tr><td class="camp">thrash</td><td>giubbotto (apertura: il giubbotto di jeans con le toppe che si cuciono), amplificatore (i coni battono), skate (la tavola salta, le ruote girano), autostrada (la 101 verso nord), palco (fermo: l'asta e il cavo staccato)</td></tr>
+ <tr><td class="camp">nu-metal</td><td>paletta (apertura: la paletta a sette corde col disturbo da schermo), giradischi (la riga di scansione scorre), cd (gira), accordatura (la corda vibra), corda (ferma: la corda spezzata)</td></tr>
  <tr><td class="camp">rock-and-roll</td><td>disco (apertura: un 78 giri giallo che gira, più veloce con l'audio acceso), studio (la vetrina con l'insegna al neon), chitarra (le corde vibrano), jukebox (le bolle salgono), fiume (ferma: il Mississippi di notte)</td></tr>
  <tr><td class="camp">psichedelia-sf</td><td>ballroom, acido, fiore, manifesto, tramonto, perdite: ancora con <code>FQ.psiche</code> e <code>data-psiche</code>, stesso funzionamento. Tavole d'autore: lightshow, cavi, microfono, ritratto, registratore</td></tr></table>
 
