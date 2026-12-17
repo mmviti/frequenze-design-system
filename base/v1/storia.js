@@ -15,7 +15,7 @@
    S.mappa(svg, passiBox, {estensione,zoom,passi,citta,titolo,escludi})  scrollytelling sui luoghi della tabella luoghi
      facoltativi: terra (FQ.terra[genere], costa da Natural Earth), percorso:true (linea tra i passi), misura:l=>numero e unita
      (punti in proporzione), <div class="scrolly elenco"> (passi a elenco fermo, binari di scorrimento creati qui)
-     fondo:{aree:[{tipo:'acqua'|'parco',punti:[[lon,lat]…],nome,etichetta:[lon,lat],angolo}],linee:[{tipo:'strada'|'via',punti,nome}]} (mappe di città: fiume, parchi e strade schematici)
+     fondo:{aree:[{tipo:'acqua'|'parco',punti:[[lon,lat]…],nome,etichetta:[lon,lat],angolo}],linee:[{tipo:'strada'|'via'|'fiume'|'nome-solo',punti,nome}]} ('nome-solo': solo la scritta, in etichetta) (mappe di città: fiume, parchi e strade schematici)
    S.eventi(svg, card, {corsie,da,a,filtri,titolo})  i fatti datati della tabella eventi, una corsia per tipo
    S.perdite(svg, card, {da,a,controlli,categorie,legenda,altre})  le morti della tabella morti per anno ed età
      facoltativi: tipo:m=>'musicista'|…, categoria:m=>chiave di categorie, filtri:[[tipo,etichetta]], eta:[min,max], tacche:[anni], notaEta:'fine' (la scritta «età non indicata» a destra),

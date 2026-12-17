@@ -151,3 +151,26 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;op
 .js .cf.in svg .an.dim,.cf svg .dim{opacity:.16}
 @media (max-width:900px){.src ul,#src ul{columns:1}.ch.dk::after,.ch:not(.dk)::after{width:60vw;height:220px}}
 @media (prefers-reduced-motion:reduce){.js .chh h2{opacity:1}.js .cf svg .an{opacity:1;transform:none}.chh h2.stamp{animation:none}}
+
+/* sulla matrice (storia.css): apertura nera, titoli Anton dritti, tavole stampate fuori registro (storie/punk/illustrazioni.js) */
+[data-pelle="punk"]{--storia-intro:var(--ink);--acqua:#0078bf;--parco:#e6dfcf}
+.storia[data-pelle="punk"] .intro{color:var(--paper)}
+.storia[data-pelle="punk"] .intro h1{font-size:clamp(56px,9vw,140px);text-transform:uppercase}
+.storia[data-pelle="punk"] .intro .sub{font-style:normal;color:#e3dccb}
+.storia[data-pelle="punk"] .intro .tk{color:#cfc8b8}
+.storia[data-pelle="punk"] .kpi{border-top-color:var(--paper)}
+.storia[data-pelle="punk"] .kpi b{color:var(--yellow)}
+.storia[data-pelle="punk"] .tavola-apertura{aspect-ratio:520/700}
+.storia[data-pelle="punk"] .illustrazione.conta{max-width:520px;margin:6px 0 14px;aspect-ratio:auto;border:0;overflow:visible}
+.storia[data-pelle="punk"] .illustrazione.conta svg{width:100%;height:auto;display:block}
+[data-pelle="punk"] .tavola .pk-lastra{animation:pk-registro 2.6s steps(3) infinite alternate}
+[data-pelle="punk"] .tavola .pk-l2{animation-delay:-1.3s}
+[data-pelle="punk"] .tavola .pk-ombra{animation:pk-registro 1.8s steps(2) infinite alternate}
+[data-pelle="punk"] .tavola .pk-timbro{transform-box:fill-box;transform-origin:center;animation:pk-timbro .5s cubic-bezier(.2,.9,.3,1.3) both}
+[data-pelle="punk"] .tavola .pk-t2{animation-delay:.45s}
+[data-pelle="punk"] .tavola .pk-t3{animation-delay:.9s}
+[data-pelle="punk"] .tavola .pk-disco{transform-box:view-box;animation:pk-gira 3.6s linear infinite}
+[data-pelle="punk"] .tavola .pk-d2{animation-duration:4.4s}
+@keyframes pk-registro{from{translate:0 0}to{translate:3px -2px}}
+@keyframes pk-timbro{from{opacity:0;scale:1.4}to{opacity:1;scale:1}}
+@keyframes pk-gira{to{rotate:360deg}}
