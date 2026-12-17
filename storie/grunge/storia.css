@@ -1,0 +1,68 @@
+/* Frequenze · «Rumore di fondo» (grunge) sulla matrice delle storie. Parte della pelle «grunge», con pelli/grunge.css.
+   Lo carica la pagina sullo scheletro fisso (body.storia[data-pelle="grunge"]); storie/grunge.css resta per la prima versione.
+   Una fanzine fotocopiata trovata su un tavolo bagnato nel '92: fogli chiari strappati e tenuti col nastro sull'asfalto scuro,
+   titoli a ritagli (R.atmosfera in storie/grunge/grafici.js), pioggia che cambia per capitolo, grafici come ritagli incollati. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&display=swap');
+[data-pelle="grunge"]{--storia-intro:var(--ink);--lab:var(--surface);--fq-famiglia-titolo:'Bebas Neue',sans-serif}
+body.storia[data-pelle="grunge"]{background:#141414}
+.storia[data-pelle="grunge"] main>*{position:relative;z-index:2}
+.storia[data-pelle="grunge"] #pioggia{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.55}
+.storia[data-pelle="grunge"] :is(.intro,.ch.scuro){background:transparent}
+.storia[data-pelle="grunge"] .ch:not(.scuro){margin:0 2vw;padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(70px,9vw,130px)}
+.storia[data-pelle="grunge"] .scuro{--lab:#1d1c1a}
+/* titoli a ritagli */
+.storia[data-pelle="grunge"] .ritagli{display:flex;flex-wrap:wrap;gap:.06em .1em;line-height:1.08}
+.storia[data-pelle="grunge"] .intro h1.ritagli{font-size:clamp(44px,7.4vw,108px)}
+.storia[data-pelle="grunge"] .chh>h2.ritagli{font-size:clamp(34px,4.6vw,60px)}
+.storia[data-pelle="grunge"] .ritagli .w{display:inline-flex;gap:.04em;margin-right:.22em}
+.storia[data-pelle="grunge"] .ritagli .w span{display:inline-block;padding:.03em .11em;line-height:1;box-shadow:2px 3px 0 rgba(0,0,0,.35)}
+.storia[data-pelle="grunge"] .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.storia[data-pelle="grunge"] .tk{display:inline-block;font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--spot);border:2px solid var(--spot);padding:3px 9px;rotate:-3deg;opacity:.9}
+.storia[data-pelle="grunge"] .intro .sub{color:#e9e6df}
+.storia[data-pelle="grunge"] .intro .lede{color:#cfcac0}
+.storia[data-pelle="grunge"] .kpi b{font-family:'Archivo Black',sans-serif}
+.storia[data-pelle="grunge"] .lede b{background:linear-gradient(transparent 55%,rgba(227,209,74,.75) 55%);font-weight:600}
+.storia[data-pelle="grunge"] .scuro .lede b{background:none;color:#e3d14a}
+/* nastro adesivo sui fogli */
+.storia[data-pelle="grunge"] .nastro{position:absolute;top:-9px;width:120px;height:30px;background:rgba(226,214,160,.62);box-shadow:0 1px 2px rgba(0,0,0,.2);z-index:3;clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 45%)}
+/* la radice comune: flanella sbiadita, come una camicia passata in fotocopiatrice */
+.storia[data-pelle="grunge"] #la-radice-comune{isolation:isolate}
+.storia[data-pelle="grunge"] #la-radice-comune::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:repeating-linear-gradient(90deg,rgba(181,56,31,.07) 0 34px,transparent 34px 46px,rgba(20,20,20,.05) 46px 50px,transparent 50px 96px),
+  repeating-linear-gradient(0deg,rgba(181,56,31,.06) 0 34px,transparent 34px 46px,rgba(20,20,20,.045) 46px 50px,transparent 50px 96px),
+  repeating-linear-gradient(45deg,rgba(20,20,20,.035) 0 1px,transparent 1px 4px);
+ -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.55) 45%,rgba(0,0,0,.9));mask-image:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.55) 45%,rgba(0,0,0,.9))}
+/* grafici come ritagli incollati */
+.storia[data-pelle="grunge"] .cf{background:var(--surface);box-shadow:6px 7px 0 rgba(0,0,0,.5);padding:16px 18px}
+.storia[data-pelle="grunge"] .scuro .cf{box-shadow:6px 7px 0 #000;border:1px solid var(--hair)}
+.storia[data-pelle="grunge"] .cf svg text{font-family:'IBM Plex Mono',monospace;font-size:13px;fill:currentColor}
+.storia[data-pelle="grunge"] .cf .card .kv{font-size:12px;color:var(--grey)}
+.storia[data-pelle="grunge"] .chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid currentColor}
+.storia[data-pelle="grunge"] [data-tip]:hover{filter:brightness(1.12)}
+.storia[data-pelle="grunge"] .step>div{box-shadow:5px 6px 0 rgba(0,0,0,.45)}
+.storia[data-pelle="grunge"] .tavola-apertura{aspect-ratio:600/450}
+.storia[data-pelle="grunge"] .quote{border-left:6px solid var(--spot);padding:6px 0 6px 18px;font:400 clamp(22px,2.4vw,30px)/1.25 'DM Serif Display',serif;max-width:32ch}
+.storia[data-pelle="grunge"] .gr-cifra{font:400 clamp(40px,5vw,72px)/.9 'Archivo Black',sans-serif;margin:18px 0 0}
+.storia[data-pelle="grunge"] .gr-cifra small{display:block;font:13px/1.4 'IBM Plex Mono',monospace;margin-top:8px;color:var(--grey)}
+/* segni che entrano nei grafici */
+.storia[data-pelle="grunge"] .grow{transform-box:fill-box;transform-origin:bottom;animation:gr-grow .7s cubic-bezier(.2,.8,.2,1) both}
+.storia[data-pelle="grunge"] .growx{transform-box:fill-box;transform-origin:left;animation:gr-growx .8s cubic-bezier(.2,.8,.2,1) both}
+.storia[data-pelle="grunge"] .pop{transform-box:fill-box;transform-origin:center;animation:gr-pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.storia[data-pelle="grunge"] .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:gr-draw 1.4s ease forwards}
+.storia[data-pelle="grunge"] .fade{animation:gr-fade .6s both}
+.storia[data-pelle="grunge"] .pulse{transform-box:fill-box;transform-origin:center;animation:gr-pulse 2s ease-out infinite}
+@keyframes gr-grow{from{transform:scaleY(0)}}@keyframes gr-growx{from{transform:scaleX(0)}}@keyframes gr-pop{from{transform:scale(0);opacity:0}}
+@keyframes gr-draw{to{stroke-dashoffset:0}}@keyframes gr-fade{from{opacity:0}}@keyframes gr-pulse{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
+/* tavole: si muove solo lo strato a colori, fuori dal filtro xerox */
+[data-pelle="grunge"] .tavola-apertura .gr-pioggia,[data-pelle="grunge"] .tavola .gr-pioggia{animation:gr-cade .45s linear infinite}
+[data-pelle="grunge"] .gr-gira{rotate:0deg;animation:gr-gira 1.33s linear infinite}
+[data-pelle="grunge"] .gr-led{animation:gr-led 1.6s steps(2) infinite}
+[data-pelle="grunge"] .gr-led+.gr-led{animation-delay:-.8s}
+[data-pelle="grunge"] .gr-ondeggia{animation:gr-ondeggia 3.2s ease-in-out infinite alternate}
+[data-pelle="grunge"] .gr-fiamma{transform-box:fill-box;transform-origin:50% 100%;animation:gr-fiamma 1.1s ease-in-out infinite alternate}
+[data-pelle="grunge"] .gr-fiamma:nth-child(2n){animation-duration:.8s}[data-pelle="grunge"] .gr-fiamma:nth-child(3n){animation-delay:-.4s}
+@keyframes gr-cade{to{translate:-4px 18px}}@keyframes gr-gira{to{rotate:360deg}}@keyframes gr-led{50%{opacity:.25}}
+@keyframes gr-ondeggia{from{rotate:-3deg}to{rotate:4deg}}@keyframes gr-fiamma{from{scale:1 1}to{scale:.82 1.18}}
+@media (prefers-reduced-motion:reduce){.storia[data-pelle="grunge"] :is(.grow,.growx,.pop,.draw,.fade,.pulse){animation:none!important;stroke-dashoffset:0}}
+@media (max-width:860px){.storia[data-pelle="grunge"] .ch:not(.scuro){margin:0}.storia[data-pelle="grunge"] .nastro{width:86px;height:24px}}
+.storia[data-pelle="grunge"] .intro :is(.kpi span,.hint){color:#9a968d}
