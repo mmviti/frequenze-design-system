@@ -145,3 +145,23 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .js .cf.in svg .an.dim,.cf svg .dim{opacity:.15}
 @media (max-width:900px){#src ul{columns:1}.cf .scr::before{content:'scorri il grafico →';position:sticky;left:0;display:block;font:12px 'IBM Plex Mono',monospace;color:var(--grey);margin-bottom:6px}.dk .cf .scr::before{color:#aeb7c2}}
 @media (prefers-reduced-motion:reduce){.js .cf svg .an{opacity:1;transform:none;stroke-dashoffset:0}.gl::before,.gl::after{animation:none}}
+
+/* illustrazioni sulla matrice (storie/nu-metal/illustrazioni.js): solo transform e opacity */
+[data-pelle="nu-metal"] .tavola-apertura{aspect-ratio:4/5;background:#0b0d10}
+[data-pelle="nu-metal"] .tavola .nm-gira{transform-box:fill-box;transform-origin:center;animation:nm-gira 2.4s linear infinite}
+[data-pelle="nu-metal"] .tavola .nm-scan{animation:nm-scan 4s linear infinite}
+[data-pelle="nu-metal"] .tavola .nm-vibra{animation:nm-vibra .09s linear infinite alternate}
+@keyframes nm-gira{to{transform:rotate(360deg)}}
+@keyframes nm-scan{from{transform:translateY(-230px)}to{transform:translateY(80px)}}
+@keyframes nm-vibra{from{transform:translateY(-1.5px)}to{transform:translateY(1.5px)}}
+
+/* sulla matrice (storia.css): apertura nera col titolo cromato, come prima */
+[data-pelle="nu-metal"]{--storia-intro:var(--ink);--acqua:#121821;--terra:#2a313b}
+.storia[data-pelle="nu-metal"] .intro{color:var(--paper)}
+.storia[data-pelle="nu-metal"] .intro h1{font-size:clamp(46px,7.4vw,112px)}
+.storia[data-pelle="nu-metal"] .intro .sub{font-style:normal;color:#d5dbe2}
+.storia[data-pelle="nu-metal"] .intro .tk{color:#93a0ae}
+.storia[data-pelle="nu-metal"] .kpi{border-top-color:var(--chrome)}
+.storia[data-pelle="nu-metal"] .kpi b{font-size:clamp(20px,2.1vw,30px)}
+.storia[data-pelle="nu-metal"] .ch:not(.dk) .tk{color:var(--spotD)}
+.storia[data-pelle="nu-metal"] .scrolly .cf .scr::before{display:none}
