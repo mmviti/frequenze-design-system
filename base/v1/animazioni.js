@@ -48,7 +48,7 @@
    if(il)tl.from(il,{y:40,rotate:6,opacity:0,duration:.6,ease:'back.out(1.6)',clearProps:via},.15)}
 
   /* numeri grandi */
-  if(o.numeri!==false)$$('.kpi b').forEach(b=>{const v=parseFloat(b.textContent.replace(/\./g,'').replace(',','.'));if(!isFinite(v)||v<=0)return;
+  if(o.numeri!==false)$$('.kpi b').forEach(b=>{if(!/^[\d.,\s]+$/.test(b.textContent.trim()))return;const v=parseFloat(b.textContent.replace(/\./g,'').replace(',','.'));if(!isFinite(v)||v<=0)return;
    const k={n:0},tl=gsap.timeline({paused:true}).to(k,{n:v,duration:1,ease:'power2.out',onUpdate:()=>{b.textContent=Math.round(k.n).toLocaleString('it-IT')}});una(b,tl)});
 
   /* testate dei capitoli */
